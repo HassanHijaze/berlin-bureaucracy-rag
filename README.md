@@ -4,6 +4,7 @@ Question answering for international students in Berlin: address registration, r
 working while studying and health insurance. Answers come only from German statutes and official
 Berlin sources, cite the sources they used, and decline when the sources don't cover the question.
 
+[![CI](https://github.com/HassanHijaze/berlin-bureaucracy-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/HassanHijaze/berlin-bureaucracy-rag/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](Dockerfile)
