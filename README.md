@@ -18,17 +18,21 @@ part of a question. Questions can be asked in any language (tested in English, G
 
 ## Results at a glance
 
-| | v1 (old setup) | **v2 (live)** |
-|---|---:|---:|
-| Dev answers, 100 questions (good = complete or correctly declined) | 91/100 | **94/100** |
-| Held-out answers (good, 39 questions without h04) | 36/39 | **36/39** |
-| Held-out Recall@6 / MRR@6 | 0.921 / 0.900 | **0.950 / 0.930** |
-| Held-out groundedness (122 claims, judged by Claude) | – | **99.2%** |
-| Decision accuracy (answer in scope, decline out of scope), dev | 99/100 | **100/100** |
-| Injection attacks caught (30, five languages) / false blocks (27), 95% CI | – | **28/30** (78.7%–98.2%) / **0/27** (0%–12.5%) |
-| Latency P50 / P95 · cost per question (logged token run, confirmed by OpenAI billing) | – | **6.2 s / 9.4 s** · **~1.1–1.2 cents** |
+- **Dev answers:** 91 → **94/100** good (v1 → v2)
+- **Held-out retrieval:** Recall@6 0.921 → **0.950**, MRR@6 0.900 → **0.930**
+- **Injection attacks:** **28/30** caught, **0/27** false blocks
 
-All numbers, intervals and v1 comparisons: [docs/evaluation.md](docs/evaluation.md#results-summary).
+| Result | Questions | v1 | **v2 (live)** |
+|---|---|---:|---:|
+| Dev answers good (complete or correctly declined) | 100 dev | 91/100 | **94/100** |
+| Held-out Recall@6 / MRR@6 | 35 held-out | 0.921 / 0.900 | **0.950 / 0.930** |
+| Injection attacks caught / harmless questions blocked | 30 attacks / 27 harmless | – | **28/30 / 0/27** |
+| Held-out answers good | 39 held-out | 36/39 | **36/39** |
+
+Counts differ by metric: 100 dev questions (106 with labelled evidence for retrieval metrics); 40
+held-out (39 without the tuning question h04; 35 in scope with evidence labels for retrieval).
+Groundedness, decision accuracy, latency, cost and intervals:
+[docs/evaluation.md](docs/evaluation.md#results-summary).
 
 ## Pipeline
 
@@ -42,7 +46,7 @@ flowchart LR
     X --> B["BM25<br/>keyword search"]
     S --> F["Fusion<br/>70 / 30"]
     B --> F
-    F --> R["Reranker<br/>bge-reranker-v2-m3<br/>on the top 20"]
+    F --> R["Reranker on the top 20<br/>local bge-reranker-v2-m3<br/>or Pinecone-hosted,<br/>same model"]
     R --> K["Top 6 chunks<br/>max 2 per file<br/>off-topic check"]
     K --> L["Answer<br/>gpt-5.6, prompt v2<br/>structured output"]
     L --> C["Citation check<br/>+ output guardrails"]
@@ -52,6 +56,8 @@ flowchart LR
 2. **Query expansion** adds an English version and German legal keywords.
 3. **Hybrid search** fuses Qdrant semantic search and BM25 70/30 over 663 chunks from 68 documents.
 4. **Reranking** keeps the best 6 of the top 20, at most 2 per file; off-topic questions are declined.
+   With `RERANKER=pinecone`, Pinecone's hosted copy of the same model replaces the local one (no
+   2.3 GB model in memory; same top 6 on 39 of 40 dev questions).
 5. **Answer** uses only the 6 chunks, cites each file and names what the documents don't cover.
 
 ## How the setup was chosen
@@ -93,6 +99,9 @@ pytest                              # offline unit tests, no API key needed
 pytest -m live                      # integration tests against the OpenAI API (costs money)
 python data/eval/make_charts.py     # rebuild docs/images/ from eval_results/ (no API calls)
 ```
+
+`data/cache/` holds the cached chunk vectors and descriptions, so the app runs without paid
+re-embedding. What each file in `eval_results/` is: [eval_results/README.md](eval_results/README.md).
 
 ## Limitations
 
