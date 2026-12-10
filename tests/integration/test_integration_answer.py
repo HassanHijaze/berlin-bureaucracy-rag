@@ -41,3 +41,9 @@ def test_ask_answers_a_covered_question(answer_generator):
 def test_ask_refuses_an_uncovered_question(answer_generator):
     text, _ = answer_generator.ask("How much is the Rundfunkbeitrag for students?")
     assert is_refusal(text)
+
+
+# Guards against non-English refusals; not shown to fail with the old prompt.
+def test_ask_refuses_an_uncovered_german_question(answer_generator):
+    text, _ = answer_generator.ask("Wie hoch ist der Rundfunkbeitrag für Studierende?")
+    assert is_refusal(text)

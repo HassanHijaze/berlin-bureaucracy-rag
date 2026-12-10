@@ -1,23 +1,38 @@
 import pytest
 
 from berlin_rag.evaluation import (
+    check_retrieval,
     evaluate_question,
+    format_recall,
     format_result,
     format_summary,
     parse_question,
+    run_recall,
     run_review,
     sample_questions,
     select_questions,
 )
+from berlin_rag.generation.answer import GeneratedAnswer
+from berlin_rag.generation.prompts import is_refusal
 
 
 class FakeAnswerGenerator:
     def __init__(self, answer):
         self.answer = answer
 
-    def ask(self, question):
+    def generate(self, question):
         hits = [({"source": "bmg_en_17.txt", "index": 0}, 0.9, 0.8, 0.7)]
-        return self.answer, hits
+        return GeneratedAnswer(self.answer, hits, is_refusal(self.answer), [])
+
+
+class FakeRetriever:
+    def __init__(self, sources):
+        self.sources = sources
+        self.calls = []
+
+    def search(self, question, k):
+        self.calls.append((question, k))
+        return [({"source": source}, 0.5, 0.5, 0.5) for source in self.sources]
 
 
 @pytest.fixture
@@ -140,3 +155,78 @@ def test_sample_questions(count, expected_length):
     assert len(sample) == expected_length
     assert sample == sorted(sample, key=questions.index)
     assert sample == sample_questions(questions, count, seed=7)
+
+
+@pytest.mark.parametrize(
+    "retrieved, expected_found",
+    [
+        (["bmg_de_17.txt", "bmg_en_17.txt"], True),
+        (["bmg_en_54.txt", "lea_studium.md"], False),
+        ([], False),
+    ],
+)
+def test_check_retrieval(entry, retrieved, expected_found):
+    result = check_retrieval(FakeRetriever(retrieved), entry, k=3)
+
+    assert result["found"] is expected_found
+    assert result["retrieved"] == sorted(set(retrieved))
+    assert result["expected"] == ["bmg_en_17.txt"]
+
+
+def test_run_recall_skips_uncovered_and_unlabelled_questions():
+    questions = {
+        "questions": [
+            {"id": "A", "question": "A?", "source_files": ["a.md"], "coverage": "full"},
+            {"id": "B", "question": "B?", "source_files": [], "coverage": "none"},
+            {"id": "C", "question": "C?"},
+            {
+                "id": "D",
+                "question": "D?",
+                "source_files": ["d.md"],
+                "coverage": "partial",
+            },
+        ]
+    }
+    retriever = FakeRetriever(["a.md"])
+    results = run_recall(retriever, questions, k=5)
+
+    assert [(r["id"], r["found"]) for r in results] == [("A", True), ("D", False)]
+    assert retriever.calls == [("A?", 5), ("D?", 5)]
+
+
+def test_format_recall():
+    results = [
+        {
+            "id": "A",
+            "coverage": "full",
+            "found": True,
+            "expected": ["a.md"],
+            "retrieved": ["a.md"],
+        },
+        {
+            "id": "B",
+            "coverage": "full",
+            "found": False,
+            "expected": ["b.md"],
+            "retrieved": ["x.md", "y.md"],
+        },
+        {
+            "id": "C",
+            "coverage": "partial",
+            "found": True,
+            "expected": ["c.md"],
+            "retrieved": ["c.md"],
+        },
+    ]
+    report = format_recall(results, k=12)
+
+    assert "RECALL@12" in report
+    assert "  overall: 2/3 (66.7%)" in report
+    assert "  full: 1/2 (50.0%)" in report
+    assert "  partial: 1/1 (100.0%)" in report
+    assert "MISSES (1):" in report
+    assert "  B [full] wanted: b.md\n      retrieved: x.md, y.md" in report
+
+
+def test_format_recall_without_results():
+    assert "no questions with source files" in format_recall([], k=12)

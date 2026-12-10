@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from berlin_rag.config import CACHE_DIR
+from berlin_rag.config import CACHE_DIR, EMBED_MODEL
 from berlin_rag.corpus.loading import build_corpus
 from berlin_rag.retrieval import embeddings
 from berlin_rag.retrieval.embeddings import cached_vectors, corpus_fingerprint
@@ -57,6 +57,24 @@ def test_cached_vectors_creates_and_saves_the_cache(chunks, tmp_path, fake_embed
     assert tmp_path.joinpath(f"vectors_{corpus_fingerprint(chunks)}.npy").exists()
 
 
+def test_cached_vectors_embeds_the_search_text(chunks, tmp_path, fake_embed_batch):
+    chunks[0]["search_text"] = "Registration rules.\nAnmeldung der Wohnung"
+
+    cached_vectors(chunks, cache_dir=tmp_path)
+
+    assert fake_embed_batch == [
+        ["Registration rules.\nAnmeldung der Wohnung", "Visum zum Studium"]
+    ]
+
+
+def test_corpus_fingerprint_changes_with_a_description(chunks):
+    described = [
+        dict(chunks[0], search_text="Rules.\nAnmeldung der Wohnung"),
+        chunks[1],
+    ]
+    assert corpus_fingerprint(described) != corpus_fingerprint(chunks)
+
+
 def test_cached_vectors_reuses_the_cache(chunks, tmp_path, fake_embed_batch):
     expected_result = np.ones((2, 3))
     cache_path = tmp_path / f"vectors_{corpus_fingerprint(chunks)}.npy"
@@ -73,4 +91,5 @@ def test_cached_vectors_exist_for_the_real_corpus():
     cache_path = CACHE_DIR / f"vectors_{corpus_fingerprint(chunks)}.npy"
 
     assert cache_path.exists()
-    assert np.load(cache_path).shape == (len(chunks), 1536)
+    dimensions = {"text-embedding-3-small": 1536, "text-embedding-3-large": 3072}
+    assert np.load(cache_path).shape == (len(chunks), dimensions[EMBED_MODEL])
