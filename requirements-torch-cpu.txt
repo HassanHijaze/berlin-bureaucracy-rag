@@ -1,0 +1,5 @@
+# CPU-only PyTorch for the reranker. Installed before requirements.txt in the
+# Docker image and in CI, so sentence-transformers finds torch already there
+# and pip doesn't pull the multi-GB CUDA build from PyPI.
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1

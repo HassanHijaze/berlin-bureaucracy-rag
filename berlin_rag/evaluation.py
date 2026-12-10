@@ -7,8 +7,9 @@ the command line (``python -m berlin_rag.cli evaluate``).
 import random
 from collections.abc import Iterator
 
+from .config import TOP_K
 from .generation.answer import AnswerGenerator
-from .generation.prompts import is_refusal
+from .retrieval.hybrid import Retriever
 
 RULE = "=" * 80
 THIN_RULE = "-" * 80
@@ -100,7 +101,8 @@ def evaluate_question(answer_generator: AnswerGenerator, entry: dict) -> dict:
     Raises:
         RuntimeError: If no OpenAI API key is configured.
     """
-    answer, hits = answer_generator.ask(entry["text"])
+    result = answer_generator.generate(entry["text"])
+    hits = result.hits
 
     retrieved_sources = [chunk["source"] for chunk, _, _, _ in hits]
     found = any(source in entry["sources"] for source in retrieved_sources)
@@ -108,9 +110,9 @@ def evaluate_question(answer_generator: AnswerGenerator, entry: dict) -> dict:
     return {
         "id": entry["id"],
         "coverage": entry["coverage"],
-        "refused": is_refusal(answer),
+        "refused": result.refused,
         "retrieved_correct": found,
-        "answer": answer.strip(),
+        "answer": (result.text or "").strip(),
         "hits": hits,
     }
 
@@ -228,4 +230,95 @@ def format_summary(results: list[dict]) -> str:
         lines.append(format_rate("correctly refused", refused, total))
 
     lines.extend(["", "NOTE:", DISCLAIMER])
+    return "\n".join(lines)
+
+
+def check_retrieval(retriever: Retriever, entry: dict, k: int = TOP_K) -> dict:
+    """Search for one question and check whether an expected source was retrieved.
+
+    Only retrieval runs; no answer is generated.
+
+    Args:
+        retriever: Searches the corpus.
+        entry: A parsed question from ``parse_question``.
+        k: Number of hits to retrieve.
+
+    Returns:
+        A result with ``id``, ``coverage``, ``found`` (at least one expected
+        file among the hits), ``expected`` and ``retrieved`` (sorted sources).
+
+    Raises:
+        RuntimeError: If no OpenAI API key is configured.
+    """
+    hits = retriever.search(entry["text"], k=k)
+    retrieved = {chunk["source"] for chunk, _, _, _ in hits}
+
+    return {
+        "id": entry["id"],
+        "coverage": entry["coverage"],
+        "found": bool(retrieved & set(entry["sources"])),
+        "expected": entry["sources"],
+        "retrieved": sorted(retrieved),
+    }
+
+
+def run_recall(
+    retriever: Retriever, questions: dict | list, k: int = TOP_K
+) -> list[dict]:
+    """Check retrieval for every question that should be answered from sources.
+
+    Questions with coverage ``none`` or without ``source_files`` are skipped.
+
+    Args:
+        retriever: Searches the corpus.
+        questions: The parsed question file.
+        k: Number of hits to retrieve per question.
+
+    Returns:
+        One result from ``check_retrieval`` per checked question, in file order.
+
+    Raises:
+        RuntimeError: If no OpenAI API key is configured.
+    """
+    entries = [
+        parse_question(question, number)
+        for number, question in enumerate(select_questions(questions), 1)
+    ]
+    return [
+        check_retrieval(retriever, entry, k)
+        for entry in entries
+        if entry["sources"] and entry["coverage"] != NO_COVERAGE
+    ]
+
+
+def format_recall(results: list[dict], k: int = TOP_K) -> str:
+    """Build the recall@k report: overall, per coverage, and the misses.
+
+    Args:
+        results: Results from ``check_retrieval``.
+        k: The number of hits each search returned.
+
+    Returns:
+        The report.
+    """
+    lines = [RULE, f"RECALL@{k}", RULE]
+
+    if not results:
+        lines.append("  no questions with source files")
+        return "\n".join(lines)
+
+    lines.append(format_rate("overall", sum(r["found"] for r in results), len(results)))
+    for coverage in sorted({r["coverage"] for r in results}):
+        group = [r for r in results if r["coverage"] == coverage]
+        lines.append(format_rate(coverage, sum(r["found"] for r in group), len(group)))
+
+    misses = [r for r in results if not r["found"]]
+    lines.extend(["", f"MISSES ({len(misses)}):"])
+    for result in misses:
+        lines.append(
+            f"  {result['id']} [{result['coverage']}] "
+            f"wanted: {', '.join(result['expected'])}"
+        )
+        lines.append(f"      retrieved: {', '.join(result['retrieved'])}")
+
     return "\n".join(lines)

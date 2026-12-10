@@ -10,3 +10,13 @@ __pycache__/
 review_output.json
 .ruff_cache/
 .venv/
+eval_results/ablation_query_vectors.npy
+eval_results/ablation_log.txt
+eval_results/offtopic_query_vectors.npy
+eval_results/offtopic_cache.sqlite
+eval_results/experiments/cache/
+eval_results/experiments/indexes/
+data/qdrant/
+
+# Demo recording work files (scripts/record_demo.py)
+build/

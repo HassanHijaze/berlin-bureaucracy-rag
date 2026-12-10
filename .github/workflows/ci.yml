@@ -22,12 +22,14 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: |
+            requirements-torch-cpu.txt
             requirements.txt
             requirements-dev.txt
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          pip install -r requirements-torch-cpu.txt
           pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Lint (ruff)

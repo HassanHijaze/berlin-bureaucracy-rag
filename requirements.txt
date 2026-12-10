@@ -1,7 +1,10 @@
 fastapi==0.162.0
+httpx==0.29.0
 uvicorn[standard]==0.54.0
 openai==3.42.1
 numpy==2.5.4
 python-dotenv==1.2.4
 pydantic==2.14.2
 pydantic-settings==2.16.2
+qdrant-client==1.20.0
+sentence-transformers==6.3.0
