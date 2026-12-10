@@ -13,10 +13,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
-from ..citations import cited_files, readable, strip_citations
+from ..citations import readable, strip_citations
 from ..config import INDEX_HTML, TOP_K
 from ..generation.answer import AnswerGenerator
-from ..generation.prompts import REFUSAL_TEXT, is_refusal
+from ..generation.prompts import REFUSAL_TEXT
 from .rate_limit import DailyRequestLimiter
 from .schemas import Answer, Health, Question, Source
 
@@ -53,11 +53,11 @@ AnswerGeneratorDep = Annotated[AnswerGenerator, Depends(get_answer_generator)]
 LimiterDep = Annotated[DailyRequestLimiter, Depends(get_limiter)]
 
 
-def build_sources(text: str, refused: bool) -> list[Source]:
+def build_sources(citations: list[str], refused: bool) -> list[Source]:
     """Collect the cited sources of an answer as labelled entries.
 
     Args:
-        text: The generated answer, including citation markers.
+        citations: The cited filenames that were among the retrieved sources.
         refused: Whether the answer is a refusal.
 
     Returns:
@@ -66,7 +66,7 @@ def build_sources(text: str, refused: bool) -> list[Source]:
     if refused:
         return []
 
-    return [Source(file=f, label=readable(f)) for f in sorted(cited_files(text))]
+    return [Source(file=f, label=readable(f)) for f in sorted(citations)]
 
 
 @router.post("/ask", response_model=Answer)
@@ -81,7 +81,8 @@ def ask(
         limiter: The shared daily request limiter.
 
     Returns:
-        The answer, whether it was refused, its sources, and the time taken.
+        The answer, whether it was refused, its sources, the time taken,
+        and which reranker ordered the sources.
 
     Raises:
         HTTPException: 400 for an empty question, 429 when today's request
@@ -91,16 +92,17 @@ def ask(
     if not question:
         raise HTTPException(status_code=400, detail="The question is empty.")
 
-    if limiter.is_exhausted():
+    # Check and count in one locked step, so concurrent requests can't
+    # overshoot the limit.
+    if not limiter.try_acquire():
         raise HTTPException(
             status_code=429, detail="Daily request limit reached. Try again tomorrow."
         )
 
-    limiter.record()
     started = time.time()
 
     try:
-        text, _ = answer_generator.ask(question)
+        result = answer_generator.generate(question)
     except Exception as exc:
         # Log full details on the server; expose only the error type.
         logger.exception("Model call failed")
@@ -108,16 +110,16 @@ def ask(
             status_code=502, detail=f"The model call failed: {type(exc).__name__}"
         ) from exc
 
+    text, refused = result.text, result.refused
     if not text or not text.strip():
-        text = REFUSAL_TEXT
-
-    refused = is_refusal(text)
+        text, refused = REFUSAL_TEXT, True
 
     return Answer(
         answer=strip_citations(text),
         refused=refused,
-        sources=build_sources(text, refused),
+        sources=build_sources(result.citations, refused),
         elapsed_seconds=round(time.time() - started, 2),
+        reranker=result.reranker,
     )
 
 

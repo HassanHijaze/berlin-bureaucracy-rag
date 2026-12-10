@@ -1,5 +1,7 @@
 """Pydantic request and response models for the HTTP API."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from ..config import MAX_QUESTION_CHARS
@@ -31,6 +33,14 @@ class Answer(BaseModel):
     refused: bool = Field(..., description="True if the sources do not cover it.")
     sources: list[Source] = Field(..., description="Sources cited in the answer.")
     elapsed_seconds: float = Field(..., description="Time taken to answer.")
+    reranker: Literal["local", "pinecone", "fallback"] | None = Field(
+        None,
+        description=(
+            "Which reranker ordered the sources: 'local', 'pinecone', or "
+            "'fallback' (the hosted reranker failed; fused search order). "
+            "None if the question was blocked before retrieval."
+        ),
+    )
 
 
 class Health(BaseModel):

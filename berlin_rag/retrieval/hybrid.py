@@ -1,9 +1,14 @@
 """Hybrid search: fuse semantic and BM25 scores and pick the top chunks.
 
-Final score = 70% semantic similarity + 30% BM25, where the BM25 part
-itself combines the original question (60%) and its German expansion (40%).
+Final score = 70% semantic similarity + 30% BM25. The semantic part embeds
+the English version of the question; the BM25 part combines the original
+question plus its English version (60%) and the German keywords (40%).
 Every score is min-max normalised before weighting.
 """
+
+import logging
+import time
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -13,11 +18,17 @@ from ..config import (
     BM25_WEIGHT,
     MAX_PER_SOURCE,
     SEMANTIC_WEIGHT,
+    TIMING_MESSAGE,
     TOP_K,
 )
 from .bm25 import BM25Index
 from .embeddings import embed_query
-from .expansion import expand_query
+from .expansion import QueryExpansion, expand_query
+
+if TYPE_CHECKING:
+    from .vector_store import QdrantStore
+
+logger = logging.getLogger(__name__)
 
 SCORE_EPSILON = 1e-12
 
@@ -110,15 +121,23 @@ def select_top_k(
 class Retriever:
     """Hybrid semantic + keyword search over the corpus chunks."""
 
-    def __init__(self, chunks: list[dict], vectors: np.ndarray) -> None:
+    def __init__(
+        self,
+        chunks: list[dict],
+        vectors: np.ndarray,
+        store: "QdrantStore | None" = None,
+    ) -> None:
         """Build the keyword index next to the chunk embeddings.
 
         Args:
             chunks: Corpus chunks with ``text`` and ``source`` fields.
             vectors: One embedding per chunk, in the same order.
+            store: The Qdrant store for the semantic search, or None to
+                compute the cosine similarities with numpy.
         """
         self._chunks = chunks
         self._vectors = vectors
+        self._store = store
         self._bm25_index = BM25Index(chunks)
 
     @property
@@ -132,7 +151,11 @@ class Retriever:
         return self._vectors
 
     def search(
-        self, question: str, k: int = TOP_K, max_per_source: int = MAX_PER_SOURCE
+        self,
+        question: str,
+        k: int = TOP_K,
+        max_per_source: int = MAX_PER_SOURCE,
+        expansion: QueryExpansion | None = None,
     ) -> list[Hit]:
         """Rank chunks by weighted semantic + BM25 score.
 
@@ -140,6 +163,8 @@ class Retriever:
             question: The user's question.
             k: Maximum number of hits.
             max_per_source: Maximum number of hits from one source file.
+            expansion: The question's expansion if already made (the reranker
+                makes it once and reuses it); otherwise it is made here.
 
         Returns:
             Up to ``k`` hits, best first.
@@ -147,28 +172,41 @@ class Retriever:
         Raises:
             RuntimeError: If no OpenAI API key is configured.
         """
-        semantic = self._semantic_scores(question)
-        bm25_combined = self._bm25_scores(question)
+        if expansion is None:
+            expansion = expand_query(question)
+        semantic = self._semantic_scores(expansion.english)
+        # First-stage search: BM25, score fusion and top-k (not the embedding).
+        start = time.perf_counter()
+        bm25_combined = self._bm25_scores(question, expansion)
 
         final_scores = (
             SEMANTIC_WEIGHT * minmax_normalize(semantic) + BM25_WEIGHT * bm25_combined
         )
 
-        return select_top_k(
+        hits = select_top_k(
             self._chunks, final_scores, semantic, bm25_combined, k, max_per_source
         )
+        logger.info(TIMING_MESSAGE, "first-stage search", time.perf_counter() - start)
+        return hits
 
-    def _semantic_scores(self, question: str) -> np.ndarray:
+    def _semantic_scores(self, english_question: str) -> np.ndarray:
         """Cosine similarity between the embedded question and every chunk."""
-        return cosine_similarities(self._vectors, embed_query(question))
+        start = time.perf_counter()
+        query_vector = embed_query(english_question)
+        logger.info(TIMING_MESSAGE, "embedding", time.perf_counter() - start)
+        if self._store is not None:
+            return self._store.scores(query_vector)
+        return cosine_similarities(self._vectors, query_vector)
 
-    def _bm25_scores(self, question: str) -> np.ndarray:
-        """BM25 on the original question, combined with the German expansion."""
-        bm25_original = self._bm25_index.score(question)
+    def _bm25_scores(self, question: str, expansion: QueryExpansion) -> np.ndarray:
+        """BM25 on the question + its English version, and on the German keywords."""
+        if expansion.english.strip() == question.strip():
+            bm25_original = self._bm25_index.score(question)
+        else:
+            bm25_original = self._bm25_index.score(f"{question} {expansion.english}")
 
-        german_keywords = expand_query(question)
-        if german_keywords:
-            bm25_expanded = self._bm25_index.score(german_keywords)
+        if expansion.keywords:
+            bm25_expanded = self._bm25_index.score(expansion.keywords)
         else:
             bm25_expanded = np.zeros(len(self._chunks))
 

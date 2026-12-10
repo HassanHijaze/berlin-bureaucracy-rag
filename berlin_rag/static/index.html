@@ -205,7 +205,7 @@ textarea:focus{border-color:var(--accent);box-shadow:var(--focus);outline:none}
           placeholder="For example: I moved to a new flat last week. When do I have to register?"
           aria-describedby="question-hint"></textarea>
         <div class="ask-row">
-          <span class="hint" id="question-hint">English or German · <kbd>Enter</kbd> to send, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line<span class="counter" id="counter">0 / 500</span></span>
+          <span class="hint" id="question-hint">Any language (tested in English, German and Arabic) · <kbd>Enter</kbd> to send, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line<span class="counter" id="counter">0 / 500</span></span>
           <button class="btn" id="submit" type="submit">Get answer</button>
         </div>
       </form>
@@ -334,9 +334,13 @@ function renderSources(sources) {
 }
 
 function renderAnswer(question, data) {
+  stopProgress();
+  // No "Based on 0 sources" tag for a reply without sources (e.g. a cut-off answer).
   const tag = data.refused
     ? '<span class="tag tag-note">Not covered by the sources</span>'
-    : `<span class="tag tag-ok">Based on ${data.sources.length} source${data.sources.length === 1 ? "" : "s"}</span>`;
+    : data.sources.length
+      ? `<span class="tag tag-ok">Based on ${data.sources.length} source${data.sources.length === 1 ? "" : "s"}</span>`
+      : "";
 
   const body = data.refused
     ? `<div class="not-covered">
@@ -383,17 +387,36 @@ function renderAnswer(question, data) {
   });
 }
 
+// Status steps shown while waiting, timed to the usual pipeline: the checks
+// and query expansion, then the search, then the answer call. Not streamed.
+const PROGRESS_STEPS = [
+  {after: 0, text: "Checking question…"},
+  {after: 1500, text: "Searching sources…"},
+  {after: 3000, text: "Writing answer…"},
+];
+let progressTimers = [];
+
+function stopProgress() {
+  progressTimers.forEach(clearTimeout);
+  progressTimers = [];
+}
+
 function renderLoading() {
+  stopProgress();
   result.innerHTML = `
     <div class="panel skeleton" aria-busy="true">
-      <div class="skeleton-status"><span class="spinner" aria-hidden="true"></span>Searching laws and official pages…</div>
+      <div class="skeleton-status"><span class="spinner" aria-hidden="true"></span><span id="progress-step"></span></div>
       <div class="skeleton-line" style="width:92%"></div>
       <div class="skeleton-line" style="width:85%"></div>
       <div class="skeleton-line" style="width:60%"></div>
     </div>`;
+  const step = document.getElementById("progress-step");
+  progressTimers = PROGRESS_STEPS.map(({after, text}) =>
+    setTimeout(() => { step.textContent = text; }, after));
 }
 
 function renderError(status, detail) {
+  stopProgress();
   let message = "Something went wrong. Please try again in a moment.";
   let style = "alert-err";
   if (status === 429) {

@@ -5,6 +5,7 @@ import re
 import numpy as np
 
 from ..config import BM25_B, BM25_K1
+from ..corpus.descriptions import search_text
 
 TOKEN_PATTERN = re.compile(r"\w+")
 
@@ -34,13 +35,14 @@ class BM25Index:
         """Build the index.
 
         Args:
-            chunks: Corpus chunks, each with a ``text`` field.
+            chunks: Corpus chunks, each with a ``text`` field; a chunk's
+                ``search_text`` (description + text) is indexed if present.
             k1: Term-frequency saturation. Higher values reward repeated terms more.
             b: Length normalisation, from 0 (none) to 1 (full).
         """
         self._k1 = k1
         self._b = b
-        self._tokens = [tokenize(chunk["text"]) for chunk in chunks]
+        self._tokens = [tokenize(search_text(chunk)) for chunk in chunks]
         self._counts = []
         document_frequency = {}
 
