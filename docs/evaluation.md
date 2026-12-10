@@ -13,7 +13,7 @@ these settings). Verdict counts: [answer_quality.json](../eval_results/answer_qu
 | Decision accuracy: answered in scope or declined out of scope, dev / held-out (without h04) | 99/100 / 39/39 | **100/100 / 39/39** |
 | Held-out retrieval, MRR@6 (35 questions) | 0.900 | **0.930** |
 | Held-out retrieval, Hit@6 (35 questions) | 97.1% | **100%** |
-| Held-out retrieval, Recall@6 (share of the facts needed for the answer in the top 6) | 0.921 | **0.950** |
+| Held-out retrieval, Recall@6 (35 questions; share of the facts needed for the answer in the top 6) | 0.921 | **0.950** |
 | Held-out retrieval, Precision@6 (35 questions) | 0.448 | **0.486** |
 | Held-out groundedness / citation correctness (122 claims, judged by Claude) | – | **99.2% / 94.3%** |
 | Held-out answer relevance (35 answers, judged by Claude) | – | **34/35** relevant, 1 partly, 0 off-topic |
