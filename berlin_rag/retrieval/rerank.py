@@ -215,8 +215,8 @@ def build_scorer(
     if reranker == "pinecone":
         if not pinecone_api_key:
             logger.warning(
-                "RERANKER is pinecone but no PINECONE_API_KEY is set; "
-                "every question will use the fused order"
+                "RERANKER is pinecone but no PINECONE_API_KEY is set: every "
+                "question will use the 70/30 fused order (fallback), not the reranker"
             )
         return PineconeScorer(pinecone_api_key)
     raise ValueError(f"Unknown reranker {reranker!r}; use 'local' or 'pinecone'")

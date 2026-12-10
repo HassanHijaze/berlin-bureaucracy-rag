@@ -326,7 +326,10 @@ update it without notice, so this parity result holds for the date it was measur
 **Choosing the reranker:** `RERANKER=local` (default) loads the cross-encoder in the app (~2.3 GB
 of RAM). `RERANKER=pinecone` with `PINECONE_API_KEY` uses Pinecone's hosted model instead and
 never loads the local one, e.g. for a small Render instance (set both as environment variables
-there; for Docker, put them in `API.env`). The free Starter plan allows 500 rerank requests per
+there; for Docker, put them in `API.env`). The Docker image sets `RERANKER=pinecone`, because the
+local model doesn't fit a 512 MB instance: measured with stubbed APIs
+([measure_memory.py](../scripts/measure_memory.py)), the app peaks at ~181 MB with Pinecone and at
+~3.4 GB once the local model loads (Windows RSS). The free Starter plan allows 500 rerank requests per
 month; beyond that, answers use the fused order (`"reranker": "fallback"`). Parity check against
 the local model (40 dev questions): `python data/eval/reranker_parity.py --yes`. Pinecone's
 hosted bge-reranker-v2-m3 matches the local model on 39 of 40 dev questions (same top 6; same

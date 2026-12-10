@@ -19,6 +19,12 @@ RUN useradd --create-home --uid 1000 app \
 
 USER app
 
+# Deployment always uses the Pinecone-hosted reranker: the local cross-encoder
+# (torch + a 2.3 GB model) doesn't fit a 512 MB instance. Local development
+# keeps the default (local). Set PINECONE_API_KEY at runtime; without it,
+# answers use the 70/30 fused order.
+ENV RERANKER=pinecone
+
 EXPOSE 8000
 
 CMD ["uvicorn", "berlin_rag.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

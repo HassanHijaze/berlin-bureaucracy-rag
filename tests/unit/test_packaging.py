@@ -36,3 +36,9 @@ def test_ci_installs_cpu_torch_before_the_requirements():
     assert text.index(f"pip install -r {TORCH_FILE}") < text.index(
         "pip install -r requirements.txt"
     )
+
+
+def test_docker_image_uses_the_pinecone_reranker():
+    text = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+
+    assert "ENV RERANKER=pinecone" in text.splitlines()

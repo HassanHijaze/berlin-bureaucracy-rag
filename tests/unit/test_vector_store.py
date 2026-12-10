@@ -236,3 +236,38 @@ def test_numpy_and_qdrant_give_the_same_ids_and_scores(corpus, query_chunks):
         chunk_key(chunks[i]) for i in numpy_top
     ]
     np.testing.assert_allclose(qdrant_scores, numpy_scores, atol=TOLERANCE, rtol=0)
+
+
+def test_points_are_uploaded_in_batches(monkeypatch):
+    # Qdrant's local mode lists every point of one call at once, so the
+    # store must make one call per batch to keep the startup peak small.
+    _, chunks = build_corpus()
+    vectors = cached_vectors(chunks).astype(np.float32)
+    sizes = []
+    real_upload = QdrantClient.upload_points
+
+    def counting_upload(self, collection_name, points, **kwargs):
+        points = list(points)
+        sizes.append(len(points))
+        return real_upload(self, collection_name, points, **kwargs)
+
+    monkeypatch.setattr(QdrantClient, "upload_points", counting_upload)
+    store = QdrantStore(chunks, vectors, MEMORY)
+
+    assert sum(sizes) == len(chunks)
+    assert max(sizes) <= vector_store.UPLOAD_BATCH_SIZE
+    assert len(sizes) > 1
+    query = vectors[0]
+    assert np.allclose(
+        store.scores(query), cosine_similarities(vectors, query), atol=TOLERANCE
+    )
+
+
+def test_float32_and_float64_vectors_give_identical_qdrant_scores():
+    _, chunks = build_corpus()
+    vectors = cached_vectors(chunks)
+    full = QdrantStore(chunks, vectors, MEMORY)
+    half = QdrantStore(chunks, vectors.astype(np.float32), MEMORY)
+
+    for row in (0, 100, 400, len(chunks) - 1):
+        assert np.array_equal(full.scores(vectors[row]), half.scores(vectors[row]))

@@ -915,3 +915,45 @@ def test_structured_cut_off_answer_gets_the_truncated_message(hits, monkeypatch)
 
 def test_answer_limit_leaves_room_for_reasoning():
     assert answer.MAX_COMPLETION_TOKENS_ANSWER >= 4000
+
+
+def fake_loader(monkeypatch, reranker, key, store):
+    chunks = [{"text": "Register within two weeks.", "source": "a.md", "index": 0}]
+    monkeypatch.setattr(answer, "build_corpus", lambda: ([{}], chunks))
+    monkeypatch.setattr(answer, "cached_vectors", lambda chunks: np.ones((1, 3)))
+    monkeypatch.setattr(answer, "build_vector_store", lambda chunks, vectors: store)
+    monkeypatch.setattr(
+        answer,
+        "get_settings",
+        lambda: Settings(_env_file=None, reranker=reranker, pinecone_api_key=key),
+    )
+
+
+@pytest.mark.parametrize("reranker", ["local", "pinecone"])
+def test_startup_logs_the_active_reranker(monkeypatch, caplog, reranker):
+    fake_loader(monkeypatch, reranker, "pc-test", None)
+
+    with caplog.at_level("INFO"):
+        answer.load_answer_generator()
+
+    assert f"Active reranker: {reranker}" in caplog.text
+
+
+def test_pinecone_without_a_key_warns_about_the_fallback(monkeypatch, caplog):
+    fake_loader(monkeypatch, "pinecone", None, None)
+
+    with caplog.at_level("WARNING"):
+        generator = answer.load_answer_generator()
+
+    assert "no PINECONE_API_KEY" in caplog.text
+    assert "70/30 fused order" in caplog.text
+    assert isinstance(generator.retriever._scorer, PineconeScorer)
+
+
+def test_retriever_vectors_are_float32_with_qdrant_and_float64_without(monkeypatch):
+    store = SimpleNamespace(scores=lambda vector: np.zeros(1))
+    fake_loader(monkeypatch, "pinecone", "pc-test", store)
+    assert answer.load_answer_generator().retriever.vectors.dtype == np.float32
+
+    fake_loader(monkeypatch, "pinecone", "pc-test", None)
+    assert answer.load_answer_generator().retriever.vectors.dtype == np.float64
