@@ -4,14 +4,11 @@ Eine Zustimmung der BA zur Erteilung einer AE zum Studium ist nicht erforderlich
 16b.0.1. örtliche Zuständigkeit
 Stellt ein Studierender bzw. Promotionsstudent einer Hochschule oder vergleichbaren Bildungseinrichtung einen Antrag auf
 Erteilung einer Erlaubnis gem. § 16b, so gilt bezüglich unserer 
- Folgendes:
-örtlichen Zuständigkeit
+örtlichen Zuständigkeit Folgendes:
 Maßgeblich ist gem. § 3 Abs. 1 Nr. 3 a VwVfG der gewöhnliche Aufenthalt des Antragstellers. Danach kommt es darauf an,
 wo sich jemand unter solchen Umständen aufhält, die erkennen lassen, dass er an diesem Ort oder in diesem Gebiet nicht
 nur vorübergehend verweilt (vgl. Legaldefinition des § 30 Abs. 3 Satz 2 SGB I). Regelmäßig ist von einem gewöhnlichen
-
- auszugehen, wenn der Antragsteller in Berlin gemeldet ist.
-Aufenthalt in Berlin
+Aufenthalt in Berlin auszugehen, wenn der Antragsteller in Berlin gemeldet ist.
 Ist der Studierende an einer Hochschule oder Bildungseinrichtung außerhalb der Länder Berlin oder Brandenburg
 eingeschrieben, muss er nachweisen, dass sein gewöhnlicher Aufenthalt dennoch in Berlin ist. Die hierzu vom Ausländer
 vorzulegenden Nachweise (z.B. melderechtliche Anmeldung, Mietvertrag, Kontoauszüge, Praktikumsnachweise) sind in
@@ -44,22 +41,15 @@ Eine Verlängerung für eine Fachkraft mit akademischer Ausbildung kommt insbeso
 § 16b Absatz 1 regelt Aufenthalte zum Zweck des Vollzeitstudiums an einer staatlichen Hochschule, an einer staatlich
 anerkannten Hochschule oder an einer vergleichbaren Bildungseinrichtung. Zum Begriff der Bildungseinrichtung vgl. VAB A
 2.12c.
-Klarstellend werden 
- (studienvorbereitende Sprachkurse, Pflichtpraktika und
-studienvorbereitende Maßnahmen
+Klarstellend werden studienvorbereitende Maßnahmen (studienvorbereitende Sprachkurse, Pflichtpraktika und
 Studienkollegs) in § 16b Abs. 1 S. 2 ausdrücklich entsprechend Artikel 3 Nr. 3 der REST-Richtlinie dem Aufenthaltszweck
 Studium zugerechnet. Die in § 16b Abs. 1 S. 1 aufgestellte Voraussetzung der Zulassung zum Studium ist auch dann erfüllt,
 wenn der Ausländer an studienvorbereitenden Maßnahmen teilnimmt. Der Nachweis der Zulassung wird durch die Vorlage
 des Zulassungsbescheides der Bildungseinrichtung im Original geführt.
 Nach dem Wortlaut des § 16b Abs. 1 handelt es sich bei der Entscheidung über die Erteilung einer Aufenthaltserlaubnis um
 eine 
-- und nicht um eine Ermessensentscheidung.
-Anspruchs
-So 
- das Visum zur Einreise bzw. die 
- Aufenthaltserlaubnis zum Studium zu erteilen, wenn die gesetzlichen
-ist
-erstmalige
+Anspruchs- und nicht um eine Ermessensentscheidung.
+So ist das Visum zur Einreise bzw. die erstmalige Aufenthaltserlaubnis zum Studium zu erteilen, wenn die gesetzlichen
 Voraussetzungen vorliegen.
 Dies ist der Fall, wenn
 die allgemeinen Erteilungsvoraussetzungen des § 5 AufenthG erfüllt sind,
@@ -72,8 +62,8 @@ Bundesgebiet tatsächlich zur Aufnahme eines Studiums dient oder andere Zwecke v
 wird der Anwendungsbereich der REST-Richtlinie nicht eingeschränkt, vielmehr dient diese Prüfung der Schlüssigkeit des
 Antrags dazu, jeder missbräuchlichen oder betrügerischen Inanspruchnahme des in der Richtlinie festgelegten Verfahrens
 vorzubeugen (VG Berlin, Urteil vom 19.12.2014, VG 9 K 515.13 V).
- Kein Anspruchsfall i.S.d. Richtlinie ist gegeben, wenn im Bundesgebiet die Verlängerung der Aufenthaltserlaubnis
 Merke:
+ Kein Anspruchsfall i.S.d. Richtlinie ist gegeben, wenn im Bundesgebiet die Verlängerung der Aufenthaltserlaubnis
 zum Studium aufgrund nicht ordnungsgemäß betriebenen Studiums versagt wurde, der Betreffende ausreist und das Visum
 zur Fortsetzung desselben Studiums beantragt. In diesen Fällen ist die Zustimmung zur Visaerteilung bzw. die Erteilung der
 Aufenthaltserlaubnis unter Hinweis auf die missbräuchliche Inanspruchnahme der REST-Richtlinie zu versagen.
@@ -104,8 +94,7 @@ im Falle der Beurlaubung von der Hochschule eine vorübergehende Fortsetzung des
 nach § 16b erlaubt werden (zu den Fällen einer Beurlaubung für einen mehr als sechsmonatigen Studien- oder
 Praktikumsaufenthalt im Ausland und den Möglichkeiten hier eine verlängerte Frist zur Wiedereinreise und Fortsetzung des
 Studiums zu genehmigen vgl. 
-).
-A.51.4.
+A.51.4.).
 16b.1.1.1 Definition Studium
 Gemäß Art. 3 Nr. 3 der REST-Richtlinie gilt als Student der Drittstaatsangehörige, der von einer höheren Bildungseinrichtung
 angenommen und im Hoheitsgebiet eines Mitgliedstaates zugelassen wurde, um als Haupttätigkeit ein
@@ -142,23 +131,15 @@ die Senatsverwaltung für Bildung, Jugend und Wissenschaft bedarf es dann nicht,
 Hochschulbetriebes gem. § 124a BerlHG. Die Prüfung, ob diese Voraussetzungen gegeben sind, obliegt der für die
 Hochschulen zuständigen Senatskanzlei.
 Ist 
-, ob es sich um eine 
- im Sinne des § 16b handelt, ist eine
-zweifelhaft oder strittig
-vergleichbare Bildungseinrichtung
+zweifelhaft oder strittig, ob es sich um eine vergleichbare Bildungseinrichtung im Sinne des § 16b handelt, ist eine
 schriftliche Stellungnahme der für Wissenschaft zuständigen Senatskanzlei einzuholen. Die schriftliche Stellungnahme kann
 insbesondere bei solchen Einrichtungen notwendig sein, die eine staatliche Anerkennung erst beantragt haben oder solchen
 Einrichtungen, die lediglich einzelne akkreditierte Studiengänge anbieten. Ggf. ist vor der Bitte um Stellungnahme zu prüfen,
-ob die Einrichtung zwischenzeitlich anerkannt wurde. Sofern ausländische Hochschulen in der 
- der
-anabin-Datenbank
+ob die Einrichtung zwischenzeitlich anerkannt wurde. Sofern ausländische Hochschulen in der anabin-Datenbank der
 Kultusministerkonferenz erfasst und mit dem Status „H+“ eingestuft sind, werden die Ableger dieser Hochschulen in
 Deutschland als vergleichbare Einrichtung im Sinne des § 16b Abs. 1 bewertet (laut Mitteilung der für Wissenschaft
 zuständigen Senatsverwaltung vom 10.07.2012). Zu Einrichtungen, die weder in der anabin-Datenbank noch als private
- erfasst sind, kann als Arbeitshilfe eine 
- herangezogen werden.
-Berliner Hochschule
-Liste
+Berliner Hochschule erfasst sind, kann als Arbeitshilfe eine Liste herangezogen werden.
                                                          
 Zu bisher unbekannten Einrichtungen ist Rückfrage mit der Referatsleitung von B 1, 2 oder 3 zu halten.
 Zertifikatsstudien
@@ -176,14 +157,13 @@ Kursangebote an Hochschulen, die ohne Zugangsvoraussetzungen wahrgenommen werden
 Zertifikat enden, fallen jedoch nicht unter die Voraussetzungen des § 16 b.
 16b.1.1.2 Ausbildungsphasen eines Studiums
 Der Aufenthaltszweck Studium umfasst sämtliche mit dem Studium verbundenen 
-. Abhängig vom
-Ausbildungsphasen
+Ausbildungsphasen. Abhängig vom
 Einzelfall gehören danach dazu
 Sprachkurse, zur Studienvorbereitung, sofern bereits eine Zulassung zum Studium vorliegt,
 Studienkollegs oder andere Formen staatlich geförderter studienvorbereitender Maßnahmen (z.B. ein Propädeutikum),
 für das Studium erforderliche Praktika, sofern bereits eine Zulassung zum Studium vorliegt.
- Erforderliche oder empfohlene Praktika zählen vor der Zulassung zum Studium durch die Hochschule nicht zum
 Merke:
+ Erforderliche oder empfohlene Praktika zählen vor der Zulassung zum Studium durch die Hochschule nicht zum
 Aufenthaltszweck des Studiums. Es mangelt für die Erteilung einer Aufenthaltserlaubnis nach § 16b Abs. 1 in einem solchen
 Fall schon am Hauptmerkmal der Zulassung. Müssen für die Zulassung im Praktikum Kenntnisse, z.B. im Umgang mit
 Hochtechnologie, erworben werden, die im Herkunftsland nicht erworben werden können, soll beim Vorliegen der
@@ -191,44 +171,27 @@ Regelerteilungsvoraussetzungen für das Praktikum einem Visum zugestimmt bzw. ei
 Abs. 5 erteilt werden.
 Studierende in Bachelor-, Masterstudiengängen können sich, wenn alle Fächer und das praktische Studiensemester
 abgeschlossen sind und sie sich in der Abschlussarbeitsphase befinden, "exmatrikulieren", d.h. nicht mehr rückmelden.
-Damit sparen sie die Rückmeldegebühr für das letzte Semester. In diesen Fällen ist trotz 
- der
-Exmatrikulation
+Damit sparen sie die Rückmeldegebühr für das letzte Semester. In diesen Fällen ist trotz Exmatrikulation der
 Aufenthaltszweck – Abschluss des Studiums – noch nicht erreicht. Vor einer Verlängerung der Aufenthaltserlaubnis ist aber
 immer eine entsprechende Bescheinigung – etwa des betreuenden Hochschullehrers – über die Anmeldung der
 Abschlussarbeit zu verlangen.
 16b.1.1.3 Zulassungsbescheid
-Der 
- kann durch eine Studienplatzvormerkung einer Hochschule oder einer staatlichen, staatlich
-Zulassungsbescheid
+Der Zulassungsbescheid kann durch eine Studienplatzvormerkung einer Hochschule oder einer staatlichen, staatlich
 geförderten oder staatlich anerkannten Einrichtung zum Erlernen der deutschen Sprache ersetzt werden.
 Sofern ein bedingter Zulassungsbescheid vorliegt, kommt lediglich die Erteilung einer Aufenthaltserlaubnis nach Absatz 5 in
 Betracht.
-Soweit der Betroffene lediglich eine 
- vorlegt, handelt es sich schon gesetzessystematisch um
- 
-Merke:
-Bewerberbestätigung
+Merke: Soweit der Betroffene lediglich eine Bewerberbestätigung vorlegt, handelt es sich schon gesetzessystematisch um
 einen Fall des § 17 Abs. 2. Daher genügt die Bewerberbestätigung grundsätzlich nicht für die Erteilung einer
 Aufenthaltserlaubnis gem. § 16b Abs. 1 oder 5. Im Ergebnis gilt dasselbe für eine Bescheinigung einer Hochschule oder
 eines Studienkollegs, aus der sich lediglich ergibt, dass für die Entscheidung über den Zulassungsantrag die persönliche
 Anwesenheit des Ausländers am Hochschulort erforderlich ist.
 Den Universitäten und Fachhochschulen Berlins wurde mitgeteilt, dass auch bei Einreise mit einem D-Visum zum Zwecke
 des Studiums, einer Aufenthaltskarte oder Daueraufenthaltskarte oder einem anderen Aufenthaltstitel, der das Studium nicht
-ausschließt, die 
- möglich ist.
-Immatrikulation
-Auch bei einer abgelaufenen Aufenthaltserlaubnis gem. § 16b muss nicht zwingend eine bevorzugte 
- erfolgen,
-Bedienung
+ausschließt, die Immatrikulation möglich ist.
+Auch bei einer abgelaufenen Aufenthaltserlaubnis gem. § 16b muss nicht zwingend eine bevorzugte Bedienung erfolgen,
 sondern die Betroffenen erhalten einen Termin verbunden mit einer Fiktionsbescheinigung, um sich damit immatrikulieren zu
-können. Dies gilt natürlich nicht in den Fällen, in denen ein 
- gewünscht wird, der bisherige
-Studienplatzwechsel
-
-Aufenthaltstitel erloschen ist oder die Antragstellung erheblich verspätet erfolgt (vgl. 
-).
-A.81.4
+können. Dies gilt natürlich nicht in den Fällen, in denen ein Studienplatzwechsel gewünscht wird, der bisherige
+Aufenthaltstitel erloschen ist oder die Antragstellung erheblich verspätet erfolgt (vgl. A.81.4).
 16b.1.1.4. studienvorbereitende Maßnahmen
 § 16b Abs. 1 Sätze 2 und 3 nennen hierzu ausdrücklich studienvorbereitende Sprachkurse sowie den Besuch eines
 Studienkollegs. Durch die Umsetzung der REST-RL in nationales Recht zählt auch das für ein Studium erforderliche
@@ -236,15 +199,11 @@ Studienkollegs. Durch die Umsetzung der REST-RL in nationales Recht zählt auch 
 von § 16b Abs. 1. Vom Begriff der Studienvorbereitung sind aber auch weitere Formen staatlich geförderter Maßnahmen
 (z.B. ein Propädeutikum) umfasst.
 Für die Zulassung zum Studium darf die erforderliche Teilnahme an Deutschsprachkursen, Studienkollegs und anderen
-Formen staatlich geförderter studienvorbereitender Maßnahmen i.d.R. nicht länger als insgesamt 
- dauern. Die
-zwei Jahre
+Formen staatlich geförderter studienvorbereitender Maßnahmen i.d.R. nicht länger als insgesamt zwei Jahre dauern. Die
 gesetzlich zugelassene Ausübung einer Beschäftigung während der studienvorbereitenden Maßnahmen rechtfertigt kein
 Abweichen von diesem Regelzeitraum.
- Ein 
+Merke: Ein Anspruch
  auf die erstmalige Erteilung einer Aufenthaltserlaubnis zur Studienvorbereitung ist gemäß Art. 11 der
-Merke:
-Anspruch
 REST-Richtlinie gegeben, soweit bereits eine Zulassung einer höheren Bildungseinrichtung vorliegt und die weiteren
 Anspruchsvoraussetzungen vorliegen, vgl. hierzu A.16b.1.0. Dies ist bei der Zulassung zum Studienkolleg an einer
 Hochschule der Fall. In diesen Fällen ist die Aufenthaltserlaubnis auch zur Erlernung einer Fremdsprache zu erteilen, soweit
@@ -269,62 +228,30 @@ Sprachprogrammen oder dem Besuch von anderen – nicht ausdrücklich auf den Erw
 den Hochschulbesuch gerichteter – Sprachkursen. Allein der Umstand, dass ein Spracherwerb sich auch für den
 Hochschulbesuch als nützlich erweisen könnte, reicht für die Annahme einer Studienvorbereitung nicht aus.
 Zum Sprachkurs zum Erlernen einer Fremdsprache vgl. vorheriger „Merke“-Satz unter A.16b.1.1.4.
-Soweit gemäß VAB 
+Soweit gemäß VAB A.16f.3.
  ein Zweckwechsel von einem Sprachaufenthalt nach § 16f Abs. 1 ohne Durchführung des
-A.16f.3.
 Visumverfahrens direkt in einen Aufenthalt zur Studienvorbereitung nach § 16b Abs. 1 möglich ist, wird hinsichtlich der
 zulässigen Dauer der Studienvorbereitung das Ermessen zur Wahrung des Gleichbehandlungsgrundsatzes regelmäßig
 dahingehend ausgeübt, dass diese Zeiten des Sprachaufenthalts auf die Regeldauer der Studienvorbereitung von 2 Jahren
 angerechnet werden.
 16b.1.4. Sprachkenntnisse
-Der 
- wird zur Vermeidung unnötiger Doppelprüfungen von uns grundsätzlich nicht
-Nachweis der Sprachkenntnisse
+Der Nachweis der Sprachkenntnisse wird zur Vermeidung unnötiger Doppelprüfungen von uns grundsätzlich nicht
 verlangt, da die Berliner Hochschulen einen solchen Nachweis bereits zur Bedingung für die Zulassung machen bzw. diese
 Sprachkenntnisse im Rahmen einer studienvorbereitenden Maßnahme zunächst erworben werden sollen. Abs. 1 S. 4 ist
 damit praktisch nicht von Bedeutung.
 16b.2. Gültigkeitsdauer der Aufenthaltserlaubnis
-Die Aufenthaltserlaubnis 
-zum Zweck des Studiums und auch den studienvorbereitenden
- 
-16b.2.1.
- 
-...weggefallen...
-Maßnahmen (Pflichtpraktikum, Sprachkurs und Studienkolleg) 
-für 
-Jahr 
-erteilt 
-.
- 
-soll in der Regel
- 
-zwei
- 
-e
- 
-und verlängert werden
- 
-Bei 
-einer Aufenthaltserlaubnis 
-ist eine Gültigkeit 
-auch für mehr als zwei Jahre möglich.
- 
-...weggefallen...
- 
-zum Studium
- 
-aber
+16b.2.1. Die Aufenthaltserlaubnis ...weggefallen... zum Zweck des Studiums und auch den studienvorbereitenden
+Maßnahmen (Pflichtpraktikum, Sprachkurs und Studienkolleg) soll in der Regel für zwei Jahr e erteilt und verlängert werden .
+Bei ...weggefallen... einer Aufenthaltserlaubnis zum Studium ist eine Gültigkeit aber auch für mehr als zwei Jahre möglich.
 Nur ausnahmsweise soll die Geltungsdauer ein Jahr oder weniger betragen, z.B. bei einjährigen Studiengängen oder bei
  
-begründeten Zweifeln an ausreichenden Studienfortschritten. (vgl. § 16b Abs. 2 S. 1 sowie zur Geltungsdauer     .  . . zu
- )
-     
+begründeten Zweifeln an ausreichenden Studienfortschritten.
 Die Aufenthaltserlaubnis ist mit der folgenden Nebenbestimmung zu erteilen:
 „AE erlischt mit der Beendigung des Studiums an einer staatlich anerkannten Hochschule ohne Hochschulabschluss“.
 Zudem ist § 59 Abs. 4a AufenthV zu beachten und in allen Fällen des § 16b Abs. 1 stets ergänzend „Student“ einzutragen.
+16b.2.2.
 Steht das Studium in Zusammenhang mit einem Unions- oder multilateralen Programm mit Mobilitätsmaßnahmen
  
-16b.2.2.
 oder einer Vereinbarung zwischen zwei oder mehr Hochschuleinrichtungen, ist die Aufenthaltserlaubnis darüber mit der
 Nebenbestimmung „Studium im Rahmen des Programms…“ unter Benennung des Programms oder der Vereinbarung zu
 versehen (z.B. „Studium im Rahmen des Programms IES Abroad“.
@@ -349,8 +276,8 @@ des Aufenthalts ist – erhöhte Aufmerksamkeit zu widmen ist.
 Die Aufenthaltserlaubnis zur Fortsetzung des Studiums ist grundsätzlich nur zu verlängern, wenn ausreichende
 Studienfortschritte vorliegen. und der Abschluss des Studiums in einem angemessenen Zeitraum erreicht werden kann.
 Ausreichende Studienfortschritte liegen regelmäßig vor, solange der Ausländer die durchschnittliche Studiendauer in dem
- um nicht mehr als drei Bonus-Semester überschreitet. Die Hochschule teilt die durchschnittliche
 jeweiligen Studiengang
+ um nicht mehr als drei Bonus-Semester überschreitet. Die Hochschule teilt die durchschnittliche
 Fachstudiendauer in den einzelnen Studiengängen der Ausländerbehörde auf Anfrage mit. Bei der Berechnung der
 Fachsemesterzahl bleiben Zeiten der Studienvorbereitung (z.B. Sprachkurse, Studienkollegs, Praktika) außer Betracht.
 Wird bei der Verlängerung der Aufenthaltserlaubnis festgestellt, dass mit Ablauf der Geltungsdauer der zu verlängernden
@@ -358,27 +285,21 @@ Aufenthaltserlaubnis der oben beschriebene zeitliche Rahmen erreicht oder - ggf.
 Zusatzblatt der
 „Zur Verlängerung zu Studienzwecken ist eine Studienprognose erforderlich.“
 eingetragen.
+16b.2.5.
 Satz 5 setzt Art. 21 Abs. 3 der REST-RL in nationales Recht um. Um eine sachgerechte Entscheidung über die
  
-16b.2.5.
 Verlängerung der Aufenthaltserlaubnis sicherzustellen, kann die Bildungseinrichtung bei der Frage, ob ein
 ordnungsgemäßes Studium vorliegt, Studienfortschritte erzielt werden und daher das Studium in angemessener Zeit noch
 abgeschlossen werden kann, beteiligt werden. Vor dem Hintergrund des unverändert geltenden § 87 Abs. 1, der
 Bildungseinrichtungen wie Hochschulen von Übermittlungspflichten ausnimmt, sind Studienprognosen nach wie vor
 vorrangig über den ausländischen Studierenden zu verlangen. Ihn trifft eine Mitwirkungspflicht, § 82 Abs. 1 S. 3.
-In Einzelfällen kann eine Studienprognose 
- bereits dann gefordert
-(                                               .   )
-werden, wenn aufgrund der bisherigen Leistungen bzw. des Studienverlaufs Zweifel bestehen, dass das Studium innerhalb
-des oben genannten Zeitrahmens (durchschnittliche Studiendauer + 3 Bonussemester) abgeschlossen werden kann.
+In Einzelfällen kann eine Studienprognose bereits dann gefordert werden, wenn aufgrund der bisherigen Leistungen bzw.
+des Studienverlaufs Zweifel bestehen, dass das Studium innerhalb des oben genannten Zeitrahmens (durchschnittliche
+Studiendauer + 3 Bonussemester) abgeschlossen werden kann.
 Eine weitere Verlängerung kommt regelmäßig nur in Betracht, wenn die Ausbildungsstelle unter Berücksichtigung der
-individuellen Situation des ausländischen Studierenden 
- trotz
-den ordnungsgemäßen Verlauf des Studiums
+individuellen Situation des ausländischen Studierenden den ordnungsgemäßen Verlauf des Studiums trotz
 Überschreitens der oben beschriebenen Frist (z.B. anhand erkennbarer Studienfortschritte wie Leistungspunkte in BA und
-MA Studiengängen, Teilnahme an Prüfungen und Pflichtpraktika) 
- bescheinigt sowie die voraussichtliche
-nachvollziehbar
+MA Studiengängen, Teilnahme an Prüfungen und Pflichtpraktika) nachvollziehbar bescheinigt sowie die voraussichtliche
 weitere Dauer des Studiums in Semestern angibt.
 Wird eine diesen Anforderungen genügende und von der Ausländerbehörde geforderte Studienprognose nicht vorgelegt, ist
 die Voraussetzung eines Studienabschlusses in angemessener Zeit nicht nachgewiesen und wirkt bei der Abwägung über
@@ -392,21 +313,16 @@ ist die beantragte Verlängerung i.d.R. abzulehnen. Besteht allerdings ein beson
 Studienabschluss oder kann der Student eine besondere Härte nachweisen, kann die Aufenthaltserlaubnis verlängert
 werden. Gleiches gilt, wenn der Studienabschluss voraussichtlich innerhalb eines Jahres erreicht wird und das aktuelle
 Studienverhalten den Studienabschluss innerhalb dieses Zeitraumes konkret erwarten lässt.
- Zur Verfahrenserleichterung und aus Gründen der Verwaltungseffizienz kann die entsprechende Studienprognose in
 Merke:
+ Zur Verfahrenserleichterung und aus Gründen der Verwaltungseffizienz kann die entsprechende Studienprognose in
 einem formalisierten Verfahren und bei einem positiven Votum ohne gesonderte Begründung abgegeben werden. Lediglich
 in den Fällen, in denen keine positive Prognose möglich ist, wird die Prognose zur Ermöglichung einer qualifizierten
 Versagung des Antrags auf Verlängerung der Aufenthaltserlaubnis begründet. Den wissenschaftlichen Institutionen ist
 freigestellt, das Formular „Studienprognose“ zu verwenden (LABO 4328). Andere Studienprognosen sind zu akzeptieren,
 wenn sie Aussagen zu den o.g. relevanten Sachverhalten beinhalten.
-Die frühere Verlängerung einer Aufenthaltserlaubnis zu Studienzwecken ist grundsätzlich nicht geeignet, einen 
- auf eine Verlängerung über eine ordnungsgemäße Studiendauer hinaus zu rechtfertigen. Von
-Vertrauensschutz
+Die frühere Verlängerung einer Aufenthaltserlaubnis zu Studienzwecken ist grundsätzlich nicht geeignet, einen
+Vertrauensschutz auf eine Verlängerung über eine ordnungsgemäße Studiendauer hinaus zu rechtfertigen. Von
 Ausländern, denen der Aufenthalt allein zu Ausbildungszwecken gestattet worden ist, darf auch mit Blick auf den Grundsatz
-bereits dann gefordert werden, wenn aufgrund der bisherigen Leistungen bzw.
-des Studienverlaufs Zweifel bestehen, dass das Studium innerhalb des oben genannten Zeitrahmens (durchschnittliche
-Studiendauer + 3 Bonussemester) abgeschlossen werden kann.
-
 der Verhältnismäßigkeit regelmäßig die Rückkehr in ihre Heimat verlangt werden, wenn sie ihre Ausbildung bzw. ihr Studium
 nicht in angemessener Frist abschließen (OVG Berlin-Brandenburg, Beschluss vom 19.03.2009 - OVG 2 S 1.09 - u.a. unter
 Hinweis auf BVerwG, Beschluss vom 24.01.1994, InfAuslR 1994, S. 182; so auch OVG Berlin-Brandenburg, Beschluss vom
@@ -418,28 +334,10 @@ beseitigt).
 ...weggefallen...
  
  
-kraft Gesetzes eröffnete Möglichkeit berechtigt 
-. zur
-Die ...weggefallen... für 
- 
-jeden Aufenthaltstitel
- 
-nach §16b
- 
-...weggefallen..
-Beschäftigung an bis zu  
-Arbeitstagen 
-pro Jahr 
-.
- 
-140 vollen
- 
-...weggefallen...
- 
-(Arbeitskonto)
-Ein 
+Die ...weggefallen... für jeden Aufenthaltstitel nach §16b kraft Gesetzes eröffnete Möglichkeit berechtigt ...weggefallen.. . zur
+Beschäftigung an bis zu 140 vollen Arbeitstagen ...weggefallen... pro Jahr (Arbeitskonto) .
+Ein Arbeitstagekonto
  ist bei den Ausländerbehörden nicht zu führen. Der Begriff dient allein der anschaulichen Erläuterung
-Arbeitstagekonto
 des Prinzips; es handelt sich nicht um eine physische Aufzeichnung. Arbeitstagekonten haben sozialversicherungsrechtliche
 Gründe, um zwischen (noch) Studierenden und (schon) Beschäftigten unterscheiden zu können. Arbeitgeber sind mit der
 beschriebenen Handhabe durch die Sozialversicherungen vertraut, und nutzen für zahlreiche Arbeitsplätze gerade
@@ -452,12 +350,7 @@ nur
 im 
 Falle 
  
-zu 
-überprüfen. 
-konkreter 
-Hinweise 
-auf 
-Missbrauch
+konkreter Hinweise auf Missbrauch zu überprüfen.
 Beschäftigungen werden nach Abs. 3 S. 3 jeweils in der für den Ausländer günstigsten Weise auf das Arbeitstagekonto wie
 folgt angerechnet:
 1. jeder einzelne Tag mit bis zu vier Stunden als halber Arbeitstag und mit mehr als vier Stunden als ganzer Arbeitstag
@@ -506,59 +399,34 @@ Beschäftigung für Studienbewerber
 Siehe A.17.3
 16b.3.2. ...weggefallen...
 
-16b.3. 
-. studentische Nebentätigkeiten
-2.1
+16b.3. 2.1. studentische Nebentätigkeiten
 Daneben ist ausländischen Studierenden die Möglichkeit eröffnet, ohne zeitliche Beschränkung studentische
 Nebentätigkeiten an der Hochschule oder an einer anderen wissenschaftlichen Einrichtung auszuüben. Zu den
 studentischen Nebentätigkeiten sind auch solche Beschäftigungen zu rechnen, die sich auf hochschulbezogene Tätigkeiten
 im fachlichen Zusammenhang mit dem Studium in hochschulnahen Organisationen (wie z.B. Tutoren in Wohnheimen der
 Studentenwerke, Tätigkeiten in der Beratungsarbeit der Hochschulgemeinden, der Asten und des World University Service)
 beschränken. Bei Abgrenzungsschwierigkeiten soll die Hochschule beteiligt werden.
-Bei der Auslegung des Begriffs der 
- (§ 16b Abs. 3 S. 
-) sollte großzügig verfahren
-„studentischen Nebentätigkeit“
- 
-2
+Bei der Auslegung des Begriffs der „studentischen Nebentätigkeit“ (§ 16b Abs. 3 S. 2 ) sollte großzügig verfahren
 werden. Erfasst wird nicht nur die „klassische“ wissenschaftliche Hilfskraft. Auch Tätigkeiten an außeruniversitären
 Forschungseinrichtungen oder von Promotionsstudenten als wissenschaftliche Mitarbeiter (Promovierende, die als
 Studierende immatrikuliert sind, unabhängig vom Umfang der Tätigkeit), sind hierunter zu fassen.
-Liegt dagegen ein 
- bzw. eine 
- zwischen dem Leiter des Forschungsprojekts und
-Arbeitsvertrag
-Aufnahmevereinbarung
-einem sonstigen 
+Liegt dagegen ein Arbeitsvertrag bzw. eine Aufnahmevereinbarung zwischen dem Leiter des Forschungsprojekts und
+einem sonstigen Promovierenden
  (Promovierender, der nicht als Student immatrikuliert ist) vor, so ist eine AE nach § 18d
-Promovierenden
 zu erteilen, so auch die allgemeinen Erteilungsvoraussetzungen vorliegen.
 Keine studentischen Nebentätigkeiten sind allerdings 
-, die keinen eigentlichen
-Beschäftigungen beim Studentenwerk
+Beschäftigungen beim Studentenwerk, die keinen eigentlichen
 Bezug zum Studium haben. Hier ist etwa an Hilfstätigkeiten in der Mensa o.ä. zu denken. Diese Tätigkeit wäre auf  
  
 140
-ganze oder  
-halbe Tage beschränkt.
- 
-280
-16b.3. 
- Praktika und Hospitationen
-2.2.
+ganze oder 280 halbe Tage beschränkt.
+16b.3. 2.2. Praktika und Hospitationen
 Praktika, die vorgeschriebener Bestandteil des Studiums oder zur Erreichung des Ausbildungszieles nachweislich
 erforderlich sind, sind als zustimmungsfreie Beschäftigungen nach § 15 Nr. 2 BeschV keine Beschäftigung i.S.v. § 16b Abs.
-3. Sie werden entsprechend nicht auf die Beschäftigungszeit von 
--Tagen angerechnet.
- 
-140/280
-Arbeitet ein Student bei einer Firma während seines Studiums im Rahmen der erlaubten 
-Tage und möchte nun bei
- 
-140
-dieser Firma zusätzlich auch ein 
+3. Sie werden entsprechend nicht auf die Beschäftigungszeit von 140/280 -Tagen angerechnet.
+Arbeitet ein Student bei einer Firma während seines Studiums im Rahmen der erlaubten 140 Tage und möchte nun bei
+dieser Firma zusätzlich auch ein Pflichtpraktikum
  ableisten, so ist dies ohne weiteres möglich, ohne dass die Zeit des
-Pflichtpraktikum
  
 Praktikums auf die
  
@@ -568,37 +436,27 @@ Nebenbestimmung im Sinne von "Praktikum erlaubt…" entbehrlich.
 Sonstige empfohlene oder freiwillige Beschäftigungen, die als Praktika bezeichnet werden, kommen als
 zustimmungspflichtige Beschäftigungen in Betracht (zur Möglichkeit für Studierende und Absolventen aus-ländische
 Hochschulen einen Titel gem. § 16a AufenthG i.V.m. § 15 Nr. 4 bzw. 6 BeschV erhalten zu können, vgl. 
-).
-B.BeschV.15.
+B.BeschV.15.).
 Hospitationen bedürfen nicht der Zustimmung der Bundesagentur für Arbeit. Die Hospitation ist kein
 Beschäftigungsverhältnis und ist gekennzeichnet durch die Sammlung von Kenntnissen und Erfahrungen in einem
 Tätigkeitsbereich ohne zeitliche und inhaltliche Festlegung und ohne rechtliche und tatsächliche Eingliederung in den
 Betrieb. Aufschluss kann der Praktikums-/ Hospitationsvertrag geben (vgl. A.2.2.).
-16b.3. 
- selbstständige Tätigkeit
-2.3.
+16b.3. 2.3. selbstständige Tätigkeit
 Nach § 21 Abs. 6 kann die selbständige Erwerbstätigkeit im Ermessen erlaubt werden. Dieses wird grundsätzlich zugunsten
 der Studierenden ausgeübt, wenn der Studienfortschritt nicht gefährdet ist.
-16b.3.  häufige Nebenbestimmungen
-1.
-16b.3. 
- Studienvorbereitung
-1.1.
+16b.3. 1. häufige Nebenbestimmungen
+16b.3. 1.1. Studienvorbereitung
 „Erlischt mit Nichtantritt oder mit Abbruch studienvorbereitender Maßnahmen“
 „Beschäftigung, die insgesamt 140 Tage im Jahr nicht überschreitet (Arbeitszeitkonto), sowie Ausübung studentischer
 Nebentätigkeit erlaubt.“
 „Selbstständige Tätigkeit erlaubt."
-16b.3. 
- Studium
-1.2.
+16b.3. 1.2. Studium
 „Erlischt mit der Beendigung des Studiums an einer staatlich anerkannten Hochschule ohne Hochschulabschluss“.
 „Student“
 „Beschäftigung, die insgesamt 140 Tage im Jahr nicht überschreitet (Arbeitszeitkonto), sowie Ausübung studentischer
 Nebentätigkeit erlaubt.“
 „Selbstständige Tätigkeit erlaubt."
-16b.3. 
- Programmstudierende
-1.3.
+16b.3. 1.3. Programmstudierende
 „Erlischt mit der Beendigung des Studiums an einer staatlich anerkannten Hochschule ohne Hochschulabschluss“.
 „Student“
 „Beschäftigung, die insgesamt 140 Tage im Jahr nicht überschreitet (Arbeitszeitkonto), sowie Ausübung studentischer
@@ -607,9 +465,7 @@ Nebentätigkeit erlaubt.“
 „Studium im Rahmen des Programms…“
 (z.B. „Studium im Rahmen des Programms IES Abroad“.
 
-16b.3. 
- Langzeitstudierende
-1.4.
+16b.3. 1.4. Langzeitstudierende
 „Zur Verlängerung zu Studienzwecken ist eine Studienprognose erforderlich.“
 „Erlischt mit der Beendigung des Studiums an einer staatlich anerkannten Hochschule ohne Hochschulabschluss“.
 „Student“
@@ -623,27 +479,17 @@ einen anderen Aufenthaltstitel, zu dem die Erteilungsvoraussetzungen erfüllt we
 Erteilung der Aufenthaltserlaubnis nach § 19c Abs. 1 für eine in der BeschV geregelte vorübergehende Beschäftigung.
 ...weggefallen...
 Für den Regelfall, dass durch den Studienabbruch bzw. den Abbruch der Studienvorbereitung eine auflösende Bedingung
-eintritt, beachte 
- Die Aufenthaltserlaubnis ist erloschen.
-A.12.2.1.2.
+eintritt, beachte A.12.2.1.2. Die Aufenthaltserlaubnis ist erloschen.
 16b.4.1.1-3. ...weggefallen...
 16b.4.1.4 Studiengangwechsel
-Ein 
- ist zuzulassen, wenn bei Gesamtbetrachtung des bisherigen Studienverlaufs davon auszugehen
-Studiengangwechsel
+Ein Studiengangwechsel ist zuzulassen, wenn bei Gesamtbetrachtung des bisherigen Studienverlaufs davon auszugehen
 ist, dass ein ordnungsgemäßes Studium vorliegt. Dies gilt für einen Wechsel zwischen verschiedenen Hochschularten
 entsprechend (z.B. Wechsel von einem Universitätsstudium zu einem Fachhochschulstudium in derselben Fachrichtung).
-Wird ein Studium ordnungsgemäß betrieben und abgeschlossen, 
- die Aufenthaltserlaubnis für ein 
- bei
-ist
-weiteres Studium
+Wird ein Studium ordnungsgemäß betrieben und abgeschlossen, ist die Aufenthaltserlaubnis für ein weiteres Studium bei
 Vorliegen der Voraussetzungen für die Verlängerung der Aufenthaltserlaubnis zu erteilen. Es ist allein maßgeblich, dass das
 Studium ordnungsgemäß betrieben wird.
 16b.4.1.5.  zulässige Schwerpunktverlagerung
-Kein Fachrichtungswechsel, sondern lediglich eine stets 
- im Rahmen des Studiums
-zulässige Schwerpunktverlagerung
+Kein Fachrichtungswechsel, sondern lediglich eine stets zulässige Schwerpunktverlagerung im Rahmen des Studiums
 liegt vor, wenn
 sich aus den entsprechenden Ausbildungsbestimmungen ergibt, dass die betroffenen Studiengänge bis zum Wechsel
 identisch sind oder darin vorgeschrieben ist, dass die im zunächst durchgeführten Studiengang erbrachten Semester auf
@@ -669,9 +515,7 @@ Grundsätzlich wird allerdings zur Vermeidung von Missbrauch die Nebenbestimmung
 verfügt.
 16b.4.2. Ausschluss der Niederlassungserlaubnis nach § 9
 
-Während der Geltungsdauer einer Aufenthaltserlaubnis nach § 16b darf  
- erteilt werden
-keine Niederlassungserlaubnis
+Während der Geltungsdauer einer Aufenthaltserlaubnis nach § 16b darf keine Niederlassungserlaubnis erteilt werden
 (siehe auch § 20 Abs. 4 Satz 4, § 16b Abs. 7 Satz 4). Sodann sind die Zeiten allerdings im Rahmen des § 9 Abs. 2 Satz 1
 Nr. 1 anrechenbar (beachte A.9.4.3.), wenn zwischenzeitlich ein Zweckwechsel vollzogen und etwa eine AE nach § 18b
 erteilt wurde.
@@ -805,8 +649,7 @@ des Betriebspraktikums erteilt werden. Im eAT ist als Rechtsgrundlage einheitlic
 Wird zur Verlängerung eine Zulassung der Ausbildungseinrichtung nachgewiesen, ist der Wechsel in eine
 Aufenthaltserlaubnis nach § 16b Abs. 1 in der Regel zuzulassen (A.16b.1.). Aufenthalte nach § 16b Abs.5 S. 1 Nr. 3 finden
 keine Anrechnung auf die Zeiten der studienvorbereitenden Maßnahmen nach § 16b Abs. 1 S. 2 und 3.
- Frei
-16b.5.2-3.
+16b.5.2-3. Frei
 16b.6. Hochschulwechsel vor Widerruf, Rücknahme oder Verkürzung
 Nach dem klaren Wortlaut der Norm, haben Inhaber einer Aufenthaltserlaubnis nach § 16b Abs. 1 und 5 einen Anspruch
 darauf, sich vor der Rücknahme (§ 48 VwVfG), dem Widerruf (§ 52 Abs. 3) oder der Verkürzung (§ 7 Abs. 2 S. 2) ihres
@@ -822,8 +665,7 @@ Beschäftigung verhängt;
 die Bildungseinrichtung wurde zu dem Zweck gegründet oder betrieben, die Einreise von Ausländern zu erleichtern;
 die Bildungseinrichtung befindet sich in Abwicklung oder wurde bereits abgewickelt.
 Insofern bestehen Überschneidungen mit den allgemeinen Ablehnungsgründen in § 19f (vgl. VAB 
-)
-A.19f.
+A.19f.)
 Damit Studenten ihren Anspruch auch praktisch geltend machen können, ist der aufenthaltsbeendende Bescheid nicht vor
 Beginn des folgenden Semesters und nicht vor Ablauf von 9 Monaten zu erlassen. Gleichwohl ist der Student zeitnah zur
 drohenden Aufenthaltsbeendigung anzuhören. In der Anhörung ist gesondert auf die Rechtsfolgen des Absatzes 6
@@ -858,26 +700,18 @@ Bezüglich der Möglichkeit eine Aufenthaltserlaubnis nach Abs. 7 im Bundesgebie
 ein Absehen vom erforderlichen nationalen Visum im Rahmen des Ermessens nach § 5 Abs. 2 S. 2 in Betracht, wenn es
 dem Antragsteller nicht zuzumuten ist, das Visumsverfahren nachzuholen. Dies dürfte zumindest dann der Fall sein, wenn
 der Beginn des hiesigen Studiums kurz bevorsteht.
- Die Schutzberechtigten müssen in einem anderen Mitgliedstaat der Europäischen Union bereits seit mindestens
 16b.7.1.
+ Die Schutzberechtigten müssen in einem anderen Mitgliedstaat der Europäischen Union bereits seit mindestens
 zwei Jahren ein Studium betrieben haben sowie nachweisen, dass sie ihr Studium im Bundesgebiet im Rahmen eines
 Unions- oder multilateralen Programms mit Mobilitätsmaßnahmen durchführen bzw. eine Vereinbarung zwischen zwei oder
 mehr Hochschulen vorliegt. Letztlich ist die Zulassung der Bildungseinrichtung vorzulegen. Für die letzten beiden
 Voraussetzungen vgl. A.16c.1.2-3.
- Die 
+16b.7.2. Die Erteilungsdauer
  ist auf die Durchführung des Programms begrenzt; in Fällen, in denen das Studium im
-16b.7.2.
-Erteilungsdauer
 Bundesgebiet nicht im Rahmen eines Programms absolviert wird, darf die Dauer des Studiums in Deutschland höchstens
-360 Tage betragen. Als Rechtsgrundlage ist § 16 Abs.  7 in den eAT einzutragen.
- Der Zugang zu einer 
- richtet sich nach § 16b Abs. 3. Siehe A.16b.3.
-16b.7.3.
-Erwerbstätigkeit
+360 Tage betragen. Als Rechtsgrundlage ist § 16 Abs. 7 in den eAT einzutragen.
+16b.7.3. Der Zugang zu einer Erwerbstätigkeit richtet sich nach § 16b Abs. 3. Siehe A.16b.3.
 16b.7.4.  Ausschluss der Niederlassungserlaubnis
-Während der Dauer der Aufenthaltserlaubnis nach § 16b Abs.  7 kommt die Erteilung einer 
- nicht
-Niederlassungserlaubnis
-in Betracht. § 16b Abs.  7 S.  4 stellt dies ausdrücklich klar.
- frei
-16b.8.
+Während der Dauer der Aufenthaltserlaubnis nach § 16b Abs. 7 kommt die Erteilung einer Niederlassungserlaubnis nicht
+in Betracht. § 16b Abs. 7 S. 4 stellt dies ausdrücklich klar.
+16b.8. frei

@@ -1,4 +1,6 @@
 import re
+import threading
+import time
 
 import pytest
 
@@ -36,3 +38,42 @@ def test_limiter_resets_on_a_new_day(limiter, calendar):
     assert limiter.is_exhausted() is False
     assert limiter.requests_today == 0
     assert limiter.requests_total == 2
+
+
+def test_try_acquire_counts_until_the_limit(limiter):
+    assert [limiter.try_acquire() for _ in range(3)] == [True, True, False]
+    assert limiter.requests_today == 2
+    assert limiter.requests_total == 2
+
+
+def test_requests_today_resets_at_midnight_without_a_request(limiter, calendar):
+    limiter.try_acquire()
+    calendar["today"] = "2026-11-03"
+
+    assert limiter.requests_today == 0
+
+
+def slow_today():
+    # Widens the gap between checking and counting, where requests used to race.
+    time.sleep(0.005)
+    return "2026-11-02"
+
+
+def test_concurrent_acquires_never_exceed_the_limit():
+    limit, threads = 10, 64
+    limiter = DailyRequestLimiter(limit=limit, today=slow_today)
+    start = threading.Barrier(threads)
+    results = []
+
+    def acquire():
+        start.wait()
+        results.append(limiter.try_acquire())
+
+    workers = [threading.Thread(target=acquire) for _ in range(threads)]
+    for worker in workers:
+        worker.start()
+    for worker in workers:
+        worker.join()
+
+    assert results.count(True) == limit
+    assert limiter.requests_today == limit

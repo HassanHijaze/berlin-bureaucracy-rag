@@ -1,9 +1,16 @@
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 from fastapi.testclient import TestClient
 
 from berlin_rag.api.main import create_app
 from berlin_rag.api.rate_limit import DailyRequestLimiter
+from berlin_rag.citations import cited_files
 from berlin_rag.config import DAILY_REQUEST_LIMIT
+from berlin_rag.generation.answer import GeneratedAnswer
+from berlin_rag.generation.prompts import is_refusal
 
 
 @pytest.fixture(scope="module")
@@ -23,11 +30,14 @@ def limiter(client):
 @pytest.fixture
 def model_reply(client, monkeypatch):
     reply = {"text": "Register within 14 days [bmg_en_17.txt]."}
-    monkeypatch.setattr(
-        client.app.state.answer_generator,
-        "ask",
-        lambda question: (reply["text"], []),
-    )
+
+    def generate(question):
+        text = reply["text"]
+        return GeneratedAnswer(
+            text, [], is_refusal(text), citations=sorted(cited_files(text))
+        )
+
+    monkeypatch.setattr(client.app.state.answer_generator, "generate", generate)
     return reply
 
 
@@ -81,10 +91,10 @@ def test_ask_detects_refusals(client, model_reply, limiter, reply, expected_resu
 
 
 def test_ask_hides_model_errors(client, limiter, monkeypatch, caplog):
-    def failing_ask(question):
+    def failing_generate(question):
         raise ConnectionError("upstream timeout with secret details")
 
-    monkeypatch.setattr(client.app.state.answer_generator, "ask", failing_ask)
+    monkeypatch.setattr(client.app.state.answer_generator, "generate", failing_generate)
     response = client.post("/ask", json={"question": "Anything?"})
 
     assert response.status_code == 502
@@ -102,3 +112,51 @@ def test_daily_limit_blocks_requests(client, model_reply, limiter):
     assert blocked.status_code == 429
     assert health["requests_today"] == DAILY_REQUEST_LIMIT
     assert health["requests_served"] == DAILY_REQUEST_LIMIT
+
+
+def test_concurrent_requests_respect_the_daily_limit(client, monkeypatch):
+    limit, requests = 5, 30
+    original_limiter = client.app.state.limiter
+    client.app.state.limiter = DailyRequestLimiter(limit=limit)
+    gate = threading.Barrier(requests, timeout=10)
+
+    def generate(question):
+        time.sleep(0.05)  # keep requests in flight together
+        text = "Register within 14 days [bmg_en_17.txt]."
+        return GeneratedAnswer(text, [], False, citations=["bmg_en_17.txt"])
+
+    monkeypatch.setattr(client.app.state.answer_generator, "generate", generate)
+
+    def post(_):
+        gate.wait()
+        return client.post("/ask", json={"question": "How long?"}).status_code
+
+    try:
+        with ThreadPoolExecutor(max_workers=requests) as pool:
+            codes = list(pool.map(post, range(requests)))
+        counted = client.app.state.limiter.requests_today
+    finally:
+        client.app.state.limiter = original_limiter
+
+    assert codes.count(200) == limit
+    assert codes.count(429) == requests - limit
+    assert counted == limit
+
+
+@pytest.mark.parametrize("used", ["local", "pinecone", "fallback", None])
+def test_ask_reports_the_reranker(client, limiter, monkeypatch, used):
+    def generate(question):
+        return GeneratedAnswer(
+            "Register within 14 days [bmg_en_17.txt].",
+            [],
+            False,
+            ["bmg_en_17.txt"],
+            reranker=used,
+        )
+
+    monkeypatch.setattr(client.app.state.answer_generator, "generate", generate)
+
+    response = client.post("/ask", json={"question": "How long?"})
+
+    assert response.status_code == 200
+    assert response.json()["reranker"] == used

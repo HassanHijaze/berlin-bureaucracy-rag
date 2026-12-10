@@ -1,0 +1,358 @@
+{
+  "built": "2026-12-09T11:04:47+00:00",
+  "git_commit": "6088b5193deab631f3fb8c5056f95da296b2fe05",
+  "git_dirty": true,
+  "embedding_model": "text-embedding-3-large",
+  "vector_fingerprint": "4e2c53771debd087",
+  "vector_file": "vectors_4e2c53771debd087.npy",
+  "qdrant_collection": "chunks_4e2c53771debd087_uuid5",
+  "point_ids": "uuid5 of chunk_id",
+  "chunk_count": 663,
+  "dimensions": 3072,
+  "descriptions_file": {
+    "path": "chunk_descriptions_v2.json",
+    "sha256": "d0d037fc4e7825a99b97eecab803b2fe6f49a82df700ee1af4f0639de9a83b9e"
+  },
+  "files": [
+    {
+      "path": "bmg_sections/bmg_de_17.txt",
+      "sha256": "8cf81b9729608dfbb363653aed9d7ca002ec510cccdac97404b6574bdba618fe",
+      "chunks": 3
+    },
+    {
+      "path": "bmg_sections/bmg_de_18.txt",
+      "sha256": "253067c3da0bc720255f42d018ffb235426ae19c99b462b93dc4b41f94e06229",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_de_19.txt",
+      "sha256": "193eda4042738246b0500fa8c1f4116171bc72981b0db9343a327bcaba37dbac",
+      "chunks": 4
+    },
+    {
+      "path": "bmg_sections/bmg_de_20.txt",
+      "sha256": "ba2de5982d18f503455436e81d4528de38ae27f7bd1c4dd250fdbec8aa2d7132",
+      "chunks": 1
+    },
+    {
+      "path": "bmg_sections/bmg_de_21.txt",
+      "sha256": "590f2c423243355f97a116c34c7f252170a55e90559216bb0a427d1bb73519db",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_de_22.txt",
+      "sha256": "dd4236b60f16c0c41f4a8421f9e343ca99e6e9a9ef3777903da065621ff5d79b",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_de_23.txt",
+      "sha256": "2bb7fd53a16b2a5fc758fbcb541cc2cb728ca79e2024127e3074085e29067249",
+      "chunks": 7
+    },
+    {
+      "path": "bmg_sections/bmg_de_23a.txt",
+      "sha256": "dcb1908699daa1d1e8fb8cd4391202870737d7f430e032b31be3b5d424bbcdaa",
+      "chunks": 3
+    },
+    {
+      "path": "bmg_sections/bmg_de_24.txt",
+      "sha256": "2140633956925035ab45fa7043a0abe19ea514885478b65eadd94e737d513375",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_de_26.txt",
+      "sha256": "a447f835fdde34301a3242de4d4378e255fa789a77d4e927cb64d157aafd0e03",
+      "chunks": 1
+    },
+    {
+      "path": "bmg_sections/bmg_de_27.txt",
+      "sha256": "b6493e7ca5136b4a7ef54f00045fc3207ef805ee157a42b212adb1361e246f7c",
+      "chunks": 7
+    },
+    {
+      "path": "bmg_sections/bmg_de_29.txt",
+      "sha256": "3951cca5487e9a71258dc8bcfdb1df344e0baf3146f230aeceac4ce140f80026",
+      "chunks": 9
+    },
+    {
+      "path": "bmg_sections/bmg_de_54.txt",
+      "sha256": "98feda189450a58cc2b76b899ad05176d4cd679d480ab4531afaaafe9d261638",
+      "chunks": 3
+    },
+    {
+      "path": "bmg_sections/bmg_en_17.txt",
+      "sha256": "73f298c88051e543bacacdd0e36db41ed8af15d29d8153d0b1818275a153df9a",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_en_18.txt",
+      "sha256": "2a935b8d5874760e9c30c7dd0f7cc3d485fbd15386e1a29e6328103f72b024a1",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_en_19.txt",
+      "sha256": "e5ba0d29f3a865fba7a3377be1e3516582b5e6ce03a30c9c66c919230e5abc57",
+      "chunks": 5
+    },
+    {
+      "path": "bmg_sections/bmg_en_20.txt",
+      "sha256": "8523bbdb26e8383e0f91dbb5e7786f2cc4311f0837f4620b7b9449de70ede351",
+      "chunks": 1
+    },
+    {
+      "path": "bmg_sections/bmg_en_21.txt",
+      "sha256": "dfc351a066e9546c386002b2cc77b940327c7e870bed402eba78683b67815b61",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_en_22.txt",
+      "sha256": "c420cd932d70496c28a63a4bd986e8368d68967230c50e46a72f02ddc9de4b91",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_en_23.txt",
+      "sha256": "799a2d51aff106eefa73ba2991f53a1c27ea19579d552f3bea4f80fe438caf0b",
+      "chunks": 7
+    },
+    {
+      "path": "bmg_sections/bmg_en_23a.txt",
+      "sha256": "f7b9f59bc820ca6aa94ebb228a7d02787fe7fc35a8f515b58eaa64fdd377f8ab",
+      "chunks": 3
+    },
+    {
+      "path": "bmg_sections/bmg_en_24.txt",
+      "sha256": "970d49e4e1f3b1b94e5dbf14446ec23b59ab7d893a57eaf4ea28bb11ba4e6bec",
+      "chunks": 2
+    },
+    {
+      "path": "bmg_sections/bmg_en_26.txt",
+      "sha256": "db28bcc28c641e28706089547a2d309c56e3edf2b4a32a4acff535299d19aab1",
+      "chunks": 1
+    },
+    {
+      "path": "bmg_sections/bmg_en_27.txt",
+      "sha256": "e9d187b4b5bf0784a5760ef658b0e53b892a29eef51702698ffae6f3e87f8c7f",
+      "chunks": 7
+    },
+    {
+      "path": "bmg_sections/bmg_en_29.txt",
+      "sha256": "8f28d0d441b85d3e1397566108cf29cf9cc32c1107ba3d30f83340d2180acae7",
+      "chunks": 9
+    },
+    {
+      "path": "bmg_sections/bmg_en_54.txt",
+      "sha256": "f189c92c85a276a1fb679bbf9486e15ff845a2d3b3ba98838d2b3956c018c530",
+      "chunks": 5
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_de_16.txt",
+      "sha256": "094ef5204ada8808d938f2d7392cd8f9763f15090f7607b6a16461fd376c86a9",
+      "chunks": 1
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_de_16b.txt",
+      "sha256": "98c6767833c6d9b5ed0cc92d8796b116bc477a1f502e441f8021ce60b0306d3d",
+      "chunks": 11
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_de_16f.txt",
+      "sha256": "19a31fed4d4cdcc5f12decf1be05edc077ca812c98425a51774b19e5290abf8f",
+      "chunks": 4
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_de_20.txt",
+      "sha256": "4433cfa35b6fb5333dd9108ef09b4baae0436d51f84a5499057a41ca2f0fd379",
+      "chunks": 3
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_de_5.txt",
+      "sha256": "3608d940e71753ab0ea320c5c60721f338ce4512ed18c406a5ad5dc0e3fad67c",
+      "chunks": 4
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_de_81.txt",
+      "sha256": "83d3d31fcb086ce231823f8c86e6717b9bd6d3f4aed2286884cb4845d35c6098",
+      "chunks": 9
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_en_16.txt",
+      "sha256": "9d24a271dd01718ab8f8e7520041a7436e4ed0d544c48ee81d72209712796308",
+      "chunks": 1
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_en_16b.txt",
+      "sha256": "74fdcdb77e91f81e3e94191b0b9ee1f2a6a7e4838232287753c4de75800a225d",
+      "chunks": 12
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_en_16f.txt",
+      "sha256": "dd04ad69fd54d8405daf8daf633a269a7b296a42b0767405e36f37715acc608f",
+      "chunks": 4
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_en_20.txt",
+      "sha256": "9f94c69b4fe2e3e9a3ddcfc9bf017b8a03c8dba95961ebb0a94fdeb90aea1590",
+      "chunks": 3
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_en_5.txt",
+      "sha256": "9a72435f8e854ac07dbfa4ebc326541964d6ba9ea42c1ac8d7c70cdbd6817c80",
+      "chunks": 6
+    },
+    {
+      "path": "aufenthg_sections/aufenthg_en_81.txt",
+      "sha256": "8fe20504e353b01ef3d18c0534c8b424dfe0d29dc5035ea487a14157388b7b51",
+      "chunks": 9
+    },
+    {
+      "path": "sgb_sections/sgb_de_10.txt",
+      "sha256": "2f32e7762f95aaac0539f6c102e17dedf13af1230b1159446d5fa28a706a9ce5",
+      "chunks": 11
+    },
+    {
+      "path": "sgb_sections/sgb_de_199a.txt",
+      "sha256": "55e8a0afb2086fbdc7df9f92f0750e837232633248c798dbc34cdea99984fb7d",
+      "chunks": 9
+    },
+    {
+      "path": "sgb_sections/sgb_de_5.txt",
+      "sha256": "8ae28b6904675b404359e171a68554ad801cb0eda4021328b07ff6fae3d45dcc",
+      "chunks": 30
+    },
+    {
+      "path": "sgb_sections/sgb_de_6.txt",
+      "sha256": "f41aa6aea2ffe8f49a6e182e83ce972bed2936d4ce8649f559b1f73e9012218a",
+      "chunks": 13
+    },
+    {
+      "path": "sgb_sections/sgb_de_7.txt",
+      "sha256": "15f8839f1a42a3ba1c97c49d5dede6d00f232f4d302befe895367d27f9a44602",
+      "chunks": 3
+    },
+    {
+      "path": "sgb_sections/sgb_de_8.txt",
+      "sha256": "3ae36b018b6040befb269426869e625448fa00dbd5a619276490a41b9175e95f",
+      "chunks": 7
+    },
+    {
+      "path": "sgb_sections/sgb_de_9.txt",
+      "sha256": "713cfa46eeff5b105e5f20b17f2fda9eb07fdf158c62bbceba9410c4a274320d",
+      "chunks": 8
+    },
+    {
+      "path": "aufenthv_sections/aufenthv_de_16.txt",
+      "sha256": "a714352851afa85becb6a804f920a3ad589170f588003140cfc7bf78164d1719",
+      "chunks": 1
+    },
+    {
+      "path": "aufenthv_sections/aufenthv_de_2.txt",
+      "sha256": "0578452f4338372bdae13adc10b330e96d0cc47ab5057e1aee18d44de26716c0",
+      "chunks": 1
+    },
+    {
+      "path": "aufenthv_sections/aufenthv_de_39.txt",
+      "sha256": "8e38de0f13369b7872f97d10412a8169a453c099ddef840ef683cf58bfb2ca9d",
+      "chunks": 12
+    },
+    {
+      "path": "aufenthv_sections/aufenthv_de_41.txt",
+      "sha256": "ef6a2b21a63422e3a4bff0ca4b55fac5cb5b76fb309ab40c014c64b80e318562",
+      "chunks": 2
+    },
+    {
+      "path": "aufenthv_sections/aufenthv_de_45.txt",
+      "sha256": "275f31645043a44b4b8d53a42af48817f6084ecd45885fa27db63400360a4e06",
+      "chunks": 2
+    },
+    {
+      "path": "aufenthv_sections/aufenthv_de_47.txt",
+      "sha256": "5ccdb4549d7de426911117fecd7d577f03dade82af23f19909fff60bdf7993ec",
+      "chunks": 9
+    },
+    {
+      "path": "vab_sections/vab_a16b.txt",
+      "sha256": "4374327bdd88eaf802d58d8db9f3fbe9c26e781602cd8b2919321375d69155c2",
+      "chunks": 113
+    },
+    {
+      "path": "vab_sections/vab_a16f.txt",
+      "sha256": "9e5a37b0c0f6c4834daaad6a013cff0d0455934834026f13352c298fb67b08bb",
+      "chunks": 31
+    },
+    {
+      "path": "vab_sections/vab_a20.txt",
+      "sha256": "384a75e5857b2f503bb7f9e175cb01d800b56ddea9fdaf0c5b2d464e7066f38a",
+      "chunks": 64
+    },
+    {
+      "path": "vab_sections/vab_a81.txt",
+      "sha256": "375a5dd4401411debffac2a59b75e914778b7fb80bf16fb3b34f1ac2bd9f1e3b",
+      "chunks": 53
+    },
+    {
+      "path": "anmeldung_hauptwohnung.md",
+      "sha256": "3eb6f1e3ac1a8f52e772e7f978068afd208b1ff9644783c8c3febcf452b95ec8",
+      "chunks": 21
+    },
+    {
+      "path": "anmeldung_hauptwohnung_leicht.md",
+      "sha256": "55bdf571898bff2821235eb8b5edc7b681adb7614d107fa01303f974d1c7ef1b",
+      "chunks": 14
+    },
+    {
+      "path": "anmeldung_nebenwohnung.md",
+      "sha256": "ddbe0525c68b6b9c26cf0c0044dd36bec7eab6b352c9a12e75bb110a818c1648",
+      "chunks": 11
+    },
+    {
+      "path": "gkv_versicherte.md",
+      "sha256": "73336169e8dc6ca364d8ea64b44d73b71b8ec3fdfdc24dfc895f4a9773cdeb38",
+      "chunks": 21
+    },
+    {
+      "path": "lea_aufenthaltserlaubnis_studium.md",
+      "sha256": "61b16855a066077a0d915c2dd3fbe8072a69a33055c228f4caa863967491e71f",
+      "chunks": 11
+    },
+    {
+      "path": "lea_erloeschen.md",
+      "sha256": "cb0275ac7792b62c97577a4a6e6217e04b50445300dd43c77e82b4ca6449dee1",
+      "chunks": 10
+    },
+    {
+      "path": "lea_krankenversicherung.md",
+      "sha256": "df6ecc74b0e2489bf5b074a45ba5a5e3712e4d2b28c59b6baf6631b8a32bed1b",
+      "chunks": 5
+    },
+    {
+      "path": "lea_kurzaufenthalt_90tage.md",
+      "sha256": "64f902e3542d2164311ac608d8720b510285dd7e167244c2dc263b8a7097efd8",
+      "chunks": 5
+    },
+    {
+      "path": "lea_studium.md",
+      "sha256": "a6da6ebe4d646b155a6624d4b7905c1565d47fc6c505ab1ab969d830084ae8a0",
+      "chunks": 12
+    },
+    {
+      "path": "lea_termine.md",
+      "sha256": "a6887db903535a850d44d8c79b6002d7e0baa4972865641a8a8dc79ccf585eb1",
+      "chunks": 9
+    },
+    {
+      "path": "lea_visum_national.md",
+      "sha256": "b66e19e39340a7d6eeff49deb6fb21ec6f7e809e435429c3611c7a6cb726cef4",
+      "chunks": 4
+    },
+    {
+      "path": "tk_studenten_ausland.md",
+      "sha256": "9b3c227d4dac0a32ae44970eb2ad448fd466a186a0624734545d977d2ca0cf29",
+      "chunks": 4
+    },
+    {
+      "path": "visum_studium.md",
+      "sha256": "ebe71f22ed21d378a386703c8bc1c53ad2b0184f8af714031990df62616bb2cb",
+      "chunks": 6
+    }
+  ]
+}
