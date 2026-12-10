@@ -334,7 +334,12 @@ def install_stubs(
     if not (CACHE_DIR / f"vectors_{corpus_fingerprint(chunks)}.npy").exists():
         raise SystemExit("No vector cache; run rebuild-index first (free).")
     patch.setattr(openai_client, "OpenAI", block_real_openai)
-    patch.setattr(openai_client, "_client", FakeOpenAI(cached_vectors(chunks), delays))
+    patch.setattr(
+        openai_client,
+        "_client",
+        # float32: the fake's own copy adds less to measured memory.
+        FakeOpenAI(cached_vectors(chunks).astype(np.float32), delays),
+    )
     if reranker == "stub":
         fake_scorer = FakePineconeScorer(delays["rerank"])
         patch.setattr(answer, "build_scorer", lambda *_: fake_scorer)

@@ -23,7 +23,10 @@ from .embeddings import corpus_fingerprint
 logger = logging.getLogger(__name__)
 
 MEMORY = ":memory:"
-UPLOAD_BATCH_SIZE = 256
+# Points are uploaded in batches: each point's vector is a Python list
+# (~75 KB for 3,072 floats), so all 663 at once would add ~50 MB to the
+# startup peak; 64 per batch keeps it at ~5 MB.
+UPLOAD_BATCH_SIZE = 64
 COLLECTION_PREFIX = "chunks_"
 # Part of the collection name, so collections with position IDs are rebuilt.
 POINT_ID_SCHEME = "uuid5"
@@ -120,18 +123,25 @@ class QdrantStore:
                 size=vectors.shape[1], distance=models.Distance.COSINE
             ),
         )
-        self._client.upload_points(
-            self._collection,
-            [
-                models.PointStruct(
-                    id=point_id(chunk),
-                    vector=vector.tolist(),
-                    payload=chunk_payload(chunk),
-                )
-                for chunk, vector in zip(chunks, vectors, strict=True)
-            ],
-            batch_size=UPLOAD_BATCH_SIZE,
-        )
+        # One call per batch: Qdrant's local mode turns all points of a call
+        # into one list (it ignores batch_size), so a single call would hold
+        # every vector as a Python list at once.
+        for start in range(0, self._size, UPLOAD_BATCH_SIZE):
+            end = start + UPLOAD_BATCH_SIZE
+            self._client.upload_points(
+                self._collection,
+                [
+                    models.PointStruct(
+                        id=point_id(chunk),
+                        vector=vector.tolist(),
+                        payload=chunk_payload(chunk),
+                    )
+                    for chunk, vector in zip(
+                        chunks[start:end], vectors[start:end], strict=True
+                    )
+                ],
+                batch_size=UPLOAD_BATCH_SIZE,
+            )
         logger.info(
             "Built Qdrant collection %s (%d points)", self._collection, self._size
         )

@@ -92,7 +92,7 @@ cp .env.example API.env            # then set OPENAI_API_KEY in API.env
 
 python -m berlin_rag.cli ask "How long do I have to register my address?"
 uvicorn berlin_rag.api.main:app --port 8000     # web app; API docs at /docs
-docker build -t berlin-bureaucracy-rag . && docker run --rm --env-file API.env -p 8000:8000 berlin-bureaucracy-rag
+docker build -t berlin-bureaucracy-rag . && docker run --rm --env-file API.env -p 8000:8000 berlin-bureaucracy-rag   # uses the Pinecone reranker: set PINECONE_API_KEY
 
 pip install -r requirements-dev.txt
 pytest                              # offline unit tests, no API key needed

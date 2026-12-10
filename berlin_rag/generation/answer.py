@@ -53,6 +53,16 @@ from .prompts import REFUSAL_TEXT, get_prompt, is_refusal
 
 logger = logging.getLogger(__name__)
 
+RERANKER_MESSAGES = {
+    "pinecone": (
+        "Active reranker: pinecone (hosted API; the local model is never loaded)"
+    ),
+    "local": (
+        "Active reranker: local (bge-reranker-v2-m3 loads on the first question, "
+        "~2.3 GB of memory)"
+    ),
+}
+
 
 def build_context(hits: list[Hit]) -> str:
     """Format retrieved chunks as the SOURCES section of the answer prompt.
@@ -555,7 +565,10 @@ def load_answer_generator(verbose: bool = False) -> AnswerGenerator:
     """Load the corpus and cached vectors, and wire up retrieval and generation.
 
     The reranker is the one set in ``Settings.reranker`` (env RERANKER):
-    with "pinecone", the local cross-encoder is never loaded.
+    with "pinecone", the local cross-encoder (and torch) is never loaded.
+    The active reranker is always logged. With Qdrant, the retriever's own
+    copy of the vectors is kept as float32: Qdrant does the search, and its
+    scores are identical for float32 and float64 input.
 
     Args:
         verbose: Log corpus statistics and retrieval settings.
@@ -574,10 +587,16 @@ def load_answer_generator(verbose: bool = False) -> AnswerGenerator:
 
     if verbose:
         logger.info("%s", describe_index(documents, chunks, vectors, settings.reranker))
+    logger.info(RERANKER_MESSAGES[settings.reranker])
+
+    store = build_vector_store(chunks, vectors)
+    if store is not None:
+        # Halves the copy (15.5 -> 7.8 MB); the numpy fallback keeps float64.
+        vectors = vectors.astype(np.float32)
 
     return AnswerGenerator(
         RerankingRetriever(
-            Retriever(chunks, vectors, store=build_vector_store(chunks, vectors)),
+            Retriever(chunks, vectors, store=store),
             scorer=build_scorer(
                 settings.reranker, key.get_secret_value() if key else None
             ),
