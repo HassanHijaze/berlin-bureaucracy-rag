@@ -62,6 +62,10 @@ partly optimistic; v2 ranks the right sources higher (MRR@6 0.900 → 0.930).
 - **Good** = complete or correctly declined.
 - **Per-question verdicts** for the final runs: [final_verdicts.json](../eval_results/final_verdicts.json);
   v1 dev is under `dev_v1` in the same file.
+- **Final runs:** [final_dev_answers.jsonl](../eval_results/final_dev_answers.jsonl) and
+  [final_heldout_answers.jsonl](../eval_results/final_heldout_answers.jsonl); readable versions:
+  [final_dev_answers.txt](../eval_results/final_dev_answers.txt),
+  [final_heldout_answers.txt](../eval_results/final_heldout_answers.txt).
 
 ## Dev: 100 main questions
 
@@ -95,7 +99,8 @@ unrelated questions with the off-topic check.
   (out of scope). Risky in both: h04.
 - Both runs used prompt v2 and were judged with the same rule; v1 is the old setup's retrieval
   with guardrails off. An earlier grading of the v1 answers by a different reviewer recorded
-  5 incomplete ([heldout_scores.json](../eval_results/heldout_scores.json)).
+  5 incomplete ([heldout_scores.json](../eval_results/heldout_scores.json); per-question causes in
+  [heldout_verdicts.json](../eval_results/heldout_verdicts.json)).
 - The v1 answers ([heldout_answers.jsonl](../eval_results/heldout_answers.jsonl)) come from an
   earlier answer runner (no longer in the repo): prompt v2, guardrails off, v1 vectors
   `7e8826f98a4c4f7f`.
