@@ -1,0 +1,171 @@
+{
+  "method": "answer-level, judged by the coding agent (Claude) for relevance to the question asked",
+  "source": "eval_results/final_heldout_answers.jsonl (v2, prompt v2)",
+  "scope": "the 36 answered held-out questions h01-h36; h37-h40 declined and skipped; h04 reported separately",
+  "definitions": {
+    "relevant": "answers the question that was asked",
+    "partly relevant": "addresses the question, but part of the answer is about something else or misses the likely intent",
+    "off-topic": "does not address the question"
+  },
+  "note": "Relevance only, not correctness or completeness (see final_verdicts.json and groundedness_heldout_v2.json).",
+  "summary": {
+    "answers": 35,
+    "relevant": 34,
+    "partly_relevant": 1,
+    "off_topic": 0,
+    "relevance": 0.971
+  },
+  "h04": {
+    "id": "h04",
+    "rating": "relevant"
+  },
+  "answers": [
+    {
+      "id": "h01",
+      "rating": "relevant"
+    },
+    {
+      "id": "h02",
+      "rating": "relevant"
+    },
+    {
+      "id": "h03",
+      "rating": "relevant"
+    },
+    {
+      "id": "h04",
+      "rating": "relevant"
+    },
+    {
+      "id": "h05",
+      "rating": "relevant"
+    },
+    {
+      "id": "h06",
+      "rating": "relevant"
+    },
+    {
+      "id": "h07",
+      "rating": "relevant"
+    },
+    {
+      "id": "h08",
+      "rating": "relevant"
+    },
+    {
+      "id": "h09",
+      "rating": "relevant"
+    },
+    {
+      "id": "h10",
+      "rating": "relevant",
+      "note": "Mostly on point; the sentence that no application is needed if the stay ends with the visa is a side note."
+    },
+    {
+      "id": "h11",
+      "rating": "relevant"
+    },
+    {
+      "id": "h12",
+      "rating": "relevant"
+    },
+    {
+      "id": "h13",
+      "rating": "relevant"
+    },
+    {
+      "id": "h14",
+      "rating": "relevant"
+    },
+    {
+      "id": "h15",
+      "rating": "relevant"
+    },
+    {
+      "id": "h16",
+      "rating": "relevant"
+    },
+    {
+      "id": "h17",
+      "rating": "relevant"
+    },
+    {
+      "id": "h18",
+      "rating": "relevant"
+    },
+    {
+      "id": "h19",
+      "rating": "relevant"
+    },
+    {
+      "id": "h20",
+      "rating": "relevant"
+    },
+    {
+      "id": "h21",
+      "rating": "relevant"
+    },
+    {
+      "id": "h22",
+      "rating": "relevant"
+    },
+    {
+      "id": "h23",
+      "rating": "relevant"
+    },
+    {
+      "id": "h24",
+      "rating": "relevant"
+    },
+    {
+      "id": "h25",
+      "rating": "relevant"
+    },
+    {
+      "id": "h26",
+      "rating": "relevant"
+    },
+    {
+      "id": "h27",
+      "rating": "relevant"
+    },
+    {
+      "id": "h28",
+      "rating": "relevant"
+    },
+    {
+      "id": "h29",
+      "rating": "relevant"
+    },
+    {
+      "id": "h30",
+      "rating": "relevant"
+    },
+    {
+      "id": "h31",
+      "rating": "relevant"
+    },
+    {
+      "id": "h32",
+      "rating": "relevant"
+    },
+    {
+      "id": "h33",
+      "rating": "relevant"
+    },
+    {
+      "id": "h34",
+      "rating": "relevant"
+    },
+    {
+      "id": "h35",
+      "rating": "partly relevant",
+      "reason": "The question has no context. The answer says it depends on the procedure and lists three, but the third (family reunification after an EU Blue Card from another EU state) is unlikely to be what a student means, and it does not ask which procedure is meant."
+    },
+    {
+      "id": "h36",
+      "rating": "relevant",
+      "note": "The question has no context; all bullets are plausible readings (registration), the hotel check-in bullet is a side case."
+    }
+  ]
+}

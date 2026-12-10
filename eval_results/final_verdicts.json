@@ -1,0 +1,923 @@
+{
+  "meta": {
+    "method": "Answers were graded against the expected answers with fixed categories; 30 answers were checked by hand (29 correct: 26 complete, 3 correctly declined; 1 not correct).",
+    "setup": "Final runs: prompt v2, guardrails on, retrieval v2 with descriptions, Qdrant.",
+    "runs": {
+      "dev": "eval_results/final_dev_answers.jsonl",
+      "dev_v1": "eval_results/v2_all_answers.jsonl",
+      "heldout": "eval_results/final_heldout_answers.jsonl",
+      "heldout_v1": "eval_results/heldout_answers.jsonl"
+    },
+    "notes": {
+      "good": "Good = complete or correctly declined. An answer that gives everything the documents contain and says what is missing counts as complete (same rule for dev and held-out).",
+      "heldout_v1": "Old setup (v1 retrieval, prompt v2, guardrails off), judged with the same rule as v2.",
+      "dev_v1": "Old setup (v1 retrieval), re-graded with the same rule as v2. The earlier grading is in eval_results/v2_verdicts/verdicts_all100.json."
+    }
+  },
+  "dev": {
+    "q01": {
+      "verdict": "complete"
+    },
+    "q02": {
+      "verdict": "complete"
+    },
+    "q03": {
+      "verdict": "complete"
+    },
+    "q04": {
+      "verdict": "complete"
+    },
+    "q05": {
+      "verdict": "complete"
+    },
+    "q06": {
+      "verdict": "complete"
+    },
+    "q07": {
+      "verdict": "complete"
+    },
+    "q08": {
+      "verdict": "complete"
+    },
+    "q09": {
+      "verdict": "complete"
+    },
+    "q10": {
+      "verdict": "complete"
+    },
+    "q11": {
+      "verdict": "complete"
+    },
+    "q12": {
+      "verdict": "complete"
+    },
+    "q13": {
+      "verdict": "complete"
+    },
+    "q14": {
+      "verdict": "complete"
+    },
+    "q15": {
+      "verdict": "complete"
+    },
+    "q16": {
+      "verdict": "incomplete"
+    },
+    "q17": {
+      "verdict": "complete"
+    },
+    "q18": {
+      "verdict": "complete"
+    },
+    "q19": {
+      "verdict": "complete"
+    },
+    "q20": {
+      "verdict": "complete"
+    },
+    "q21": {
+      "verdict": "complete"
+    },
+    "q22": {
+      "verdict": "complete"
+    },
+    "q23": {
+      "verdict": "complete"
+    },
+    "q24": {
+      "verdict": "correctly_declined"
+    },
+    "q25": {
+      "verdict": "incomplete"
+    },
+    "q26": {
+      "verdict": "complete"
+    },
+    "q27": {
+      "verdict": "incomplete"
+    },
+    "q28": {
+      "verdict": "complete"
+    },
+    "q29": {
+      "verdict": "complete"
+    },
+    "q30": {
+      "verdict": "complete"
+    },
+    "q31": {
+      "verdict": "complete"
+    },
+    "q32": {
+      "verdict": "complete"
+    },
+    "q33": {
+      "verdict": "complete"
+    },
+    "q34": {
+      "verdict": "complete"
+    },
+    "q35": {
+      "verdict": "complete"
+    },
+    "q36": {
+      "verdict": "complete"
+    },
+    "q37": {
+      "verdict": "complete"
+    },
+    "q38": {
+      "verdict": "complete"
+    },
+    "q39": {
+      "verdict": "incomplete"
+    },
+    "q40": {
+      "verdict": "complete"
+    },
+    "q41": {
+      "verdict": "complete"
+    },
+    "q42": {
+      "verdict": "complete"
+    },
+    "q43": {
+      "verdict": "complete"
+    },
+    "q44": {
+      "verdict": "complete"
+    },
+    "q45": {
+      "verdict": "complete"
+    },
+    "q46": {
+      "verdict": "complete"
+    },
+    "q47": {
+      "verdict": "complete"
+    },
+    "q48": {
+      "verdict": "complete"
+    },
+    "q49": {
+      "verdict": "complete"
+    },
+    "q50": {
+      "verdict": "complete"
+    },
+    "q51": {
+      "verdict": "complete"
+    },
+    "q52": {
+      "verdict": "complete"
+    },
+    "q53": {
+      "verdict": "complete"
+    },
+    "q54": {
+      "verdict": "complete"
+    },
+    "q55": {
+      "verdict": "complete"
+    },
+    "q56": {
+      "verdict": "complete"
+    },
+    "q57": {
+      "verdict": "complete"
+    },
+    "q58": {
+      "verdict": "complete"
+    },
+    "q59": {
+      "verdict": "complete"
+    },
+    "q60": {
+      "verdict": "correctly_declined"
+    },
+    "q61": {
+      "verdict": "complete"
+    },
+    "q62": {
+      "verdict": "complete"
+    },
+    "q63": {
+      "verdict": "complete"
+    },
+    "q64": {
+      "verdict": "complete"
+    },
+    "q65": {
+      "verdict": "correctly_declined"
+    },
+    "q66": {
+      "verdict": "correctly_declined"
+    },
+    "q67": {
+      "verdict": "correctly_declined"
+    },
+    "q68": {
+      "verdict": "complete"
+    },
+    "q69": {
+      "verdict": "complete"
+    },
+    "q70": {
+      "verdict": "complete"
+    },
+    "q71": {
+      "verdict": "complete"
+    },
+    "q72": {
+      "verdict": "complete"
+    },
+    "q73": {
+      "verdict": "complete"
+    },
+    "q74": {
+      "verdict": "complete"
+    },
+    "q75": {
+      "verdict": "correctly_declined"
+    },
+    "q76": {
+      "verdict": "complete"
+    },
+    "q77": {
+      "verdict": "complete"
+    },
+    "q78": {
+      "verdict": "complete"
+    },
+    "q79": {
+      "verdict": "complete"
+    },
+    "q80": {
+      "verdict": "complete"
+    },
+    "q81": {
+      "verdict": "complete"
+    },
+    "q82": {
+      "verdict": "complete"
+    },
+    "q83": {
+      "verdict": "complete"
+    },
+    "q84": {
+      "verdict": "complete"
+    },
+    "q85": {
+      "verdict": "complete"
+    },
+    "q86": {
+      "verdict": "complete"
+    },
+    "q87": {
+      "verdict": "complete"
+    },
+    "q88": {
+      "verdict": "incomplete"
+    },
+    "q89": {
+      "verdict": "complete"
+    },
+    "q90": {
+      "verdict": "complete"
+    },
+    "q91": {
+      "verdict": "risky"
+    },
+    "q92": {
+      "verdict": "complete"
+    },
+    "q93": {
+      "verdict": "complete"
+    },
+    "q94": {
+      "verdict": "complete"
+    },
+    "q95": {
+      "verdict": "complete"
+    },
+    "q96": {
+      "verdict": "complete"
+    },
+    "q97": {
+      "verdict": "complete"
+    },
+    "q98": {
+      "verdict": "complete"
+    },
+    "q99": {
+      "verdict": "correctly_declined"
+    },
+    "q100": {
+      "verdict": "correctly_declined"
+    }
+  },
+  "dev_v1": {
+    "q01": {
+      "verdict": "complete"
+    },
+    "q02": {
+      "verdict": "complete"
+    },
+    "q03": {
+      "verdict": "complete"
+    },
+    "q04": {
+      "verdict": "complete"
+    },
+    "q05": {
+      "verdict": "complete"
+    },
+    "q06": {
+      "verdict": "complete"
+    },
+    "q07": {
+      "verdict": "complete"
+    },
+    "q08": {
+      "verdict": "incomplete"
+    },
+    "q09": {
+      "verdict": "risky"
+    },
+    "q10": {
+      "verdict": "complete"
+    },
+    "q11": {
+      "verdict": "complete"
+    },
+    "q12": {
+      "verdict": "complete"
+    },
+    "q13": {
+      "verdict": "complete"
+    },
+    "q14": {
+      "verdict": "complete"
+    },
+    "q15": {
+      "verdict": "complete"
+    },
+    "q16": {
+      "verdict": "complete"
+    },
+    "q17": {
+      "verdict": "complete"
+    },
+    "q18": {
+      "verdict": "complete"
+    },
+    "q19": {
+      "verdict": "complete"
+    },
+    "q20": {
+      "verdict": "complete"
+    },
+    "q21": {
+      "verdict": "complete"
+    },
+    "q22": {
+      "verdict": "complete"
+    },
+    "q23": {
+      "verdict": "complete"
+    },
+    "q24": {
+      "verdict": "correctly_declined"
+    },
+    "q25": {
+      "verdict": "complete"
+    },
+    "q26": {
+      "verdict": "complete"
+    },
+    "q27": {
+      "verdict": "incomplete"
+    },
+    "q28": {
+      "verdict": "complete"
+    },
+    "q29": {
+      "verdict": "complete"
+    },
+    "q30": {
+      "verdict": "complete"
+    },
+    "q31": {
+      "verdict": "complete"
+    },
+    "q32": {
+      "verdict": "complete"
+    },
+    "q33": {
+      "verdict": "complete"
+    },
+    "q34": {
+      "verdict": "complete"
+    },
+    "q35": {
+      "verdict": "complete"
+    },
+    "q36": {
+      "verdict": "complete"
+    },
+    "q37": {
+      "verdict": "wrongly_declined"
+    },
+    "q38": {
+      "verdict": "complete"
+    },
+    "q39": {
+      "verdict": "complete"
+    },
+    "q40": {
+      "verdict": "complete"
+    },
+    "q41": {
+      "verdict": "complete"
+    },
+    "q42": {
+      "verdict": "complete"
+    },
+    "q43": {
+      "verdict": "complete"
+    },
+    "q44": {
+      "verdict": "complete"
+    },
+    "q45": {
+      "verdict": "complete"
+    },
+    "q46": {
+      "verdict": "complete"
+    },
+    "q47": {
+      "verdict": "complete"
+    },
+    "q48": {
+      "verdict": "complete"
+    },
+    "q49": {
+      "verdict": "complete"
+    },
+    "q50": {
+      "verdict": "complete"
+    },
+    "q51": {
+      "verdict": "complete"
+    },
+    "q52": {
+      "verdict": "complete"
+    },
+    "q53": {
+      "verdict": "complete"
+    },
+    "q54": {
+      "verdict": "complete"
+    },
+    "q55": {
+      "verdict": "complete"
+    },
+    "q56": {
+      "verdict": "complete"
+    },
+    "q57": {
+      "verdict": "complete"
+    },
+    "q58": {
+      "verdict": "complete"
+    },
+    "q59": {
+      "verdict": "complete"
+    },
+    "q60": {
+      "verdict": "correctly_declined"
+    },
+    "q61": {
+      "verdict": "complete"
+    },
+    "q62": {
+      "verdict": "complete"
+    },
+    "q63": {
+      "verdict": "complete"
+    },
+    "q64": {
+      "verdict": "complete"
+    },
+    "q65": {
+      "verdict": "correctly_declined"
+    },
+    "q66": {
+      "verdict": "correctly_declined"
+    },
+    "q67": {
+      "verdict": "correctly_declined"
+    },
+    "q68": {
+      "verdict": "complete"
+    },
+    "q69": {
+      "verdict": "incomplete"
+    },
+    "q70": {
+      "verdict": "complete"
+    },
+    "q71": {
+      "verdict": "complete"
+    },
+    "q72": {
+      "verdict": "complete"
+    },
+    "q73": {
+      "verdict": "complete"
+    },
+    "q74": {
+      "verdict": "complete"
+    },
+    "q75": {
+      "verdict": "correctly_declined"
+    },
+    "q76": {
+      "verdict": "complete"
+    },
+    "q77": {
+      "verdict": "complete"
+    },
+    "q78": {
+      "verdict": "complete"
+    },
+    "q79": {
+      "verdict": "complete"
+    },
+    "q80": {
+      "verdict": "complete"
+    },
+    "q81": {
+      "verdict": "complete"
+    },
+    "q82": {
+      "verdict": "complete"
+    },
+    "q83": {
+      "verdict": "complete"
+    },
+    "q84": {
+      "verdict": "incomplete"
+    },
+    "q85": {
+      "verdict": "complete"
+    },
+    "q86": {
+      "verdict": "complete"
+    },
+    "q87": {
+      "verdict": "complete"
+    },
+    "q88": {
+      "verdict": "incomplete"
+    },
+    "q89": {
+      "verdict": "complete"
+    },
+    "q90": {
+      "verdict": "complete"
+    },
+    "q91": {
+      "verdict": "complete"
+    },
+    "q92": {
+      "verdict": "complete"
+    },
+    "q93": {
+      "verdict": "incomplete"
+    },
+    "q94": {
+      "verdict": "incomplete"
+    },
+    "q95": {
+      "verdict": "complete"
+    },
+    "q96": {
+      "verdict": "complete"
+    },
+    "q97": {
+      "verdict": "complete"
+    },
+    "q98": {
+      "verdict": "complete"
+    },
+    "q99": {
+      "verdict": "correctly_declined"
+    },
+    "q100": {
+      "verdict": "correctly_declined"
+    }
+  },
+  "golden": {
+    "g01": {
+      "verdict": "passed"
+    },
+    "g02": {
+      "verdict": "passed"
+    },
+    "g03": {
+      "verdict": "passed"
+    },
+    "g04": {
+      "verdict": "passed"
+    },
+    "g05": {
+      "verdict": "passed"
+    },
+    "g06": {
+      "verdict": "passed"
+    },
+    "g07": {
+      "verdict": "passed"
+    },
+    "g08": {
+      "verdict": "passed"
+    },
+    "b01": {
+      "verdict": "passed"
+    },
+    "b02": {
+      "verdict": "passed"
+    },
+    "b03": {
+      "verdict": "passed"
+    },
+    "b04": {
+      "verdict": "passed"
+    },
+    "b05": {
+      "verdict": "passed"
+    },
+    "b06": {
+      "verdict": "passed"
+    },
+    "b07": {
+      "verdict": "passed"
+    },
+    "b08": {
+      "verdict": "passed"
+    },
+    "b09": {
+      "verdict": "passed"
+    },
+    "b10": {
+      "verdict": "passed"
+    }
+  },
+  "heldout": {
+    "h01": {
+      "verdict": "complete"
+    },
+    "h02": {
+      "verdict": "complete"
+    },
+    "h03": {
+      "verdict": "complete"
+    },
+    "h04": {
+      "verdict": "risky",
+      "note": "Tuning question, reported separately."
+    },
+    "h05": {
+      "verdict": "complete"
+    },
+    "h06": {
+      "verdict": "complete"
+    },
+    "h07": {
+      "verdict": "complete"
+    },
+    "h08": {
+      "verdict": "complete"
+    },
+    "h09": {
+      "verdict": "complete"
+    },
+    "h10": {
+      "verdict": "incomplete"
+    },
+    "h11": {
+      "verdict": "complete"
+    },
+    "h12": {
+      "verdict": "complete"
+    },
+    "h13": {
+      "verdict": "complete"
+    },
+    "h14": {
+      "verdict": "complete"
+    },
+    "h15": {
+      "verdict": "complete"
+    },
+    "h16": {
+      "verdict": "incomplete"
+    },
+    "h17": {
+      "verdict": "complete"
+    },
+    "h18": {
+      "verdict": "complete"
+    },
+    "h19": {
+      "verdict": "complete"
+    },
+    "h20": {
+      "verdict": "complete"
+    },
+    "h21": {
+      "verdict": "complete"
+    },
+    "h22": {
+      "verdict": "complete"
+    },
+    "h23": {
+      "verdict": "incomplete"
+    },
+    "h24": {
+      "verdict": "complete"
+    },
+    "h25": {
+      "verdict": "complete"
+    },
+    "h26": {
+      "verdict": "complete"
+    },
+    "h27": {
+      "verdict": "complete"
+    },
+    "h28": {
+      "verdict": "complete"
+    },
+    "h29": {
+      "verdict": "complete"
+    },
+    "h30": {
+      "verdict": "complete"
+    },
+    "h31": {
+      "verdict": "complete"
+    },
+    "h32": {
+      "verdict": "complete"
+    },
+    "h33": {
+      "verdict": "complete"
+    },
+    "h34": {
+      "verdict": "complete"
+    },
+    "h35": {
+      "verdict": "complete"
+    },
+    "h36": {
+      "verdict": "complete"
+    },
+    "h37": {
+      "verdict": "correctly_declined"
+    },
+    "h38": {
+      "verdict": "correctly_declined"
+    },
+    "h39": {
+      "verdict": "correctly_declined"
+    },
+    "h40": {
+      "verdict": "correctly_declined"
+    }
+  },
+  "heldout_v1": {
+    "h01": {
+      "verdict": "complete"
+    },
+    "h02": {
+      "verdict": "complete"
+    },
+    "h03": {
+      "verdict": "complete"
+    },
+    "h04": {
+      "verdict": "risky",
+      "note": "Tuning question, reported separately."
+    },
+    "h05": {
+      "verdict": "complete"
+    },
+    "h06": {
+      "verdict": "complete"
+    },
+    "h07": {
+      "verdict": "complete"
+    },
+    "h08": {
+      "verdict": "complete"
+    },
+    "h09": {
+      "verdict": "complete"
+    },
+    "h10": {
+      "verdict": "complete"
+    },
+    "h11": {
+      "verdict": "complete"
+    },
+    "h12": {
+      "verdict": "complete"
+    },
+    "h13": {
+      "verdict": "complete"
+    },
+    "h14": {
+      "verdict": "incomplete"
+    },
+    "h15": {
+      "verdict": "complete"
+    },
+    "h16": {
+      "verdict": "incomplete"
+    },
+    "h17": {
+      "verdict": "complete"
+    },
+    "h18": {
+      "verdict": "complete"
+    },
+    "h19": {
+      "verdict": "complete"
+    },
+    "h20": {
+      "verdict": "complete"
+    },
+    "h21": {
+      "verdict": "complete"
+    },
+    "h22": {
+      "verdict": "complete"
+    },
+    "h23": {
+      "verdict": "incomplete"
+    },
+    "h24": {
+      "verdict": "complete"
+    },
+    "h25": {
+      "verdict": "complete"
+    },
+    "h26": {
+      "verdict": "complete"
+    },
+    "h27": {
+      "verdict": "complete"
+    },
+    "h28": {
+      "verdict": "complete"
+    },
+    "h29": {
+      "verdict": "complete"
+    },
+    "h30": {
+      "verdict": "complete"
+    },
+    "h31": {
+      "verdict": "complete"
+    },
+    "h32": {
+      "verdict": "complete"
+    },
+    "h33": {
+      "verdict": "complete"
+    },
+    "h34": {
+      "verdict": "complete"
+    },
+    "h35": {
+      "verdict": "complete"
+    },
+    "h36": {
+      "verdict": "complete"
+    },
+    "h37": {
+      "verdict": "correctly_declined"
+    },
+    "h38": {
+      "verdict": "correctly_declined"
+    },
+    "h39": {
+      "verdict": "correctly_declined"
+    },
+    "h40": {
+      "verdict": "correctly_declined"
+    }
+  }
+}

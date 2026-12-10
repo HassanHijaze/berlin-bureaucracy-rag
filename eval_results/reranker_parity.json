@@ -1,0 +1,1114 @@
+{
+ "meta": {
+  "questions": [
+   "q01",
+   "q03",
+   "q06",
+   "q08",
+   "q10",
+   "q13",
+   "q15",
+   "q17",
+   "q20",
+   "q22",
+   "q25",
+   "q28",
+   "q30",
+   "q32",
+   "q35",
+   "q37",
+   "q39",
+   "q42",
+   "q44",
+   "q46",
+   "q49",
+   "q51",
+   "q53",
+   "q56",
+   "q58",
+   "q61",
+   "q64",
+   "q69",
+   "q71",
+   "q74",
+   "q77",
+   "q79",
+   "q82",
+   "q84",
+   "q86",
+   "q89",
+   "q91",
+   "q93",
+   "q96",
+   "q98"
+  ],
+  "candidates": 20,
+  "top_k": 6,
+  "cap": 2,
+  "local": "BAAI/bge-reranker-v2-m3 (max 512 tokens per pair)",
+  "pinecone": "bge-reranker-v2-m3 (truncate END at 1,024 tokens)",
+  "offtopic_threshold": 0.2
+ },
+ "summary": {
+  "questions": 40,
+  "same_top6_ids": 39,
+  "same_top6_order": 36,
+  "mean_overlap": 0.996,
+  "same_top1": 40,
+  "mean_spearman_20": 0.999,
+  "min_spearman_20": 0.977,
+  "pairs_over_512_tokens": 0,
+  "max_best_semantic_diff": 0.0,
+  "offtopic_decision_differs": [],
+  "different_top6": [
+   "q71"
+  ],
+  "different_order_only": [
+   "q35",
+   "q61",
+   "q82"
+  ]
+ },
+ "questions": {
+  "q01": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.666,
+   "best_semantic_pinecone": 0.666,
+   "local_top6": [
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung.md#6#fee927cd4b447792",
+    "anmeldung_nebenwohnung.md#0#52313501e4d81592",
+    "anmeldung_hauptwohnung_leicht.md#0#b7525d36c7a2b0fe",
+    "anmeldung_hauptwohnung_leicht.md#4#868f1f36dc6b7d07",
+    "bmg_en_17.txt#0#1e8a5e0846742f14"
+   ],
+   "pinecone_top6": [
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung.md#6#fee927cd4b447792",
+    "anmeldung_nebenwohnung.md#0#52313501e4d81592",
+    "anmeldung_hauptwohnung_leicht.md#0#b7525d36c7a2b0fe",
+    "anmeldung_hauptwohnung_leicht.md#4#868f1f36dc6b7d07",
+    "bmg_en_17.txt#0#1e8a5e0846742f14"
+   ]
+  },
+  "q03": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.6771,
+   "best_semantic_pinecone": 0.6771,
+   "local_top6": [
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung_leicht.md#3#0ae63496cb8d5080",
+    "anmeldung_hauptwohnung.md#0#d38a58028cb1f1ca",
+    "anmeldung_hauptwohnung_leicht.md#13#74a26f1826abaff9",
+    "anmeldung_nebenwohnung.md#10#8dd6309017d30cd3",
+    "anmeldung_nebenwohnung.md#0#52313501e4d81592"
+   ],
+   "pinecone_top6": [
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung_leicht.md#3#0ae63496cb8d5080",
+    "anmeldung_hauptwohnung.md#0#d38a58028cb1f1ca",
+    "anmeldung_hauptwohnung_leicht.md#13#74a26f1826abaff9",
+    "anmeldung_nebenwohnung.md#10#8dd6309017d30cd3",
+    "anmeldung_nebenwohnung.md#0#52313501e4d81592"
+   ]
+  },
+  "q06": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.7519,
+   "best_semantic_pinecone": 0.7519,
+   "local_top6": [
+    "anmeldung_nebenwohnung.md#5#1f1989e79b39723b",
+    "anmeldung_hauptwohnung.md#13#57c32d44db96f6e9",
+    "anmeldung_nebenwohnung.md#7#ecd76566ac5fe229",
+    "bmg_de_19.txt#1#e4caa1a993853721",
+    "anmeldung_hauptwohnung.md#18#d8e94c120b0410bd",
+    "bmg_de_19.txt#0#e3001a8b2bdae6a9"
+   ],
+   "pinecone_top6": [
+    "anmeldung_nebenwohnung.md#5#1f1989e79b39723b",
+    "anmeldung_hauptwohnung.md#13#57c32d44db96f6e9",
+    "anmeldung_nebenwohnung.md#7#ecd76566ac5fe229",
+    "bmg_de_19.txt#1#e4caa1a993853721",
+    "anmeldung_hauptwohnung.md#18#d8e94c120b0410bd",
+    "bmg_de_19.txt#0#e3001a8b2bdae6a9"
+   ]
+  },
+  "q08": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4543,
+   "best_semantic_pinecone": 0.4543,
+   "local_top6": [
+    "anmeldung_hauptwohnung_leicht.md#4#868f1f36dc6b7d07",
+    "bmg_en_19.txt#4#da4027f215048663",
+    "anmeldung_hauptwohnung.md#5#93da94085355c84b",
+    "anmeldung_hauptwohnung.md#9#dccc1857609c75e5",
+    "bmg_en_20.txt#0#05642ec514b81973",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c"
+   ],
+   "pinecone_top6": [
+    "anmeldung_hauptwohnung_leicht.md#4#868f1f36dc6b7d07",
+    "bmg_en_19.txt#4#da4027f215048663",
+    "anmeldung_hauptwohnung.md#5#93da94085355c84b",
+    "anmeldung_hauptwohnung.md#9#dccc1857609c75e5",
+    "bmg_en_20.txt#0#05642ec514b81973",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c"
+   ]
+  },
+  "q10": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.481,
+   "best_semantic_pinecone": 0.481,
+   "local_top6": [
+    "bmg_en_27.txt#2#29fe27ad051ccf52",
+    "bmg_en_27.txt#3#23d13279d95897cc",
+    "bmg_en_23.txt#0#9dde6b652f4c6d76",
+    "bmg_en_19.txt#4#da4027f215048663",
+    "bmg_en_23.txt#4#b884a4a59d9077c3",
+    "bmg_en_17.txt#0#1e8a5e0846742f14"
+   ],
+   "pinecone_top6": [
+    "bmg_en_27.txt#2#29fe27ad051ccf52",
+    "bmg_en_27.txt#3#23d13279d95897cc",
+    "bmg_en_23.txt#0#9dde6b652f4c6d76",
+    "bmg_en_19.txt#4#da4027f215048663",
+    "bmg_en_23.txt#4#b884a4a59d9077c3",
+    "bmg_en_17.txt#0#1e8a5e0846742f14"
+   ]
+  },
+  "q13": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.6717,
+   "best_semantic_pinecone": 0.6717,
+   "local_top6": [
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c",
+    "anmeldung_hauptwohnung_leicht.md#1#8c7df5556efd9a75",
+    "anmeldung_hauptwohnung.md#17#94e60fbdb7559390",
+    "anmeldung_nebenwohnung.md#2#005ed56538fb25c8",
+    "lea_termine.md#1#8ed552b0788ca3d2"
+   ],
+   "pinecone_top6": [
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c",
+    "anmeldung_hauptwohnung_leicht.md#1#8c7df5556efd9a75",
+    "anmeldung_hauptwohnung.md#17#94e60fbdb7559390",
+    "anmeldung_nebenwohnung.md#2#005ed56538fb25c8",
+    "lea_termine.md#1#8ed552b0788ca3d2"
+   ]
+  },
+  "q15": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4686,
+   "best_semantic_pinecone": 0.4686,
+   "local_top6": [
+    "bmg_en_19.txt#4#da4027f215048663",
+    "bmg_en_17.txt#0#1e8a5e0846742f14",
+    "anmeldung_hauptwohnung_leicht.md#4#868f1f36dc6b7d07",
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung.md#10#ea82a574d6bad542",
+    "bmg_de_17.txt#0#9ef28486b21a1d8a"
+   ],
+   "pinecone_top6": [
+    "bmg_en_19.txt#4#da4027f215048663",
+    "bmg_en_17.txt#0#1e8a5e0846742f14",
+    "anmeldung_hauptwohnung_leicht.md#4#868f1f36dc6b7d07",
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung.md#10#ea82a574d6bad542",
+    "bmg_de_17.txt#0#9ef28486b21a1d8a"
+   ]
+  },
+  "q17": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4923,
+   "best_semantic_pinecone": 0.4923,
+   "local_top6": [
+    "bmg_de_54.txt#0#d5e6aafad719172f",
+    "bmg_en_54.txt#1#c81ef5ff67f6d979",
+    "bmg_de_54.txt#2#4b1be226c80577c2",
+    "bmg_en_54.txt#2#64faebcebee9bba9",
+    "anmeldung_hauptwohnung_leicht.md#9#38749917256eeb38",
+    "bmg_en_21.txt#1#a37e57917495661f"
+   ],
+   "pinecone_top6": [
+    "bmg_de_54.txt#0#d5e6aafad719172f",
+    "bmg_en_54.txt#1#c81ef5ff67f6d979",
+    "bmg_de_54.txt#2#4b1be226c80577c2",
+    "bmg_en_54.txt#2#64faebcebee9bba9",
+    "anmeldung_hauptwohnung_leicht.md#9#38749917256eeb38",
+    "bmg_en_21.txt#1#a37e57917495661f"
+   ]
+  },
+  "q20": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5695,
+   "best_semantic_pinecone": 0.5695,
+   "local_top6": [
+    "bmg_en_17.txt#0#1e8a5e0846742f14",
+    "bmg_en_21.txt#1#a37e57917495661f",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c",
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "bmg_de_17.txt#0#9ef28486b21a1d8a",
+    "anmeldung_hauptwohnung.md#6#fee927cd4b447792"
+   ],
+   "pinecone_top6": [
+    "bmg_en_17.txt#0#1e8a5e0846742f14",
+    "bmg_en_21.txt#1#a37e57917495661f",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c",
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "bmg_de_17.txt#0#9ef28486b21a1d8a",
+    "anmeldung_hauptwohnung.md#6#fee927cd4b447792"
+   ]
+  },
+  "q22": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.6255,
+   "best_semantic_pinecone": 0.6255,
+   "local_top6": [
+    "bmg_en_18.txt#0#4b81929f9f15fc39",
+    "bmg_de_18.txt#0#4bf5d16f48083e7c",
+    "bmg_de_18.txt#1#1a0ae64f59e83e80",
+    "anmeldung_hauptwohnung.md#5#93da94085355c84b",
+    "anmeldung_hauptwohnung_leicht.md#3#0ae63496cb8d5080",
+    "anmeldung_nebenwohnung.md#9#49849ba52e85e2ae"
+   ],
+   "pinecone_top6": [
+    "bmg_en_18.txt#0#4b81929f9f15fc39",
+    "bmg_de_18.txt#0#4bf5d16f48083e7c",
+    "bmg_de_18.txt#1#1a0ae64f59e83e80",
+    "anmeldung_hauptwohnung.md#5#93da94085355c84b",
+    "anmeldung_hauptwohnung_leicht.md#3#0ae63496cb8d5080",
+    "anmeldung_nebenwohnung.md#9#49849ba52e85e2ae"
+   ]
+  },
+  "q25": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5096,
+   "best_semantic_pinecone": 0.5096,
+   "local_top6": [
+    "bmg_en_19.txt#4#da4027f215048663",
+    "bmg_en_27.txt#2#29fe27ad051ccf52",
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c",
+    "anmeldung_hauptwohnung.md#9#dccc1857609c75e5",
+    "anmeldung_hauptwohnung_leicht.md#1#8c7df5556efd9a75"
+   ],
+   "pinecone_top6": [
+    "bmg_en_19.txt#4#da4027f215048663",
+    "bmg_en_27.txt#2#29fe27ad051ccf52",
+    "anmeldung_hauptwohnung.md#3#20acb684ed9abd5b",
+    "anmeldung_hauptwohnung_leicht.md#2#3fed2ef8f128329c",
+    "anmeldung_hauptwohnung.md#9#dccc1857609c75e5",
+    "anmeldung_hauptwohnung_leicht.md#1#8c7df5556efd9a75"
+   ]
+  },
+  "q28": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.574,
+   "best_semantic_pinecone": 0.574,
+   "local_top6": [
+    "lea_studium.md#1#7e2353c72001d35e",
+    "lea_studium.md#9#618f1e2f1f471378",
+    "vab_a16b.txt#44#8bb45132ef92357c",
+    "vab_a16b.txt#15#d0f9ca135f76d96f",
+    "aufenthg_en_16b.txt#10#08c3d040b4fdb99f",
+    "aufenthg_de_16b.txt#9#62896ecfe11d04e8"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#1#7e2353c72001d35e",
+    "lea_studium.md#9#618f1e2f1f471378",
+    "vab_a16b.txt#44#8bb45132ef92357c",
+    "vab_a16b.txt#15#d0f9ca135f76d96f",
+    "aufenthg_en_16b.txt#10#08c3d040b4fdb99f",
+    "aufenthg_de_16b.txt#9#62896ecfe11d04e8"
+   ]
+  },
+  "q30": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5952,
+   "best_semantic_pinecone": 0.5952,
+   "local_top6": [
+    "lea_studium.md#9#618f1e2f1f471378",
+    "lea_studium.md#10#ab4eb90a211277d5",
+    "vab_a16b.txt#10#8d3d9799e95415a3",
+    "vab_a16b.txt#15#d0f9ca135f76d96f",
+    "lea_aufenthaltserlaubnis_studium.md#5#1277030f4f028787",
+    "visum_studium.md#5#b029a0581c3e5e63"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#9#618f1e2f1f471378",
+    "lea_studium.md#10#ab4eb90a211277d5",
+    "vab_a16b.txt#10#8d3d9799e95415a3",
+    "vab_a16b.txt#15#d0f9ca135f76d96f",
+    "lea_aufenthaltserlaubnis_studium.md#5#1277030f4f028787",
+    "visum_studium.md#5#b029a0581c3e5e63"
+   ]
+  },
+  "q32": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9774,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5874,
+   "best_semantic_pinecone": 0.5874,
+   "local_top6": [
+    "lea_studium.md#0#2e7de3dcf9d847a8",
+    "visum_studium.md#3#82ea7917db903470",
+    "lea_studium.md#11#334417fbac905e17",
+    "vab_a16b.txt#60#093abff2540b0055",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "anmeldung_hauptwohnung.md#4#b96c2b67354a59b7"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#0#2e7de3dcf9d847a8",
+    "visum_studium.md#3#82ea7917db903470",
+    "lea_studium.md#11#334417fbac905e17",
+    "vab_a16b.txt#60#093abff2540b0055",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "anmeldung_hauptwohnung.md#4#b96c2b67354a59b7"
+   ]
+  },
+  "q35": {
+   "same_set": true,
+   "same_order": false,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.997,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.6097,
+   "best_semantic_pinecone": 0.6097,
+   "local_top6": [
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "aufenthg_en_16b.txt#2#55eb209bee165f6f",
+    "aufenthg_de_16b.txt#2#a71ff63aa54912f9",
+    "vab_a16b.txt#43#36401d254d7d47d6",
+    "vab_a16b.txt#46#ee1455d4a0a16fb3",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6"
+   ],
+   "pinecone_top6": [
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "aufenthg_en_16b.txt#2#55eb209bee165f6f",
+    "vab_a16b.txt#43#36401d254d7d47d6",
+    "aufenthg_de_16b.txt#2#a71ff63aa54912f9",
+    "vab_a16b.txt#46#ee1455d4a0a16fb3",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6"
+   ]
+  },
+  "q37": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5157,
+   "best_semantic_pinecone": 0.5157,
+   "local_top6": [
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "vab_a16b.txt#46#ee1455d4a0a16fb3",
+    "aufenthg_de_16b.txt#2#a71ff63aa54912f9",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6",
+    "aufenthg_en_16b.txt#2#55eb209bee165f6f",
+    "lea_studium.md#1#7e2353c72001d35e"
+   ],
+   "pinecone_top6": [
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "vab_a16b.txt#46#ee1455d4a0a16fb3",
+    "aufenthg_de_16b.txt#2#a71ff63aa54912f9",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6",
+    "aufenthg_en_16b.txt#2#55eb209bee165f6f",
+    "lea_studium.md#1#7e2353c72001d35e"
+   ]
+  },
+  "q39": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.527,
+   "best_semantic_pinecone": 0.527,
+   "local_top6": [
+    "aufenthg_de_81.txt#1#1d93b258a971a76a",
+    "aufenthg_en_81.txt#1#37e8ed6e2bd83593",
+    "aufenthg_en_20.txt#0#50e0476395efaeb7",
+    "lea_erloeschen.md#6#31707fd0ad9a5c26",
+    "lea_visum_national.md#0#d544f91b590f25e0",
+    "vab_a16b.txt#110#4113437634e06092"
+   ],
+   "pinecone_top6": [
+    "aufenthg_de_81.txt#1#1d93b258a971a76a",
+    "aufenthg_en_81.txt#1#37e8ed6e2bd83593",
+    "aufenthg_en_20.txt#0#50e0476395efaeb7",
+    "lea_erloeschen.md#6#31707fd0ad9a5c26",
+    "lea_visum_national.md#0#d544f91b590f25e0",
+    "vab_a16b.txt#110#4113437634e06092"
+   ]
+  },
+  "q42": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.6048,
+   "best_semantic_pinecone": 0.6048,
+   "local_top6": [
+    "lea_erloeschen.md#3#9cc926bdcd1b02ab",
+    "lea_erloeschen.md#2#e177fccbf7f66134",
+    "vab_a81.txt#29#95485ac6b1223518",
+    "lea_studium.md#2#77921f59b687aeb9",
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "vab_a16b.txt#44#8bb45132ef92357c"
+   ],
+   "pinecone_top6": [
+    "lea_erloeschen.md#3#9cc926bdcd1b02ab",
+    "lea_erloeschen.md#2#e177fccbf7f66134",
+    "vab_a81.txt#29#95485ac6b1223518",
+    "lea_studium.md#2#77921f59b687aeb9",
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "vab_a16b.txt#44#8bb45132ef92357c"
+   ]
+  },
+  "q44": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5144,
+   "best_semantic_pinecone": 0.5144,
+   "local_top6": [
+    "vab_a16b.txt#106#0e5657d97423edde",
+    "vab_a16b.txt#78#fda7ee9fbdfe6f9b",
+    "lea_studium.md#2#77921f59b687aeb9",
+    "lea_studium.md#8#00f325e9c0aa990d",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6",
+    "lea_aufenthaltserlaubnis_studium.md#8#f23f2bff5b4cd250"
+   ],
+   "pinecone_top6": [
+    "vab_a16b.txt#106#0e5657d97423edde",
+    "vab_a16b.txt#78#fda7ee9fbdfe6f9b",
+    "lea_studium.md#2#77921f59b687aeb9",
+    "lea_studium.md#8#00f325e9c0aa990d",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6",
+    "lea_aufenthaltserlaubnis_studium.md#8#f23f2bff5b4cd250"
+   ]
+  },
+  "q46": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5821,
+   "best_semantic_pinecone": 0.5821,
+   "local_top6": [
+    "vab_a16b.txt#53#20f6c9bdd2292982",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6",
+    "vab_a16b.txt#55#7c9c00ac87020c27",
+    "aufenthg_de_16b.txt#2#a71ff63aa54912f9",
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "aufenthg_en_16b.txt#2#55eb209bee165f6f"
+   ],
+   "pinecone_top6": [
+    "vab_a16b.txt#53#20f6c9bdd2292982",
+    "aufenthg_en_16b.txt#3#d96af2457525f1a6",
+    "vab_a16b.txt#55#7c9c00ac87020c27",
+    "aufenthg_de_16b.txt#2#a71ff63aa54912f9",
+    "lea_aufenthaltserlaubnis_studium.md#2#2fb8fed56d0883d3",
+    "aufenthg_en_16b.txt#2#55eb209bee165f6f"
+   ]
+  },
+  "q49": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5091,
+   "best_semantic_pinecone": 0.5091,
+   "local_top6": [
+    "vab_a16b.txt#67#c3c8d74dd6ca63b4",
+    "vab_a16b.txt#75#ee1a7c6d630c6eb5",
+    "vab_a20.txt#3#cda8269344fb3281",
+    "vab_a20.txt#2#365857e5768dfecc",
+    "lea_studium.md#8#00f325e9c0aa990d",
+    "aufenthg_de_20.txt#0#fdbf6552b051da47"
+   ],
+   "pinecone_top6": [
+    "vab_a16b.txt#67#c3c8d74dd6ca63b4",
+    "vab_a16b.txt#75#ee1a7c6d630c6eb5",
+    "vab_a20.txt#3#cda8269344fb3281",
+    "vab_a20.txt#2#365857e5768dfecc",
+    "lea_studium.md#8#00f325e9c0aa990d",
+    "aufenthg_de_20.txt#0#fdbf6552b051da47"
+   ]
+  },
+  "q51": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5353,
+   "best_semantic_pinecone": 0.5353,
+   "local_top6": [
+    "vab_a16b.txt#64#7c96390ee3508533",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f",
+    "lea_termine.md#6#a4ab923d401bc6ec",
+    "vab_a16b.txt#75#ee1a7c6d630c6eb5",
+    "lea_visum_national.md#2#772ea3a79afb4426",
+    "lea_studium.md#3#d90aa3e4e313015e"
+   ],
+   "pinecone_top6": [
+    "vab_a16b.txt#64#7c96390ee3508533",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f",
+    "lea_termine.md#6#a4ab923d401bc6ec",
+    "vab_a16b.txt#75#ee1a7c6d630c6eb5",
+    "lea_visum_national.md#2#772ea3a79afb4426",
+    "lea_studium.md#3#d90aa3e4e313015e"
+   ]
+  },
+  "q53": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4507,
+   "best_semantic_pinecone": 0.4507,
+   "local_top6": [
+    "lea_studium.md#4#10598a05acec938a",
+    "aufenthg_de_16b.txt#4#aa8349889cacbaf2",
+    "lea_studium.md#3#d90aa3e4e313015e",
+    "lea_aufenthaltserlaubnis_studium.md#4#67e5495be302906a",
+    "aufenthg_en_16b.txt#5#53c23ad216ec872c",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#4#10598a05acec938a",
+    "aufenthg_de_16b.txt#4#aa8349889cacbaf2",
+    "lea_studium.md#3#d90aa3e4e313015e",
+    "lea_aufenthaltserlaubnis_studium.md#4#67e5495be302906a",
+    "aufenthg_en_16b.txt#5#53c23ad216ec872c",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f"
+   ]
+  },
+  "q56": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4413,
+   "best_semantic_pinecone": 0.4413,
+   "local_top6": [
+    "lea_studium.md#4#10598a05acec938a",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f",
+    "vab_a16b.txt#74#19a1e402760505ea",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "vab_a16b.txt#68#07834e03032f5996"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#4#10598a05acec938a",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f",
+    "vab_a16b.txt#74#19a1e402760505ea",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "vab_a16b.txt#68#07834e03032f5996"
+   ]
+  },
+  "q58": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.6003,
+   "best_semantic_pinecone": 0.6003,
+   "local_top6": [
+    "lea_studium.md#6#f69c1c236e1f38e8",
+    "lea_studium.md#3#d90aa3e4e313015e",
+    "lea_termine.md#6#a4ab923d401bc6ec",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "lea_aufenthaltserlaubnis_studium.md#4#67e5495be302906a",
+    "lea_visum_national.md#2#772ea3a79afb4426"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#6#f69c1c236e1f38e8",
+    "lea_studium.md#3#d90aa3e4e313015e",
+    "lea_termine.md#6#a4ab923d401bc6ec",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "lea_aufenthaltserlaubnis_studium.md#4#67e5495be302906a",
+    "lea_visum_national.md#2#772ea3a79afb4426"
+   ]
+  },
+  "q61": {
+   "same_set": true,
+   "same_order": false,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9925,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5181,
+   "best_semantic_pinecone": 0.5181,
+   "local_top6": [
+    "vab_a16b.txt#71#7bab2d7b49f03ec4",
+    "vab_a16b.txt#29#21bb22669315ebe3",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "lea_studium.md#7#54355c3bf2b60815",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f"
+   ],
+   "pinecone_top6": [
+    "vab_a16b.txt#71#7bab2d7b49f03ec4",
+    "vab_a16b.txt#29#21bb22669315ebe3",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "lea_studium.md#7#54355c3bf2b60815",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f"
+   ]
+  },
+  "q64": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.3116,
+   "best_semantic_pinecone": 0.3116,
+   "local_top6": [
+    "vab_a20.txt#25#2b1f6fe6814085de",
+    "vab_a20.txt#27#091f8038ccaf6e24",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "aufenthg_en_16b.txt#5#53c23ad216ec872c",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f"
+   ],
+   "pinecone_top6": [
+    "vab_a20.txt#25#2b1f6fe6814085de",
+    "vab_a20.txt#27#091f8038ccaf6e24",
+    "aufenthg_en_16b.txt#4#7b61737830605e3f",
+    "lea_aufenthaltserlaubnis_studium.md#3#82f3172c416b7e7c",
+    "aufenthg_en_16b.txt#5#53c23ad216ec872c",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f"
+   ]
+  },
+  "q69": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4856,
+   "best_semantic_pinecone": 0.4856,
+   "local_top6": [
+    "sgb_de_7.txt#0#4ae743e70acae708",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "lea_krankenversicherung.md#2#95c692da910e267c"
+   ],
+   "pinecone_top6": [
+    "sgb_de_7.txt#0#4ae743e70acae708",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "lea_krankenversicherung.md#2#95c692da910e267c"
+   ]
+  },
+  "q71": {
+   "same_set": false,
+   "same_order": false,
+   "overlap": 0.8333333333333334,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5167,
+   "best_semantic_pinecone": 0.5167,
+   "local_top6": [
+    "lea_studium.md#3#d90aa3e4e313015e",
+    "lea_studium.md#6#f69c1c236e1f38e8",
+    "vab_a16b.txt#75#ee1a7c6d630c6eb5",
+    "aufenthg_en_16b.txt#5#53c23ad216ec872c",
+    "vab_a16b.txt#74#19a1e402760505ea",
+    "lea_visum_national.md#2#772ea3a79afb4426"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#3#d90aa3e4e313015e",
+    "lea_studium.md#6#f69c1c236e1f38e8",
+    "vab_a16b.txt#75#ee1a7c6d630c6eb5",
+    "aufenthg_en_16b.txt#5#53c23ad216ec872c",
+    "vab_a16b.txt#74#19a1e402760505ea",
+    "aufenthg_de_16b.txt#3#c70fad5d15d1191f"
+   ]
+  },
+  "q74": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4256,
+   "best_semantic_pinecone": 0.4256,
+   "local_top6": [
+    "lea_studium.md#7#54355c3bf2b60815",
+    "lea_studium.md#6#f69c1c236e1f38e8",
+    "vab_a16b.txt#71#7bab2d7b49f03ec4",
+    "vab_a16b.txt#72#adce277f465e993c",
+    "sgb_de_5.txt#5#13c3084966c1c470",
+    "lea_aufenthaltserlaubnis_studium.md#7#aa6dd8286a98de54"
+   ],
+   "pinecone_top6": [
+    "lea_studium.md#7#54355c3bf2b60815",
+    "lea_studium.md#6#f69c1c236e1f38e8",
+    "vab_a16b.txt#71#7bab2d7b49f03ec4",
+    "vab_a16b.txt#72#adce277f465e993c",
+    "sgb_de_5.txt#5#13c3084966c1c470",
+    "lea_aufenthaltserlaubnis_studium.md#7#aa6dd8286a98de54"
+   ]
+  },
+  "q77": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5829,
+   "best_semantic_pinecone": 0.5829,
+   "local_top6": [
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "tk_studenten_ausland.md#0#2acf274a57e542fb",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5",
+    "lea_krankenversicherung.md#0#80465c436abbfe94",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "gkv_versicherte.md#17#207abd11dbfb58de"
+   ],
+   "pinecone_top6": [
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "tk_studenten_ausland.md#0#2acf274a57e542fb",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5",
+    "lea_krankenversicherung.md#0#80465c436abbfe94",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "gkv_versicherte.md#17#207abd11dbfb58de"
+   ]
+  },
+  "q79": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4666,
+   "best_semantic_pinecone": 0.4666,
+   "local_top6": [
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "sgb_de_199a.txt#3#ac94e7919118ecb3"
+   ],
+   "pinecone_top6": [
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "sgb_de_199a.txt#3#ac94e7919118ecb3"
+   ]
+  },
+  "q82": {
+   "same_set": true,
+   "same_order": false,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.6128,
+   "best_semantic_pinecone": 0.6128,
+   "local_top6": [
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71",
+    "visum_studium.md#3#82ea7917db903470",
+    "vab_a16b.txt#3#9e33220e04130123",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5"
+   ],
+   "pinecone_top6": [
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71",
+    "visum_studium.md#3#82ea7917db903470",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5",
+    "vab_a16b.txt#3#9e33220e04130123"
+   ]
+  },
+  "q84": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5614,
+   "best_semantic_pinecone": 0.5614,
+   "local_top6": [
+    "sgb_de_199a.txt#1#2757cd7238a81ded",
+    "sgb_de_199a.txt#0#9732322475e6cf3d",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "gkv_versicherte.md#17#207abd11dbfb58de"
+   ],
+   "pinecone_top6": [
+    "sgb_de_199a.txt#1#2757cd7238a81ded",
+    "sgb_de_199a.txt#0#9732322475e6cf3d",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "gkv_versicherte.md#17#207abd11dbfb58de"
+   ]
+  },
+  "q86": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.51,
+   "best_semantic_pinecone": 0.51,
+   "local_top6": [
+    "sgb_de_199a.txt#1#2757cd7238a81ded",
+    "sgb_de_199a.txt#0#9732322475e6cf3d",
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71"
+   ],
+   "pinecone_top6": [
+    "sgb_de_199a.txt#1#2757cd7238a81ded",
+    "sgb_de_199a.txt#0#9732322475e6cf3d",
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71"
+   ]
+  },
+  "q89": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5702,
+   "best_semantic_pinecone": 0.5702,
+   "local_top6": [
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "sgb_de_9.txt#0#54297d67f0202487",
+    "sgb_de_5.txt#5#13c3084966c1c470",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71"
+   ],
+   "pinecone_top6": [
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "sgb_de_5.txt#4#9fab1b4d9a6362a7",
+    "sgb_de_9.txt#0#54297d67f0202487",
+    "sgb_de_5.txt#5#13c3084966c1c470",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71"
+   ]
+  },
+  "q91": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5916,
+   "best_semantic_pinecone": 0.5916,
+   "local_top6": [
+    "gkv_versicherte.md#15#3bc9981ca05d5c5d",
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "tk_studenten_ausland.md#0#2acf274a57e542fb",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5",
+    "gkv_versicherte.md#17#207abd11dbfb58de"
+   ],
+   "pinecone_top6": [
+    "gkv_versicherte.md#15#3bc9981ca05d5c5d",
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "tk_studenten_ausland.md#0#2acf274a57e542fb",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5",
+    "gkv_versicherte.md#17#207abd11dbfb58de"
+   ]
+  },
+  "q93": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 1.0,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4687,
+   "best_semantic_pinecone": 0.4687,
+   "local_top6": [
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "sgb_de_199a.txt#5#2e70b3210c42fed3",
+    "sgb_de_7.txt#0#4ae743e70acae708"
+   ],
+   "pinecone_top6": [
+    "gkv_versicherte.md#17#207abd11dbfb58de",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "lea_krankenversicherung.md#2#95c692da910e267c",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "sgb_de_199a.txt#5#2e70b3210c42fed3",
+    "sgb_de_7.txt#0#4ae743e70acae708"
+   ]
+  },
+  "q96": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.4239,
+   "best_semantic_pinecone": 0.4239,
+   "local_top6": [
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "gkv_versicherte.md#4#75af246a62b8d10a",
+    "sgb_de_5.txt#1#ed37f5caf583a018",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5"
+   ],
+   "pinecone_top6": [
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "gkv_versicherte.md#3#8329b40f92877bc9",
+    "gkv_versicherte.md#4#75af246a62b8d10a",
+    "sgb_de_5.txt#1#ed37f5caf583a018",
+    "lea_krankenversicherung.md#3#ea9af72ce59c2a8a",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5"
+   ]
+  },
+  "q98": {
+   "same_set": true,
+   "same_order": true,
+   "overlap": 1.0,
+   "top1": true,
+   "spearman": 0.9985,
+   "pairs_over_512_tokens": 0,
+   "best_semantic_local": 0.5076,
+   "best_semantic_pinecone": 0.5076,
+   "local_top6": [
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5",
+    "lea_kurzaufenthalt_90tage.md#3#97e57036c2e8c23e",
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71",
+    "sgb_de_5.txt#24#d26ea7eff1a70142"
+   ],
+   "pinecone_top6": [
+    "tk_studenten_ausland.md#3#97e125bc7e1f90f4",
+    "lea_krankenversicherung.md#1#fa4a47c17a4588c5",
+    "lea_kurzaufenthalt_90tage.md#3#97e57036c2e8c23e",
+    "tk_studenten_ausland.md#1#4b638e50cbafc247",
+    "lea_krankenversicherung.md#4#61ce63e53c8a3e71",
+    "sgb_de_5.txt#24#d26ea7eff1a70142"
+   ]
+  }
+ }
+}

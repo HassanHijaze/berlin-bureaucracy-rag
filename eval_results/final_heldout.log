@@ -1,0 +1,329 @@
+2026-12-08 14:34:04,295 INFO berlin_rag.retrieval.embeddings: Using cached vectors: C:\Users\Hassan\Desktop\berlin-bureaucracy-rag\data\cache\vectors_4e2c53771debd087.npy
+2026-12-08 14:34:04,538 INFO berlin_rag.retrieval.vector_store: Using Qdrant collection chunks_4e2c53771debd087
+2026-12-08 14:34:06,173 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:06,180 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.602 s
+2026-12-08 14:34:06,812 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:34:06,814 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.634 s
+2026-12-08 14:34:06,836 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-08 14:34:14,785 INFO sentence_transformers.base.model: No device provided, using cuda:0
+2026-12-08 14:34:14,969 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-12-08 14:34:15,086 INFO httpx2: HTTP Request: HEAD https://huggingface.co/BAAI/bge-reranker-v2-m3/resolve/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e/modules.json "HTTP/1.1 404 Not Found"
+2026-12-08 14:34:15,086 INFO sentence_transformers.base.model: No modules.json found for BAAI/bge-reranker-v2-m3, initializing a new CrossEncoder model.
+2026-12-08 14:34:17,833 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 14:34:18,052 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 14:34:20,048 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-12-08 14:34:22,004 INFO berlin_rag.retrieval.rerank: Timing reranker: 15.167 s
+2026-12-08 14:34:26,417 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:26,417 INFO berlin_rag.generation.answer: Timing answer: 4.420 s
+2026-12-08 14:34:27,563 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:27,571 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.143 s
+2026-12-08 14:34:28,152 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:34:28,152 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.587 s
+2026-12-08 14:34:28,169 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:34:29,566 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.390 s
+2026-12-08 14:34:32,219 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:32,219 INFO berlin_rag.generation.answer: Timing answer: 2.653 s
+2026-12-08 14:34:33,288 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:33,294 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.071 s
+2026-12-08 14:34:33,444 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:34:33,445 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.151 s
+2026-12-08 14:34:33,452 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:34:34,701 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.254 s
+2026-12-08 14:34:37,539 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:37,540 INFO berlin_rag.generation.answer: Timing answer: 2.822 s
+2026-12-08 14:34:38,569 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:38,569 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.038 s
+2026-12-08 14:34:38,752 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:34:38,752 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.176 s
+2026-12-08 14:34:38,769 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:34:40,153 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.390 s
+2026-12-08 14:34:45,304 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:45,304 INFO berlin_rag.generation.answer: Timing answer: 5.152 s
+2026-12-08 14:34:46,436 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:46,439 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.126 s
+2026-12-08 14:34:46,757 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:34:46,758 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.314 s
+2026-12-08 14:34:46,774 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:34:48,252 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.478 s
+2026-12-08 14:34:50,619 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:50,619 INFO berlin_rag.generation.answer: Timing answer: 2.376 s
+2026-12-08 14:34:51,741 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:51,779 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.148 s
+2026-12-08 14:34:51,919 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:34:51,919 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.142 s
+2026-12-08 14:34:51,938 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:34:53,322 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.385 s
+2026-12-08 14:34:55,222 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:55,222 INFO berlin_rag.generation.answer: Timing answer: 1.902 s
+2026-12-08 14:34:56,220 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:34:56,220 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.006 s
+2026-12-08 14:34:56,373 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:34:56,375 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.140 s
+2026-12-08 14:34:56,392 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:34:57,715 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.323 s
+2026-12-08 14:35:00,352 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:00,352 INFO berlin_rag.generation.answer: Timing answer: 2.646 s
+2026-12-08 14:35:01,359 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:01,360 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.995 s
+2026-12-08 14:35:01,506 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:01,506 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.156 s
+2026-12-08 14:35:01,524 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:35:02,867 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.333 s
+2026-12-08 14:35:04,553 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:04,553 INFO berlin_rag.generation.answer: Timing answer: 1.694 s
+2026-12-08 14:35:05,659 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:05,659 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.097 s
+2026-12-08 14:35:05,821 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:05,822 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.160 s
+2026-12-08 14:35:05,838 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:35:07,106 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.277 s
+2026-12-08 14:35:10,652 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:10,652 INFO berlin_rag.generation.answer: Timing answer: 3.547 s
+2026-12-08 14:35:11,787 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:11,787 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.123 s
+2026-12-08 14:35:11,953 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:11,953 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.166 s
+2026-12-08 14:35:11,970 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:35:13,319 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.356 s
+2026-12-08 14:35:18,140 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:18,140 INFO berlin_rag.generation.answer: Timing answer: 4.811 s
+2026-12-08 14:35:19,239 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:19,256 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.114 s
+2026-12-08 14:35:19,422 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:19,422 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.167 s
+2026-12-08 14:35:19,438 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:35:20,802 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.372 s
+2026-12-08 14:35:23,353 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:23,354 INFO berlin_rag.generation.answer: Timing answer: 2.539 s
+2026-12-08 14:35:24,287 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:24,287 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.943 s
+2026-12-08 14:35:24,553 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:24,553 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.263 s
+2026-12-08 14:35:24,578 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:35:25,962 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.384 s
+2026-12-08 14:35:28,375 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:28,376 INFO berlin_rag.generation.answer: Timing answer: 2.412 s
+2026-12-08 14:35:29,506 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:29,506 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.139 s
+2026-12-08 14:35:29,680 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:29,681 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.164 s
+2026-12-08 14:35:29,698 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:35:31,003 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.306 s
+2026-12-08 14:35:33,620 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:33,621 INFO berlin_rag.generation.answer: Timing answer: 2.615 s
+2026-12-08 14:35:34,772 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:34,772 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.159 s
+2026-12-08 14:35:34,960 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:34,961 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.179 s
+2026-12-08 14:35:34,978 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:35:36,269 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.305 s
+2026-12-08 14:35:39,996 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:39,996 INFO berlin_rag.generation.answer: Timing answer: 3.719 s
+2026-12-08 14:35:41,155 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:41,170 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.169 s
+2026-12-08 14:35:41,329 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:41,329 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.157 s
+2026-12-08 14:35:41,349 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:35:42,723 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.386 s
+2026-12-08 14:35:45,600 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:45,601 INFO berlin_rag.generation.answer: Timing answer: 2.865 s
+2026-12-08 14:35:46,554 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:46,571 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.981 s
+2026-12-08 14:35:46,771 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:46,771 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.194 s
+2026-12-08 14:35:46,788 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:35:48,102 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.308 s
+2026-12-08 14:35:54,108 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:54,108 INFO berlin_rag.generation.answer: Timing answer: 6.012 s
+2026-12-08 14:35:55,077 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:55,077 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.964 s
+2026-12-08 14:35:55,238 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:35:55,238 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.167 s
+2026-12-08 14:35:55,254 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:35:56,587 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.322 s
+2026-12-08 14:35:58,698 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:58,700 INFO berlin_rag.generation.answer: Timing answer: 2.110 s
+2026-12-08 14:35:59,836 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:35:59,836 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.141 s
+2026-12-08 14:36:00,008 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:00,009 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.166 s
+2026-12-08 14:36:00,025 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:36:01,265 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.238 s
+2026-12-08 14:36:03,221 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:03,221 INFO berlin_rag.generation.answer: Timing answer: 1.956 s
+2026-12-08 14:36:04,177 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:04,188 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.968 s
+2026-12-08 14:36:04,372 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:04,372 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.181 s
+2026-12-08 14:36:04,388 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:36:05,700 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.310 s
+2026-12-08 14:36:08,353 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:08,354 INFO berlin_rag.generation.answer: Timing answer: 2.638 s
+2026-12-08 14:36:09,411 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:09,411 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.062 s
+2026-12-08 14:36:09,579 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:09,579 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.162 s
+2026-12-08 14:36:09,595 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:36:10,887 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.304 s
+2026-12-08 14:36:14,101 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:14,101 INFO berlin_rag.generation.answer: Timing answer: 3.210 s
+2026-12-08 14:36:15,009 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:15,021 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.910 s
+2026-12-08 14:36:15,178 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:15,178 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.161 s
+2026-12-08 14:36:15,198 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:36:16,548 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.347 s
+2026-12-08 14:36:19,989 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:19,989 INFO berlin_rag.generation.answer: Timing answer: 3.442 s
+2026-12-08 14:36:20,927 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:20,939 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.946 s
+2026-12-08 14:36:21,056 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:21,056 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.130 s
+2026-12-08 14:36:21,073 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:36:22,337 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.262 s
+2026-12-08 14:36:24,440 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:24,440 INFO berlin_rag.generation.answer: Timing answer: 2.102 s
+2026-12-08 14:36:25,355 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:25,355 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.907 s
+2026-12-08 14:36:25,521 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:25,522 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.162 s
+2026-12-08 14:36:25,538 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:36:26,821 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.296 s
+2026-12-08 14:36:30,252 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:30,252 INFO berlin_rag.generation.answer: Timing answer: 3.419 s
+2026-12-08 14:36:31,223 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:31,223 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.974 s
+2026-12-08 14:36:31,373 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:31,388 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.156 s
+2026-12-08 14:36:31,403 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:36:32,688 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.282 s
+2026-12-08 14:36:41,439 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:41,439 INFO berlin_rag.generation.answer: Timing answer: 8.760 s
+2026-12-08 14:36:42,572 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:42,572 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.127 s
+2026-12-08 14:36:42,761 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:42,761 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.188 s
+2026-12-08 14:36:42,774 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.001 s
+2026-12-08 14:36:44,144 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.360 s
+2026-12-08 14:36:46,231 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:46,232 INFO berlin_rag.generation.answer: Timing answer: 2.086 s
+2026-12-08 14:36:47,317 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:47,326 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.093 s
+2026-12-08 14:36:47,439 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:47,439 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.127 s
+2026-12-08 14:36:47,470 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:36:48,705 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.248 s
+2026-12-08 14:36:51,073 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:51,073 INFO berlin_rag.generation.answer: Timing answer: 2.356 s
+2026-12-08 14:36:52,206 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:52,206 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.128 s
+2026-12-08 14:36:52,556 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:52,556 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.351 s
+2026-12-08 14:36:52,577 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-08 14:36:53,872 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.298 s
+2026-12-08 14:36:56,288 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:56,288 INFO berlin_rag.generation.answer: Timing answer: 2.413 s
+2026-12-08 14:36:57,681 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:36:57,681 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.391 s
+2026-12-08 14:36:57,835 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:36:57,835 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.156 s
+2026-12-08 14:36:57,855 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-08 14:36:59,172 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.317 s
+2026-12-08 14:37:04,340 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:04,340 INFO berlin_rag.generation.answer: Timing answer: 5.166 s
+2026-12-08 14:37:05,307 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:05,324 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.983 s
+2026-12-08 14:37:05,488 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:05,489 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.164 s
+2026-12-08 14:37:05,505 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:37:06,957 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.452 s
+2026-12-08 14:37:09,842 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:09,842 INFO berlin_rag.generation.answer: Timing answer: 2.884 s
+2026-12-08 14:37:10,889 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:10,889 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.055 s
+2026-12-08 14:37:11,149 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:11,150 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.250 s
+2026-12-08 14:37:11,157 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:37:12,456 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.289 s
+2026-12-08 14:37:15,380 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:15,380 INFO berlin_rag.generation.answer: Timing answer: 2.923 s
+2026-12-08 14:37:16,742 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:16,751 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.371 s
+2026-12-08 14:37:17,105 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:17,105 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.359 s
+2026-12-08 14:37:17,121 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:37:18,475 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.354 s
+2026-12-08 14:37:20,946 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:20,948 INFO berlin_rag.generation.answer: Timing answer: 2.462 s
+2026-12-08 14:37:21,822 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:21,823 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.876 s
+2026-12-08 14:37:22,282 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:22,282 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.458 s
+2026-12-08 14:37:22,291 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:37:23,572 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.281 s
+2026-12-08 14:37:25,937 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:25,945 INFO berlin_rag.generation.answer: Timing answer: 2.361 s
+2026-12-08 14:37:26,874 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:26,890 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.950 s
+2026-12-08 14:37:27,040 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:27,040 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.146 s
+2026-12-08 14:37:27,061 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:37:28,310 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.250 s
+2026-12-08 14:37:32,320 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:32,325 INFO berlin_rag.generation.answer: Timing answer: 4.012 s
+2026-12-08 14:37:33,190 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:33,190 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.870 s
+2026-12-08 14:37:33,340 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:33,340 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.159 s
+2026-12-08 14:37:33,372 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:37:34,713 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.341 s
+2026-12-08 14:37:37,231 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:37,231 INFO berlin_rag.generation.answer: Timing answer: 2.519 s
+2026-12-08 14:37:37,977 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:37,990 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.761 s
+2026-12-08 14:37:38,126 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:38,127 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.131 s
+2026-12-08 14:37:38,142 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.001 s
+2026-12-08 14:37:39,406 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.263 s
+2026-12-08 14:37:44,644 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:44,645 INFO berlin_rag.generation.answer: Timing answer: 5.237 s
+2026-12-08 14:37:45,473 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:45,476 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.837 s
+2026-12-08 14:37:45,658 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:45,658 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.183 s
+2026-12-08 14:37:45,683 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:37:47,240 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.556 s
+2026-12-08 14:37:51,989 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:51,991 INFO berlin_rag.generation.answer: Timing answer: 4.749 s
+2026-12-08 14:37:52,862 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:52,874 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.882 s
+2026-12-08 14:37:53,058 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:53,058 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.185 s
+2026-12-08 14:37:53,074 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:37:54,424 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.351 s
+2026-12-08 14:37:55,697 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:55,697 INFO berlin_rag.generation.answer: Timing answer: 1.273 s
+2026-12-08 14:37:56,750 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:56,751 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.050 s
+2026-12-08 14:37:56,941 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:37:56,941 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.200 s
+2026-12-08 14:37:56,958 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-08 14:37:58,424 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.461 s
+2026-12-08 14:37:59,790 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:37:59,794 INFO berlin_rag.generation.answer: Timing answer: 1.363 s
+2026-12-08 14:38:00,647 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:38:00,651 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.860 s
+2026-12-08 14:38:00,824 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:38:00,824 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.169 s
+2026-12-08 14:38:00,839 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:38:02,174 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.346 s
+2026-12-08 14:38:03,842 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:38:03,842 INFO berlin_rag.generation.answer: Timing answer: 1.656 s
+2026-12-08 14:38:05,440 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:38:05,452 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.610 s
+2026-12-08 14:38:05,616 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 14:38:05,616 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.162 s
+2026-12-08 14:38:05,632 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.002 s
+2026-12-08 14:38:06,912 INFO berlin_rag.retrieval.rerank: Timing reranker: 1.284 s
+2026-12-08 14:38:10,099 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:38:10,099 INFO berlin_rag.generation.answer: Timing answer: 3.187 s

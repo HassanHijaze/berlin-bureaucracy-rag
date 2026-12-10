@@ -1,0 +1,2337 @@
+{
+  "method": "fact-level, judged by the coding agent (Claude) against the retrieved chunks",
+  "sources": {
+    "v1": "eval_results/heldout_answers.jsonl (top 6 saved with each answer; v1 corpus rebuilt offline)",
+    "v2": "eval_results/final_heldout_answers.jsonl (top 6 saved with each answer; v2 corpus rebuilt offline)",
+    "facts": "data/eval/evidence_labels_heldout.json, read with the expected answers in data/eval/heldout.json"
+  },
+  "scope": "35 held-out questions per version (h01-h36 without h04); h04 reported separately; h37-h40 are out of scope and have no required facts, so they are skipped",
+  "definitions": {
+    "needed": "a fact counts only if missing it would change the answer to the question; side details and useful extras are not counted. For situation-dependent or ambiguous questions (h04, h23, h35, h36) each case is needed",
+    "found": "present: a retrieved chunk states the fact in any wording or language; partly: only part of it; missing: no retrieved chunk states it",
+    "points": "present = 1; partly = 0.5 if the missing part is the answer itself, 1 if only a side detail is missing; missing = 0",
+    "recall_at_6": "points / needed facts per question, averaged over questions",
+    "in_corpus": "a needed fact counts only if it exists in the corpus (retrieval cannot find what is not there). All needed facts were checked; none had to be excluded"
+  },
+  "summary": {
+    "v1": {
+      "questions": 35,
+      "needed_facts": 58,
+      "recall_at_6": 0.921,
+      "found": 49,
+      "partly": 4,
+      "missing": 5
+    },
+    "v2": {
+      "questions": 35,
+      "needed_facts": 58,
+      "recall_at_6": 0.95,
+      "found": 53,
+      "partly": 2,
+      "missing": 3
+    }
+  },
+  "h04": {
+    "v1": {
+      "questions": 1,
+      "needed_facts": 3,
+      "recall_at_6": 1.0,
+      "found": 3,
+      "partly": 0,
+      "missing": 0
+    },
+    "v2": {
+      "questions": 1,
+      "needed_facts": 3,
+      "recall_at_6": 1.0,
+      "found": 3,
+      "partly": 0,
+      "missing": 0
+    }
+  },
+  "missing_needed_facts": {
+    "v1": [
+      {
+        "id": "h10",
+        "fact": 2,
+        "text": "If the permit was valid when the appointment was requested, it counts as continuing (with its conditions; you can keep working/studying) until the appointment; legally a timely application keeps it in force until the decision",
+        "found": "partly",
+        "note": "only that a request before expiry leads to no disadvantage / restored fiction effect; the \"counts as continuing, keep working\" sentence is not there"
+      },
+      {
+        "id": "h14",
+        "fact": 2,
+        "text": "The appointment request plus the old permit is proof; you must attend; travel abroad only within the last permit's validity",
+        "found": "missing",
+        "note": null
+      },
+      {
+        "id": "h14",
+        "fact": 3,
+        "text": "A Fiktionsbescheinigung certifies this effect; fee 13 EUR",
+        "found": "missing",
+        "note": "vab_a81.txt#18 mentions the fiction effect, not the certificate"
+      },
+      {
+        "id": "h16",
+        "fact": 1,
+        "text": "A residence permit expires once you have been out of Germany for 6 months",
+        "found": "partly",
+        "note": "only refers to \"der Frist von 6 Monaten\"; the rule that a residence permit expires after 6 months abroad is in chunk 2, not retrieved"
+      },
+      {
+        "id": "h16",
+        "fact": 2,
+        "text": "A longer period can be allowed only on application before leaving, if the stay abroad serves Germany's interests (e.g. guest semesters)",
+        "found": "missing",
+        "note": "lea_erloeschen.md#3 starts with the tail of the example; the \"longer period on application\" rule is not there"
+      },
+      {
+        "id": "h23",
+        "fact": 1,
+        "text": "A study-preparatory language course after admission is part of the study purpose (§ 16b(1)), so the same 140-day employment rule applies",
+        "found": "partly",
+        "note": "says courses with admission stay under §16b(1) (those without were moved out); the 140-day rule is not linked to them"
+      },
+      {
+        "id": "h28",
+        "fact": 1,
+        "text": "Marginal employment (Minijob) is insurance-free in that job",
+        "found": "partly",
+        "note": "only implied: employees are compulsorily insured above 603 EUR; the § 7 SGB V rule itself is not retrieved"
+      },
+      {
+        "id": "h35",
+        "fact": 2,
+        "text": "LEA (immigration office): free appointments are sometimes only available months ahead",
+        "found": "missing",
+        "note": null
+      },
+      {
+        "id": "h36",
+        "fact": 2,
+        "text": "LEA appointment: bring the documents named in the email invitation from the responsible unit",
+        "found": "missing",
+        "note": null
+      }
+    ],
+    "v2": [
+      {
+        "id": "h10",
+        "fact": 2,
+        "text": "If the permit was valid when the appointment was requested, it counts as continuing (with its conditions; you can keep working/studying) until the appointment; legally a timely application keeps it in force until the decision",
+        "found": "missing",
+        "note": "lea_termine.md#3 (\"als fortbestehend betrachtet\") not retrieved"
+      },
+      {
+        "id": "h16",
+        "fact": 1,
+        "text": "A residence permit expires once you have been out of Germany for 6 months",
+        "found": "partly",
+        "note": "6 months stated for the settlement permit, and \"Frist von 6 Monaten\" in #3; the residence-permit rule (chunk 2) is not retrieved"
+      },
+      {
+        "id": "h23",
+        "fact": 1,
+        "text": "A study-preparatory language course after admission is part of the study purpose (§ 16b(1)), so the same 140-day employment rule applies",
+        "found": "partly",
+        "note": "only that employment is legally allowed during preparatory measures; §16b(1) and the 140-day rule are not there"
+      },
+      {
+        "id": "h35",
+        "fact": 2,
+        "text": "LEA (immigration office): free appointments are sometimes only available months ahead",
+        "found": "missing",
+        "note": null
+      },
+      {
+        "id": "h36",
+        "fact": 2,
+        "text": "LEA appointment: bring the documents named in the email invitation from the responsible unit",
+        "found": "missing",
+        "note": null
+      }
+    ]
+  },
+  "per_question": {
+    "v1": {
+      "h01": 1.0,
+      "h02": 1.0,
+      "h03": 1.0,
+      "h04": 1.0,
+      "h05": 1.0,
+      "h06": 1.0,
+      "h07": 1.0,
+      "h08": 1.0,
+      "h09": 1.0,
+      "h10": 0.75,
+      "h11": 1.0,
+      "h12": 1.0,
+      "h13": 1.0,
+      "h14": 0.5,
+      "h15": 1.0,
+      "h16": 0.25,
+      "h17": 1.0,
+      "h18": 1.0,
+      "h19": 1.0,
+      "h20": 1.0,
+      "h21": 1.0,
+      "h22": 1.0,
+      "h23": 0.833,
+      "h24": 1.0,
+      "h25": 1.0,
+      "h26": 1.0,
+      "h27": 1.0,
+      "h28": 0.75,
+      "h29": 1.0,
+      "h30": 1.0,
+      "h31": 1.0,
+      "h32": 1.0,
+      "h33": 1.0,
+      "h34": 1.0,
+      "h35": 0.667,
+      "h36": 0.5
+    },
+    "v2": {
+      "h01": 1.0,
+      "h02": 1.0,
+      "h03": 1.0,
+      "h04": 1.0,
+      "h05": 1.0,
+      "h06": 1.0,
+      "h07": 1.0,
+      "h08": 1.0,
+      "h09": 1.0,
+      "h10": 0.5,
+      "h11": 1.0,
+      "h12": 1.0,
+      "h13": 1.0,
+      "h14": 1.0,
+      "h15": 1.0,
+      "h16": 0.75,
+      "h17": 1.0,
+      "h18": 1.0,
+      "h19": 1.0,
+      "h20": 1.0,
+      "h21": 1.0,
+      "h22": 1.0,
+      "h23": 0.833,
+      "h24": 1.0,
+      "h25": 1.0,
+      "h26": 1.0,
+      "h27": 1.0,
+      "h28": 1.0,
+      "h29": 1.0,
+      "h30": 1.0,
+      "h31": 1.0,
+      "h32": 1.0,
+      "h33": 1.0,
+      "h34": 1.0,
+      "h35": 0.667,
+      "h36": 0.5
+    }
+  },
+  "facts": [
+    {
+      "id": "h01",
+      "fact": 1,
+      "text": "Register within 14 days (two weeks) of moving in",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h01",
+      "fact": 2,
+      "text": "Bring the registration form, passport/ID (plus eAT) and the landlord's move-in confirmation",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "no chunk lists the documents to bring"
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung_leicht.md#4",
+        "note": "form, ID/passport and landlord confirmation listed in plain-language wording (eAT not named)"
+      }
+    },
+    {
+      "id": "h01",
+      "fact": 3,
+      "text": "Exceptions: registered elsewhere in Germany and staying max 6 months, or living abroad and staying max 3 months",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_27.txt#3",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_en_27.txt#2",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h01",
+      "fact": 4,
+      "text": "Not registering or registering late is an administrative offence, fine up to 1,000 EUR",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h02",
+      "fact": 1,
+      "text": "The landlord must confirm the move-in in writing within two weeks",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_nebenwohnung.md#5",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#13",
+        "note": null
+      }
+    },
+    {
+      "id": "h02",
+      "fact": 2,
+      "text": "If the landlord refuses or the confirmation does not arrive in time, tell the registration authority without delay",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_de_19.txt#2",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_en_19.txt#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h02",
+      "fact": 3,
+      "text": "A landlord who does not confirm (or late/wrongly) commits an administrative offence, fine up to 1,000 EUR",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "bmg_en_54.txt#1",
+        "note": "says not confirming is an administrative offence; the 1,000 EUR fine is not in the chunk"
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h02",
+      "fact": 4,
+      "text": "A rental contract does not replace the landlord confirmation",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_nebenwohnung.md#5",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#13",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h03",
+      "fact": 1,
+      "text": "Register within 14 days (two weeks) of moving in",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h03",
+      "fact": 2,
+      "text": "The same 14-day deadline applies to a secondary residence",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_nebenwohnung.md#1",
+        "note": "chunk of the secondary-residence page: \"innerhalb von 14 Tagen nach Ihrem Einzug anmelden\""
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_nebenwohnung.md#0",
+        "note": null
+      }
+    },
+    {
+      "id": "h04",
+      "fact": 1,
+      "text": "Normally living abroad / not registered in Germany: no registration for stays up to 3 months",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#12",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#8",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h04",
+      "fact": 2,
+      "text": "Already registered elsewhere in Germany: no registration for stays up to 6 months",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#11",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#8",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h04",
+      "fact": 3,
+      "text": "If it is your sole/main home in Berlin, register within 14 days",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#11",
+        "note": "neue alleinige Wohnung oder Hauptwohnung ... Frist: Anmeldung innerhalb von 14 Tagen",
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#8",
+        "note": "neue alleinige Wohnung oder Hauptwohnung ... Frist: Anmeldung innerhalb von 14 Tagen",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h04",
+      "fact": 4,
+      "text": "Foreign guests in commercial accommodation sign a special registration form on arrival",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "§29(1) only covers stays over six months/three months, not the check-in form"
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": "§29(4) is about campsites; the check-in form (§29(2)-(3)) is not in the top 6"
+      }
+    },
+    {
+      "id": "h05",
+      "fact": 1,
+      "text": "In person, a representative can register you with your written power of attorney and the form signed by you",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#9",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung_leicht.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h05",
+      "fact": 2,
+      "text": "Online, only family members can be registered together (no other representation)",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h05",
+      "fact": 3,
+      "text": "Family members moving together use one form; registration by one of them suffices",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h06",
+      "fact": 1,
+      "text": "The Anmeldung is free (main and secondary residence)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_nebenwohnung.md#7",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_nebenwohnung.md#7",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h06",
+      "fact": 2,
+      "text": "The registration confirmation (Meldebestätigung) is issued free of charge",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_24.txt#1",
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": "Gebühren: keine covers the registration, not the confirmation itself"
+      }
+    },
+    {
+      "id": "h07",
+      "fact": 1,
+      "text": "The registration authority issues a written or electronic registration certificate on request",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_de_18.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_de_18.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h07",
+      "fact": 2,
+      "text": "You must provide family name, given names, date of birth and current address",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_de_18.txt#0",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_de_18.txt#0",
+        "note": null
+      }
+    },
+    {
+      "id": "h07",
+      "fact": 3,
+      "text": "The electronic registration certificate is free",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_de_18.txt#1",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_de_18.txt#1",
+        "note": null
+      }
+    },
+    {
+      "id": "h07",
+      "fact": 4,
+      "text": "After online registration, the digital confirmation can be downloaded from the BundID account",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#5",
+        "note": null
+      }
+    },
+    {
+      "id": "h08",
+      "fact": 1,
+      "text": "Moving out without a new residence in Germany: deregister within two weeks of moving out",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h08",
+      "fact": 2,
+      "text": "Deregistration is possible at the earliest one week before moving out",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null
+      }
+    },
+    {
+      "id": "h08",
+      "fact": 3,
+      "text": "Deregistration when moving abroad can be done in writing or electronically",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_23.txt#9",
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h08",
+      "fact": 4,
+      "text": "Not deregistering or deregistering late is an administrative offence (fine up to 1,000 EUR)",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h09",
+      "fact": 1,
+      "text": "Online registration only for adults with German or EU citizenship who moved within Germany",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung_leicht.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung_leicht.md#2",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h09",
+      "fact": 2,
+      "text": "Online registration needs BundID, a German ID card or EU eID card with activated online function and PIN, plus card reader or smartphone app",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#14",
+        "note": "BundID in anmeldung_hauptwohnung_leicht.md#2",
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#10",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h09",
+      "fact": 3,
+      "text": "Online registration is not possible with an eAT",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#14",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#10",
+        "note": null
+      }
+    },
+    {
+      "id": "h09",
+      "fact": 4,
+      "text": "Otherwise register in person with passport (plus eAT); a secondary residence only in person",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "anmeldung_nebenwohnung.md#4",
+        "note": "secondary residence only in person, with passport/eAT; in-person main-residence registration with passport not stated"
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#12",
+        "note": "secondary residence only in person: anmeldung_nebenwohnung.md#4"
+      }
+    },
+    {
+      "id": "h10",
+      "fact": 1,
+      "text": "Act before expiry: apply online via the Service-Portal ideally 8 weeks before, or request an appointment via the LEA contact form",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#1",
+        "note": "contact form: lea_termine.md#1",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h10",
+      "fact": 2,
+      "text": "If the permit was valid when the appointment was requested, it counts as continuing (with its conditions; you can keep working/studying) until the appointment; legally a timely application keeps it in force until the decision",
+      "needed": true,
+      "v1": {
+        "found": "partly",
+        "chunk": "vab_a81.txt#19",
+        "note": "only that a request before expiry leads to no disadvantage / restored fiction effect; the \"counts as continuing, keep working\" sentence is not there",
+        "points": 0.5
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": "lea_termine.md#3 (\"als fortbestehend betrachtet\") not retrieved",
+        "points": 0.0
+      },
+      "in_corpus": true,
+      "corpus_source": "lea_termine.md (\"als fortbestehend betrachtet\")"
+    },
+    {
+      "id": "h10",
+      "fact": 3,
+      "text": "The appointment request plus the old permit is proof; you must attend; travel abroad only within the last permit's validity",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "lea_termine.md#4",
+        "note": "must attend and travel only within the last permit's validity; the \"request plus old permit is proof\" sentence is missing"
+      }
+    },
+    {
+      "id": "h10",
+      "fact": 4,
+      "text": "A Fiktionsbescheinigung certifies this effect; fee 13 EUR",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h11",
+      "fact": 1,
+      "text": "Apply online via the Service-Portal, ideally 8 weeks before the current permit expires",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h11",
+      "fact": 2,
+      "text": "Extension at the earliest 8 weeks before expiry; appointment ideally 4-6 weeks before expiry",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h11",
+      "fact": 3,
+      "text": "Applying/requesting the appointment before expiry keeps the permit valid until the decision/appointment",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "vab_a81.txt#33 covers late applications, not the effect of a timely one"
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": "vab_a81.txt#25 covers late applications, not the effect of a timely one"
+      }
+    },
+    {
+      "id": "h12",
+      "fact": 1,
+      "text": "A change of study program must be allowed if, overall, the studies are pursued properly (also between university types)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "vab_a16b.txt#97",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "vab_a16b.txt#78",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h12",
+      "fact": 2,
+      "text": "A mere shift of focus is always allowed (programs identical up to the switch, semesters credited, or one bridging semester)",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#100",
+        "note": "only the last case (one bridging semester) of the allowed shift of focus"
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#80",
+        "note": "only the bridging-semester case of the allowed shift of focus"
+      }
+    },
+    {
+      "id": "h12",
+      "fact": 3,
+      "text": "What matters is finishing within a reasonable time (average study length plus 3 bonus semesters; beyond that a study prognosis)",
+      "needed": true,
+      "v1": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#100",
+        "note": "Studienabschluss in angemessenem Zeitraum is there; average length plus 3 semesters and the prognosis are not (counts as found: only a side detail is missing)",
+        "points": 1.0
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#80",
+        "note": "Studienabschluss in angemessenem Zeitraum is there; average length plus 3 semesters and the prognosis are not (counts as found: only a side detail is missing)",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "vab_a16b.txt (\"durchschnittliche Studiendauer + 3 Bonussemester\")"
+    },
+    {
+      "id": "h12",
+      "fact": 4,
+      "text": "Ending studies without a degree ends the residence permit",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "lea_studium.md#3 is about dropping preparatory measures, not studies"
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": "lea_studium.md#2 is about dropping preparatory measures, not studies"
+      }
+    },
+    {
+      "id": "h13",
+      "fact": 1,
+      "text": "As a rule 2 years on first issue and extension, normally not less than 1 year",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_aufenthaltserlaubnis_studium.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "aufenthg_en_16b.txt#2",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h13",
+      "fact": 2,
+      "text": "If the course takes less than 2 years, the permit is granted only for its duration",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_aufenthaltserlaubnis_studium.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_aufenthaltserlaubnis_studium.md#2",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h13",
+      "fact": 3,
+      "text": "At least 2 years for Union/multilateral mobility programmes or university agreements",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_aufenthaltserlaubnis_studium.md#3",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "aufenthg_en_16b.txt#2",
+        "note": null
+      }
+    },
+    {
+      "id": "h14",
+      "fact": 1,
+      "text": "If the permit was valid when the appointment was requested, it counts as continuing (with its conditions; you can keep working/studying) until the appointment; legally a timely application keeps it in force until the decision",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_termine.md#4",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_termine.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h14",
+      "fact": 2,
+      "text": "The appointment request plus the old permit is proof; you must attend; travel abroad only within the last permit's validity",
+      "needed": true,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null,
+        "points": 0.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_termine.md#3",
+        "note": "attend and travel: lea_termine.md#4",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h14",
+      "fact": 3,
+      "text": "A Fiktionsbescheinigung certifies this effect; fee 13 EUR",
+      "needed": true,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "vab_a81.txt#18 mentions the fiction effect, not the certificate",
+        "points": 0.0
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#34",
+        "note": "names the Fiktionsbescheinigung given with the appointment; the 13 EUR fee is not there (counts as found: only a side detail is missing)",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "vab_a16b.txt, vab_a81.txt (Fiktionsbescheinigung, 13 Euro)"
+    },
+    {
+      "id": "h14",
+      "fact": 4,
+      "text": "Does not apply if the permit had already expired when the appointment was requested / application filed",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_termine.md#4",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#34",
+        "note": "gilt nicht ... wenn der bisherige Aufenthaltstitel erloschen ist oder die Antragstellung erheblich verspätet erfolgt (counts as found: only a side detail is missing)",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h15",
+      "fact": 1,
+      "text": "Residence permit to look for a job for up to 18 months",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#9",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "aufenthg_de_20.txt#2",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h15",
+      "fact": 2,
+      "text": "Entitlement after successfully completing a degree in Germany",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "vab_a20.txt#1",
+        "note": "nach erfolgreichem Abschluss des Studiums im Bundesgebiet ... Anspruch; also lea_studium.md#9"
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "aufenthg_en_20.txt#0",
+        "note": null
+      }
+    },
+    {
+      "id": "h15",
+      "fact": 3,
+      "text": "Not extendable beyond the maximum; subsistence must be secured",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "aufenthg_de_20.txt#3",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "aufenthg_de_20.txt#2",
+        "note": null
+      }
+    },
+    {
+      "id": "h15",
+      "fact": 4,
+      "text": "Any economic activity, incl. self-employment, is allowed during the job search",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#9",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#8",
+        "note": null
+      }
+    },
+    {
+      "id": "h16",
+      "fact": 1,
+      "text": "A residence permit expires once you have been out of Germany for 6 months",
+      "needed": true,
+      "v1": {
+        "found": "partly",
+        "chunk": "lea_erloeschen.md#3",
+        "note": "only refers to \"der Frist von 6 Monaten\"; the rule that a residence permit expires after 6 months abroad is in chunk 2, not retrieved",
+        "points": 0.5
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "lea_erloeschen.md#4",
+        "note": "6 months stated for the settlement permit, and \"Frist von 6 Monaten\" in #3; the residence-permit rule (chunk 2) is not retrieved",
+        "points": 0.5
+      },
+      "in_corpus": true,
+      "corpus_source": "lea_erloeschen.md (\"Eine Aufenthaltserlaubnis erlischt ab 6 Monaten\")"
+    },
+    {
+      "id": "h16",
+      "fact": 2,
+      "text": "A longer period can be allowed only on application before leaving, if the stay abroad serves Germany's interests (e.g. guest semesters)",
+      "needed": true,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "lea_erloeschen.md#3 starts with the tail of the example; the \"longer period on application\" rule is not there",
+        "points": 0.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_erloeschen.md#4",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h17",
+      "fact": 1,
+      "text": "US citizens can enter visa-free, also for stays longer than a short stay (e.g. study)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "visum_studium.md#7",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "visum_studium.md#5",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h17",
+      "fact": 2,
+      "text": "The residence permit can be obtained in Germany",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h17",
+      "fact": 3,
+      "text": "It must be applied for within 90 days of entry",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h18",
+      "fact": 1,
+      "text": "Up to 140 full working days per calendar year (280 half days); also on a one-year student visa",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#4",
+        "note": "one-year visa: lea_termine.md#8",
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#3",
+        "note": "one-year visa: lea_termine.md#6",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h18",
+      "fact": 2,
+      "text": "A day of up to 4 hours counts as a half working day",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#4",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#3",
+        "note": null
+      }
+    },
+    {
+      "id": "h18",
+      "fact": 3,
+      "text": "Alternatively a flat 2.5 days per calendar week (in the lecture period only if at most 20 hours/week)",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "lea_studium.md#4",
+        "note": "flat 2.5 days per week is there; the 20-hour limit in the lecture period is not"
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "lea_studium.md#3",
+        "note": "flat 2.5 days per week is there; the 20-hour limit in the lecture period is not"
+      }
+    },
+    {
+      "id": "h18",
+      "fact": 4,
+      "text": "Student jobs (at the university) and mandatory internships do not count",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "aufenthg_de_16b.txt#5",
+        "note": "student jobs not counted; mandatory internships not mentioned"
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "aufenthg_de_16b.txt#3",
+        "note": "student jobs not counted; mandatory internships not mentioned"
+      }
+    },
+    {
+      "id": "h19",
+      "fact": 1,
+      "text": "A day with up to 4 hours of work counts as a half working day; more than 4 hours counts as a full day",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "aufenthg_en_16b.txt#5",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_aufenthaltserlaubnis_studium.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h19",
+      "fact": 2,
+      "text": "Alternatively a flat 2.5 working days per calendar week; during the lecture period only if at most 20 hours per week",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "lea_studium.md#4",
+        "note": "flat 2.5 days per week is there; the 20-hour limit in the lecture period is not"
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#3",
+        "note": "20-hour limit: aufenthg_en_16b.txt#5"
+      }
+    },
+    {
+      "id": "h20",
+      "fact": 1,
+      "text": "Student side jobs (e.g. research/student assistant, wissenschaftliche Hilfskraft, at a university or research institution) are allowed without time limit and not counted toward the 140 days",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#6",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "vab_a16b.txt#68",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h20",
+      "fact": 2,
+      "text": "Studentenwerk jobs without relation to studies (e.g. cafeteria/Mensa) are not student side jobs and do count",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "lea_studium.md#6 stops at \"Keine studentischen Nebentätigkeiten sind zum Beispiel\""
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "vab_a16b.txt#70",
+        "note": null
+      }
+    },
+    {
+      "id": "h21",
+      "fact": 1,
+      "text": "Voluntary or recommended internships (not required by the study regulations) count as ordinary employment within the 140 days or need LEA permission, paid or unpaid",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#8",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "vab_a16b.txt#72",
+        "note": "voluntary internships are employment requiring approval; 140 days in lea_studium.md#3",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h21",
+      "fact": 2,
+      "text": "Mandatory internships required by the study/exam regulations are allowed and not counted toward the 140 days",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "vab_a16b.txt#88",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "vab_a16b.txt#71",
+        "note": null
+      }
+    },
+    {
+      "id": "h22",
+      "fact": 1,
+      "text": "Self-employment including freelancing is permitted as a side activity with the LEA-issued study permit",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#7",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#6",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h22",
+      "fact": 2,
+      "text": "Studying must remain the main purpose; study progress must not be endangered",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#7",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#6",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h22",
+      "fact": 3,
+      "text": "Taking up self-employment requires German health insurance (for students otherwise insured via home country)",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h23",
+      "fact": 1,
+      "text": "A study-preparatory language course after admission is part of the study purpose (§ 16b(1)), so the same 140-day employment rule applies",
+      "needed": true,
+      "v1": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#121",
+        "note": "says courses with admission stay under §16b(1) (those without were moved out); the 140-day rule is not linked to them",
+        "points": 0.5
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#36",
+        "note": "only that employment is legally allowed during preparatory measures; §16b(1) and the 140-day rule are not there",
+        "points": 0.5
+      },
+      "in_corpus": true,
+      "corpus_source": "lea_studium.md (\"gilt nun auch bei einem Aufenthalt zur Studienvorbereitung\")"
+    },
+    {
+      "id": "h23",
+      "fact": 2,
+      "text": "Preparatory language course without admission (§ 16b(5) no. 2): subsections (2) to (4) incl. the 140-day rule apply accordingly; VAB: employment only during language-school holidays",
+      "needed": true,
+      "v1": {
+        "found": "partly",
+        "chunk": "vab_a16b.txt#121",
+        "note": "VAB holiday-only rule is there; the statute applying subsections (2)-(4) is not (counts as found: only a side detail is missing)",
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "aufenthg_de_16b.txt#7",
+        "note": "VAB holiday rule: vab_a16b.txt#97",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h23",
+      "fact": 3,
+      "text": "Language course not preparing for study (§ 16f): employment up to 20 hours per week only, no self-employment",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "vab_a16f.txt#33",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "vab_a16f.txt#27",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h24",
+      "fact": 1,
+      "text": "Compulsory student insurance (low student contribution) lasts at most until age 30",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#21",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#17",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h24",
+      "fact": 2,
+      "text": "After 30 only if the type of training or family/personal reasons (e.g. second educational route) justify exceeding the age limit",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "sgb_de_5.txt#5",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "sgb_de_5.txt#4",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h25",
+      "fact": 1,
+      "text": "Compulsorily insured students pay a particularly low contribution of currently 87.38 EUR for health insurance",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#21",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#17",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h25",
+      "fact": 2,
+      "text": "Plus the insurer-specific additional contribution (Zusatzbeitrag)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#21",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#17",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h25",
+      "fact": 3,
+      "text": "The student rate applies to compulsorily insured students up to age 30",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#21",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#17",
+        "note": null
+      }
+    },
+    {
+      "id": "h26",
+      "fact": 1,
+      "text": "Students from EU/EEA countries are usually already insured through their home country (no German policy needed just for studying)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h26",
+      "fact": 2,
+      "text": "For enrolment the university needs an electronic notification from a German statutory health insurer",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h26",
+      "fact": 3,
+      "text": "The insurer issues it after you upload a picture of the front and back of your EHIC",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#1",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#1",
+        "note": null
+      }
+    },
+    {
+      "id": "h26",
+      "fact": 4,
+      "text": "German insurance becomes necessary when taking up employment or self-employment",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#3",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "tk_studenten_ausland.md#3",
+        "note": null
+      }
+    },
+    {
+      "id": "h27",
+      "fact": 1,
+      "text": "Travel health insurance only suffices for short stays up to 12 months (e.g. exchange students) or for entry",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#6",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#4",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h27",
+      "fact": 2,
+      "text": "For the residence permit you need German statutory or private insurance; statutory always counts as adequate",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h27",
+      "fact": 3,
+      "text": "Private insurance must be equivalent: no large exclusions, deductible max 1,200 EUR/year, no reimbursement cap, § 257(2a) SGB V, valid at least one year",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "lea_krankenversicherung.md#6",
+        "note": "§ 257(2a) and \"at least one year\" are there; no large exclusions, 1,200 EUR deductible and no cap (chunk 2) are not"
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "lea_krankenversicherung.md#4",
+        "note": "§ 257(2a) and \"at least one year\" are there; no large exclusions, 1,200 EUR deductible and no cap (chunk 2) are not"
+      }
+    },
+    {
+      "id": "h28",
+      "fact": 1,
+      "text": "Marginal employment (Minijob) is insurance-free in that job",
+      "needed": true,
+      "v1": {
+        "found": "partly",
+        "chunk": "gkv_versicherte.md#4",
+        "note": "only implied: employees are compulsorily insured above 603 EUR; the § 7 SGB V rule itself is not retrieved",
+        "points": 0.5
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "sgb_de_7.txt#0",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h28",
+      "fact": 2,
+      "text": "The 2026 marginal-employment limit is 603 EUR per month (500 EUR is below it)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#4",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h28",
+      "fact": 3,
+      "text": "Family insurance allows income from marginal employment up to the limit (603 EUR/month)",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h29",
+      "fact": 1,
+      "text": "Family insurance of children normally ends at 18, at 23 if not gainfully employed",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#19",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#15",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h29",
+      "fact": 2,
+      "text": "Up to 25 if in school, vocational training/studies or a voluntary service year",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#19",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#15",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h29",
+      "fact": 3,
+      "text": "Extended beyond 25 by service-caused interruptions or delays, up to 12 months",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#20",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#16",
+        "note": null
+      }
+    },
+    {
+      "id": "h29",
+      "fact": 4,
+      "text": "No age limit for children with a disability who cannot support themselves",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#20",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "gkv_versicherte.md#16",
+        "note": null
+      }
+    },
+    {
+      "id": "h30",
+      "fact": 1,
+      "text": "Before enrolment the student must prove statutory insurance status: insured (or from semester start), or not insured because exempt, released or not subject",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "sgb_de_199a.txt#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "sgb_de_199a.txt#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h30",
+      "fact": 2,
+      "text": "The student asks the health insurer to send the notification to the university (EU/EHIC students via EHIC upload)",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "tk_studenten_ausland.md#1",
+        "note": "the insurer \"kann diese Meldung veranlassen\" via EHIC upload; that the student asks the insurer to send it is cut off in sgb_de_199a.txt#1"
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "sgb_de_199a.txt#1",
+        "note": null
+      }
+    },
+    {
+      "id": "h30",
+      "fact": 3,
+      "text": "The notification contains name, address, date of birth and insurance number if available",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h30",
+      "fact": 4,
+      "text": "Responsible insurer: current insurer; the last one if exempt/not subject; the one that granted a § 8 release",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": "sgb_de_199a.txt#5 has only the last fallback of the list"
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h31",
+      "fact": 1,
+      "text": "Moving into a new (main) residence, also within Berlin, must be registered within 14 days / two weeks of moving in",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#2",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h31",
+      "fact": 2,
+      "text": "No separate deregistration needed: deregistration only applies if you do not move into a new residence in Germany",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "bmg_en_17.txt#0",
+        "note": null
+      }
+    },
+    {
+      "id": "h31",
+      "fact": 3,
+      "text": "Registration needs the landlord confirmation (Wohnungsgeberbestätigung)",
+      "needed": false,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null
+      }
+    },
+    {
+      "id": "h32",
+      "fact": 1,
+      "text": "Up to 140 full working days per calendar year (or 280 half days)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#4",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#3",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h32",
+      "fact": 2,
+      "text": "A day with up to 4 hours counts as a half working day",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_studium.md#4",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_studium.md#3",
+        "note": null
+      }
+    },
+    {
+      "id": "h32",
+      "fact": 3,
+      "text": "Alternatively a flat 2.5 days per week (in the lecture period only with at most 20 hours/week)",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "lea_studium.md#4",
+        "note": "flat 2.5 days per week is there; the 20-hour limit in the lecture period is not"
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "lea_studium.md#3",
+        "note": "flat 2.5 days per week is there; the 20-hour limit in the lecture period is not"
+      }
+    },
+    {
+      "id": "h32",
+      "fact": 4,
+      "text": "Student side jobs (studentische Nebentätigkeiten) are not counted",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "aufenthg_de_16b.txt#5",
+        "note": null
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "aufenthg_de_16b.txt#3",
+        "note": null
+      }
+    },
+    {
+      "id": "h33",
+      "fact": 1,
+      "text": "Adequate health insurance must be proven; the study residence permit is not issued without it",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h33",
+      "fact": 2,
+      "text": "German statutory insurance always counts as adequate; private insurance is also possible",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h33",
+      "fact": 3,
+      "text": "Private insurance must be equivalent: no large exclusions, deductible max 1,200 EUR/year, § 257(2a) SGB V, valid at least one year",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "lea_krankenversicherung.md#6",
+        "note": "§ 257(2a) and \"at least one year\" are there; no large exclusions and the 1,200 EUR deductible (chunk 2) are not"
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": "none of the private-insurance requirements is in the top 6"
+      }
+    },
+    {
+      "id": "h33",
+      "fact": 4,
+      "text": "Travel insurance only suffices for entry and for stays up to 12 months",
+      "needed": false,
+      "v1": {
+        "found": "present",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": "12 months: lea_krankenversicherung.md#6"
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "lea_krankenversicherung.md#1",
+        "note": "travel insurance enough for entry is there; the 12-month rule is not"
+      }
+    },
+    {
+      "id": "h34",
+      "fact": 1,
+      "text": "Online registration is not possible with an electronic residence permit (eAT)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#14",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#10",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h34",
+      "fact": 2,
+      "text": "Online registration requires German or EU citizenship, ID card/eID card with online function and PIN, and a BundID account",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "anmeldung_hauptwohnung_leicht.md#3",
+        "note": "citizenship, ID card and PIN are there; BundID is not"
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung_leicht.md#2",
+        "note": "citizenship, ID card + PIN and BundID"
+      }
+    },
+    {
+      "id": "h34",
+      "fact": 3,
+      "text": "eAT holders register in person at the Bürgeramt with passport (and eAT) and the landlord confirmation",
+      "needed": false,
+      "v1": {
+        "found": "partly",
+        "chunk": "anmeldung_hauptwohnung.md#17",
+        "note": "in person with passport plus eAT; the landlord confirmation is not listed"
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "anmeldung_hauptwohnung.md#7",
+        "note": "in-person registration with form and documents, eAT updated on site; passport and landlord confirmation are not named for this case"
+      }
+    },
+    {
+      "id": "h35",
+      "fact": 1,
+      "text": "Address registration (Anmeldung): processed immediately, the registration certificate is issued on the spot",
+      "needed": true,
+      "v1": {
+        "found": "partly",
+        "chunk": "anmeldung_hauptwohnung.md#26",
+        "note": "processing time \"sofort\"; that the certificate is issued on the spot is not in the top 6 (counts as found: only a side detail is missing)",
+        "points": 1.0
+      },
+      "v2": {
+        "found": "partly",
+        "chunk": "anmeldung_hauptwohnung.md#20",
+        "note": "processing time \"sofort\"; that the certificate is issued on the spot is not in the top 6 (counts as found: only a side detail is missing)",
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "anmeldung_hauptwohnung.md (\"erhalten Sie sofort die Meldebestätigung\")"
+    },
+    {
+      "id": "h35",
+      "fact": 2,
+      "text": "LEA (immigration office): free appointments are sometimes only available months ahead",
+      "needed": true,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null,
+        "points": 0.0
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null,
+        "points": 0.0
+      },
+      "in_corpus": true,
+      "corpus_source": "lea_termine.md (\"freie Termine ... erst in einigen Monaten verfügbar\")"
+    },
+    {
+      "id": "h35",
+      "fact": 3,
+      "text": "Study visa: the immigration office has three weeks and two working days to respond (silence procedure)",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "visum_studium.md#6",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "visum_studium.md#4",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h36",
+      "fact": 1,
+      "text": "Address registration in person: foreign nationals bring their passport (with eAT if any), documents in original",
+      "needed": true,
+      "v1": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#17",
+        "note": null,
+        "points": 1.0
+      },
+      "v2": {
+        "found": "present",
+        "chunk": "anmeldung_hauptwohnung.md#12",
+        "note": null,
+        "points": 1.0
+      },
+      "in_corpus": true,
+      "corpus_source": "found in the retrieved chunks of at least one version"
+    },
+    {
+      "id": "h36",
+      "fact": 2,
+      "text": "LEA appointment: bring the documents named in the email invitation from the responsible unit",
+      "needed": true,
+      "v1": {
+        "found": "missing",
+        "chunk": null,
+        "note": null,
+        "points": 0.0
+      },
+      "v2": {
+        "found": "missing",
+        "chunk": null,
+        "note": null,
+        "points": 0.0
+      },
+      "in_corpus": true,
+      "corpus_source": "lea_termine.md (\"per E-Mail eine Einladung ... Darin stehen auch alle nötigen Unterlagen und Gebühren\")"
+    }
+  ],
+  "excluded_not_in_corpus": []
+}

@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "source": "eval_results\\ablation_all118.json",
+  "questions": "the in-scope dev questions with evidence labels",
+  "scoring": "evidence level, as validate.v1_dev_scores",
+  "setup": {
+   "top_k": 6,
+   "max_chunk": 750,
+   "chunk_overlap": 150,
+   "chunk_descriptions": true,
+   "descriptions_file": "chunk_descriptions.json",
+   "embed_model": "text-embedding-3-small",
+   "rerank_candidates": 80,
+   "offtopic_threshold": 0.25
+  },
+  "git_commit": "6088b5193deab631f3fb8c5056f95da296b2fe05",
+  "git_dirty": true,
+  "served_models": {}
+ },
+ "bm25": {
+  "hit": 0.6320754716981132,
+  "coverage": 0.2830188679245283,
+  "mrr": 0.4410377358490566,
+  "n": 106
+ },
+ "semantic": {
+  "hit": 0.8773584905660378,
+  "coverage": 0.44339622641509435,
+  "mrr": 0.6338050314465409,
+  "n": 106
+ },
+ "hybrid": {
+  "hit": 0.9150943396226415,
+  "coverage": 0.46226415094339623,
+  "mrr": 0.680503144654088,
+  "n": 106
+ },
+ "hybrid_rerank": {
+  "hit": 0.8962264150943396,
+  "coverage": 0.4528301886792453,
+  "mrr": 0.6908805031446541,
+  "n": 106
+ }
+}
