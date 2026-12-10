@@ -1,0 +1,2058 @@
+{
+ "meta": {
+  "questions": "held-out only: heldout.json, the 36 in-scope questions (h01-h36); h37-h40 (coverage 'none') are not labelled.",
+  "written": "2026-12-08, AFTER the retrieval settings (setup v2) were chosen on the dev questions. These labels are for validation only and must never be used to change a setting.",
+  "format": "same as evidence_labels.json: per question, the required facts; per fact, alternative verbatim corpus phrases (German and English twins, or the same fact in another document). Any one phrase satisfies the fact.",
+  "match": "a chunk is a hit for a phrase if it contains it, case-insensitive, with whitespace collapsed and soft hyphens removed",
+  "made": "drafted by Claude reviewers from heldout.json (question, expected answer, source_files as hints) and the corpus only; no retrieval output, answer or verdict of any setup was read. Checked by script: every phrase is verbatim in its file and none is generic (matches chunks of more than 4 files).",
+  "counts": {
+   "questions": 36,
+   "facts": 116,
+   "phrases": 320
+  },
+  "unlabelled": {},
+  "uncertain": "Facts limited by the corpus or the 4-fact limit (see each note): h04 (Airbnb not named; partial), h06 and h31 ('free of charge' only as a 'Gebühren keine' line), h07 (Berlin replacement procedure not in the corpus), h10/h14 (shared facts), h12, h15, h23 (law vs VAB on language-course work, both in one fact), h24, h25 (partial), h28, h29. h35 and h36 are ambiguous and labelled for their likely readings. h04 was used to tune the answer prompt and is reported apart."
+ },
+ "labels": {
+  "h01": {
+   "facts": [
+    {
+     "fact": "Register within 14 days (two weeks) of moving in",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "müssen Sie sich innerhalb von 14 Tagen nach Ihrem Einzug anmelden"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Für die Anmeldung haben Sie 14 Tage Zeit."
+      },
+      {
+       "file": "bmg_en_17.txt",
+       "text": "required to register with the registration authority within two weeks of moving in"
+      },
+      {
+       "file": "bmg_de_17.txt",
+       "text": "hat sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden"
+      }
+     ]
+    },
+    {
+     "fact": "Bring the registration form, passport/ID (plus eAT) and the landlord's move-in confirmation",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "oder Reisepass ggf. zusammen mit dem eAT, für ausländische Staatsangehörige"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Sie brauchen das ausgefüllte Anmelde-Formular und die Einzugs-Bestätigung vom Wohnungs-Geber."
+      },
+      {
+       "file": "bmg_en_23.txt",
+       "text": "fill out and sign a registration form and present it to the registration authority"
+      },
+      {
+       "file": "bmg_de_23.txt",
+       "text": "hat die meldepflichtige Person einen Meldeschein auszufüllen, zu unterschreiben und der Meldebehörde"
+      }
+     ]
+    },
+    {
+     "fact": "Exceptions: registered elsewhere in Germany and staying max 6 months, or living abroad and staying max 3 months",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Wenn Sie bereits in Deutschland gemeldet sind und sich maximal sechs Monate in Berlin aufhalten"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Sie sind in Deutschland gemeldet und wollen für höchstens 6 Monate noch eine Wohnung mieten."
+      },
+      {
+       "file": "bmg_en_27.txt",
+       "text": "moves into a residence for a stay of no more than six months is not required"
+      },
+      {
+       "file": "bmg_de_27.txt",
+       "text": "für einen nicht länger als sechs Monate dauernden Aufenthalt eine Wohnung bezieht"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Sollten Sie im Ausland wohnen und sich nur für maximal drei Monate in Berlin aufhalten"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Oder Sie sind im Ausland gemeldet und bleiben höchstens 3 Monate in Berlin."
+      },
+      {
+       "file": "bmg_en_27.txt",
+       "text": "As regards persons who otherwise live abroad and are not registered in Germany"
+      },
+      {
+       "file": "bmg_de_27.txt",
+       "text": "Für Personen, die sonst im Ausland wohnen und im Inland nicht nach § 17 Absatz 1"
+      }
+     ]
+    },
+    {
+     "fact": "Not registering or registering late is an administrative offence, fine up to 1,000 EUR",
+     "phrases": [
+      {
+       "file": "bmg_en_54.txt",
+       "text": "does not register themselves, does not do so correctly or in good time"
+      },
+      {
+       "file": "bmg_de_54.txt",
+       "text": "sich nicht, nicht richtig oder nicht rechtzeitig anmeldet"
+      },
+      {
+       "file": "bmg_en_54.txt",
+       "text": "in the other cases with a fine of up to 1,000 euros"
+      },
+      {
+       "file": "bmg_de_54.txt",
+       "text": "in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h02": {
+   "facts": [
+    {
+     "fact": "The landlord must confirm the move-in in writing within two weeks",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Wohnungsgeber/innen sind verpflichtet, ihren Mietern/Mieterinnen den Einzug innerhalb von zwei Wochen nach dem Einzug"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Der Vermieter muss die Einzugs-Bestätigung unterschreiben und Ihnen geben. Dazu hat er 14 Tage Zeit."
+      },
+      {
+       "file": "bmg_en_19.txt",
+       "text": "The supplier of the residence is obligated to cooperate when it comes to the registration"
+      },
+      {
+       "file": "bmg_de_19.txt",
+       "text": "Der Wohnungsgeber ist verpflichtet, bei der Anmeldung mitzuwirken"
+      }
+     ]
+    },
+    {
+     "fact": "If the landlord refuses or the confirmation does not arrive in time, tell the registration authority without delay",
+     "phrases": [
+      {
+       "file": "bmg_en_19.txt",
+       "text": "refuses to provide confirmation, or if the person required to register does not receive confirmation in a timely manner"
+      },
+      {
+       "file": "bmg_en_19.txt",
+       "text": "is to inform the registration authorities thereof without delay"
+      },
+      {
+       "file": "bmg_de_19.txt",
+       "text": "Verweigert der Wohnungsgeber oder eine von ihm beauftragte Person die Bestätigung"
+      },
+      {
+       "file": "bmg_de_19.txt",
+       "text": "so hat die meldepflichtige Person dies der Meldebehörde unverzüglich mitzuteilen"
+      }
+     ]
+    },
+    {
+     "fact": "A landlord who does not confirm (or late/wrongly) commits an administrative offence, fine up to 1,000 EUR",
+     "phrases": [
+      {
+       "file": "bmg_en_54.txt",
+       "text": "contrary to section 19 (1) sentence 2, does not confirm that a person has moved in"
+      },
+      {
+       "file": "bmg_de_54.txt",
+       "text": "entgegen § 19 Absatz 1 Satz 2 den Einzug nicht, nicht richtig oder nicht rechtzeitig bestätigt"
+      }
+     ]
+    },
+    {
+     "fact": "A rental contract does not replace the landlord confirmation",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Die Vorlage eines Mietvertrages ersetzt nicht die Wohnungsgeberbestätigung."
+      }
+     ]
+    }
+   ],
+   "note": "What the authority does after being informed is not covered in the corpus."
+  },
+  "h03": {
+   "facts": [
+    {
+     "fact": "Register within 14 days (two weeks) of moving in",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "müssen Sie sich innerhalb von 14 Tagen nach Ihrem Einzug anmelden"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Für die Anmeldung haben Sie 14 Tage Zeit."
+      },
+      {
+       "file": "bmg_en_17.txt",
+       "text": "required to register with the registration authority within two weeks of moving in"
+      },
+      {
+       "file": "bmg_de_17.txt",
+       "text": "hat sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden"
+      }
+     ]
+    },
+    {
+     "fact": "The same 14-day deadline applies to a secondary residence",
+     "phrases": [
+      {
+       "file": "anmeldung_nebenwohnung.md",
+       "text": "ist dies ihre Nebenwohnung. Sie müssen sich innerhalb von 14 Tagen nach Ihrem Einzug anmelden."
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h04": {
+   "facts": [
+    {
+     "fact": "Normally living abroad / not registered in Germany: no registration for stays up to 3 months",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Sollten Sie im Ausland wohnen und sich nur für maximal drei Monate in Berlin aufhalten"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Oder Sie sind im Ausland gemeldet und bleiben höchstens 3 Monate in Berlin."
+      },
+      {
+       "file": "bmg_en_27.txt",
+       "text": "As regards persons who otherwise live abroad and are not registered in Germany"
+      },
+      {
+       "file": "bmg_de_27.txt",
+       "text": "Für Personen, die sonst im Ausland wohnen und im Inland nicht nach § 17 Absatz 1"
+      },
+      {
+       "file": "bmg_en_29.txt",
+       "text": "is required to register with the registration authority within two weeks as soon as his or her stay exceeds three months"
+      },
+      {
+       "file": "bmg_de_29.txt",
+       "text": "sobald sein Aufenthalt die Dauer von drei Monaten überschreitet"
+      }
+     ]
+    },
+    {
+     "fact": "Already registered elsewhere in Germany: no registration for stays up to 6 months",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Wenn Sie bereits in Deutschland gemeldet sind und sich maximal sechs Monate in Berlin aufhalten"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Sie sind in Deutschland gemeldet und wollen für höchstens 6 Monate noch eine Wohnung mieten."
+      },
+      {
+       "file": "bmg_en_27.txt",
+       "text": "moves into a residence for a stay of no more than six months is not required"
+      },
+      {
+       "file": "bmg_de_27.txt",
+       "text": "für einen nicht länger als sechs Monate dauernden Aufenthalt eine Wohnung bezieht"
+      }
+     ]
+    },
+    {
+     "fact": "If it is your sole/main home in Berlin, register within 14 days",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Wenn Sie eine Wohnung als alleinige Wohnung oder Hauptwohnung in Berlin bezogen haben"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "müssen Sie sich innerhalb von 14 Tagen nach Ihrem Einzug anmelden"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Für die Anmeldung haben Sie 14 Tage Zeit."
+      },
+      {
+       "file": "bmg_en_17.txt",
+       "text": "required to register with the registration authority within two weeks of moving in"
+      },
+      {
+       "file": "bmg_de_17.txt",
+       "text": "hat sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden"
+      }
+     ]
+    },
+    {
+     "fact": "Foreign guests in commercial accommodation sign a special registration form on arrival",
+     "phrases": [
+      {
+       "file": "bmg_en_29.txt",
+       "text": "Foreign nationals staying in commercial accommodation are required to sign a special registration form"
+      },
+      {
+       "file": "bmg_de_29.txt",
+       "text": "Beherbergte ausländische Personen haben am Tag der Ankunft einen besonderen Meldeschein handschriftlich"
+      }
+     ]
+    }
+   ],
+   "note": "partial: Airbnb is not named in the corpus; whether a short-term rental counts as commercial accommodation (BMG § 29) is not stated."
+  },
+  "h05": {
+   "facts": [
+    {
+     "fact": "In person, a representative can register you with your written power of attorney and the form signed by you",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Bei Vertretung geben Sie der anderen Person eine Vollmacht und das ausgefüllte Anmelde-Formular mit"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Für die Anmeldung vor Ort bei Vertretung: schriftliche Vollmacht"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Wenn eine andere Person für Sie kommt, dann braucht die Person 3 Dinge von Ihnen"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Das Anmelde-Formular müssen Sie selbst unterschreiben."
+      }
+     ]
+    },
+    {
+     "fact": "Online, only family members can be registered together (no other representation)",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Andere Personen als Ihre Familienmitglieder können Sie im Online-Dienst nicht in Vertretung anmelden."
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Wenn die ganze Familie umzieht, kann ein Erwachsener alle anderen Familien-Mitglieder anmelden."
+      }
+     ]
+    },
+    {
+     "fact": "Family members moving together use one form; registration by one of them suffices",
+     "phrases": [
+      {
+       "file": "bmg_en_23.txt",
+       "text": "Registration by one of the persons required to register suffices"
+      },
+      {
+       "file": "bmg_de_23.txt",
+       "text": "Es genügt die Anmeldung durch eine der meldepflichtigen Personen"
+      },
+      {
+       "file": "bmg_de_23.txt",
+       "text": "sollen gemeinsam einen Meldeschein verwenden"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h06": {
+   "facts": [
+    {
+     "fact": "The Anmeldung is free (main and secondary residence)",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Gebühren keine Rechtsgrundlagen Bundesmeldegesetz (BMG) § 17 Abs. 1 und 3"
+      },
+      {
+       "file": "anmeldung_nebenwohnung.md",
+       "text": "Gebühren keine Rechtsgrundlagen Bundesmeldegesetz (BMG) § 17 Abs. 1 und 3"
+      }
+     ]
+    },
+    {
+     "fact": "The registration confirmation (Meldebestätigung) is issued free of charge",
+     "phrases": [
+      {
+       "file": "bmg_en_24.txt",
+       "text": "The person required to register receives, free of charge, written confirmation"
+      },
+      {
+       "file": "bmg_de_24.txt",
+       "text": "Die meldepflichtige Person erhält unentgeltlich eine schriftliche"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h07": {
+   "facts": [
+    {
+     "fact": "The registration authority issues a written or electronic registration certificate on request",
+     "phrases": [
+      {
+       "file": "bmg_en_18.txt",
+       "text": "The registration authority provides the data subject with a written or electronic registration certificate"
+      },
+      {
+       "file": "bmg_de_18.txt",
+       "text": "Die Meldebehörde erteilt der betroffenen Person auf deren Antrag eine schriftliche oder elektronische"
+      }
+     ]
+    },
+    {
+     "fact": "You must provide family name, given names, date of birth and current address",
+     "phrases": [
+      {
+       "file": "bmg_en_18.txt",
+       "text": "required to transfer his or her family name, given names, date of birth and address"
+      },
+      {
+       "file": "bmg_de_18.txt",
+       "text": "Hierzu hat die meldepflichtige Person Familienname, Vornamen, Geburtsdatum sowie die Anschrift"
+      }
+     ]
+    },
+    {
+     "fact": "The electronic registration certificate is free",
+     "phrases": [
+      {
+       "file": "bmg_en_18.txt",
+       "text": "The electronic registration certificate is issued free of charge"
+      },
+      {
+       "file": "bmg_de_18.txt",
+       "text": "Die elektronische Meldebescheinigung wird unentgeltlich erteilt."
+      }
+     ]
+    },
+    {
+     "fact": "After online registration, the digital confirmation can be downloaded from the BundID account",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Melden Sie sich erneut bei Ihrem BundID-Konto an und laden Sie sich die Meldebestätigung herunter"
+      }
+     ]
+    }
+   ],
+   "note": "partial: the Berlin replacement procedure (where to apply, appointment, fee for a paper certificate) is not covered in the corpus."
+  },
+  "h08": {
+   "facts": [
+    {
+     "fact": "Moving out without a new residence in Germany: deregister within two weeks of moving out",
+     "phrases": [
+      {
+       "file": "bmg_en_17.txt",
+       "text": "does not move into another residence in Germany is required to deregister with the registration authority"
+      },
+      {
+       "file": "bmg_de_17.txt",
+       "text": "keine neue Wohnung im Inland bezieht, hat sich innerhalb von zwei Wochen nach dem Auszug"
+      }
+     ]
+    },
+    {
+     "fact": "Deregistration is possible at the earliest one week before moving out",
+     "phrases": [
+      {
+       "file": "bmg_en_17.txt",
+       "text": "Deregistration is not possible until one week before moving out at the earliest"
+      },
+      {
+       "file": "bmg_de_17.txt",
+       "text": "Eine Abmeldung ist frühestens eine Woche vor Auszug möglich"
+      }
+     ]
+    },
+    {
+     "fact": "Deregistration when moving abroad can be done in writing or electronically",
+     "phrases": [
+      {
+       "file": "bmg_en_23.txt",
+       "text": "Deregistration on moving abroad may be done in writing or"
+      },
+      {
+       "file": "bmg_de_23.txt",
+       "text": "Die Abmeldung in das Ausland kann schriftlich oder in entsprechender Anwendung"
+      }
+     ]
+    },
+    {
+     "fact": "Not deregistering or deregistering late is an administrative offence (fine up to 1,000 EUR)",
+     "phrases": [
+      {
+       "file": "bmg_en_54.txt",
+       "text": "contrary to section 17 (2) sentence 1, does not deregister themselves or does not so do in good time"
+      },
+      {
+       "file": "bmg_de_54.txt",
+       "text": "entgegen § 17 Absatz 2 Satz 1 sich nicht oder nicht rechtzeitig abmeldet"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h09": {
+   "facts": [
+    {
+     "fact": "Online registration only for adults with German or EU citizenship who moved within Germany",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Sie sind volljährig und besitzen die deutsche Staatsbürgerschaft oder sind EU-Bürger/in"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Sie müssen in Deutschland gemeldet sein und die deutsche Staats-Bürgerschaft haben oder Sie sind EU-Bürger."
+      }
+     ]
+    },
+    {
+     "fact": "Online registration needs BundID, a German ID card or EU eID card with activated online function and PIN, plus card reader or smartphone app",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Sie benötigen ein BundID-Konto sowie einen Personalausweis oder eine eID-Karte, jeweils mit aktivierter Online-Ausweisfunktion"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "ein externes Kartenlesegerät oder ein modernes Smartphone mit Android- oder iOS-Betriebssystem"
+      }
+     ]
+    },
+    {
+     "fact": "Online registration is not possible with an eAT",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Die Online-Anmeldung ist mit einem elektronischen Aufenthaltstitel (eAT) nicht möglich."
+      }
+     ]
+    },
+    {
+     "fact": "Otherwise register in person with passport (plus eAT); a secondary residence only in person",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "oder Reisepass ggf. zusammen mit dem eAT, für ausländische Staatsangehörige"
+      },
+      {
+       "file": "anmeldung_nebenwohnung.md",
+       "text": "Sie können die Anmeldung nur vor Ort im Bürgeramt erledigen."
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h10": {
+   "facts": [
+    {
+     "fact": "Act before expiry: apply online via the Service-Portal ideally 8 weeks before, or request an appointment via the LEA contact form",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Stellen Sie den Antrag online bitte am besten 8 Wochen vor Ablauf Ihres aktuellen Aufenthaltstitels"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "können Termine bei den zuständigen Referaten mittels Kontaktformular vereinbart werden"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Wichtig: Vereinbaren Sie den Termin, bevor Ihr Aufenthaltstitel ungültig wird."
+      }
+     ]
+    },
+    {
+     "fact": "If the permit was valid when the appointment was requested, it counts as continuing (with its conditions; you can keep working/studying) until the appointment; legally a timely application keeps it in force until the decision",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "Dann wird der Aufenthaltstitel im Bundesgebiet bis zum reservierten Termin als fortbestehend betrachtet."
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Sie können bis zum Termin weiterarbeiten oder studieren."
+      },
+      {
+       "file": "aufenthg_en_81.txt",
+       "text": "the current residence title is deemed to remain in force from the time it expires until the time of the decision"
+      },
+      {
+       "file": "aufenthg_de_81.txt",
+       "text": "gilt der bisherige Aufenthaltstitel vom Zeitpunkt seines Ablaufs bis zur Entscheidung"
+      },
+      {
+       "file": "vab_a81.txt",
+       "text": "den bisherigen Aufenthaltstitel fortgelten lässt - und zwar mit allen sich daraus ergebenden Rechten"
+      }
+     ]
+    },
+    {
+     "fact": "The appointment request plus the old permit is proof; you must attend; travel abroad only within the last permit's validity",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "gilt zusammen mit Ihrem bisherigen Aufenthaltstitel als Nachweis über Ihren erlaubten Aufenthalt"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Voraussetzung ist, dass Sie zum reservierten Termin kommen."
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Reisen ins Ausland sind jedoch nur innerhalb der Gültigkeit des Ihnen zuletzt erteilten Aufenthaltstitels möglich."
+      }
+     ]
+    },
+    {
+     "fact": "A Fiktionsbescheinigung certifies this effect; fee 13 EUR",
+     "phrases": [
+      {
+       "file": "aufenthg_en_81.txt",
+       "text": "certificate confirming the effect of the application (provisional residence document)"
+      },
+      {
+       "file": "aufenthg_de_81.txt",
+       "text": "Bescheinigung über die Wirkung seiner Antragstellung (Fiktionsbescheinigung)"
+      },
+      {
+       "file": "vab_a81.txt",
+       "text": "Die für eine Fiktionsbescheinigung zu erhebende Gebühr beträgt nach § 47 Abs. 1 Nr. 8 AufenthV 13 Euro."
+      },
+      {
+       "file": "vab_a81.txt",
+       "text": "der erst nach Ablauf der Gültigkeit des Titels liegt, ist ihm"
+      }
+     ]
+    }
+   ],
+   "note": "The point that applying only after expiry gives no automatic continuation is in vab_a81.txt (81.4.3) but not labelled as a separate fact (4-fact limit)."
+  },
+  "h11": {
+   "facts": [
+    {
+     "fact": "Apply online via the Service-Portal, ideally 8 weeks before the current permit expires",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Für die Erteilung oder Verlängerung der Aufenthaltserlaubnis zum Studium nutzen Sie bitte den dafür vorgesehenen Online-Antrag"
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "Stellen Sie den Antrag online bitte am besten 8 Wochen vor Ablauf Ihres aktuellen Aufenthaltstitels"
+      }
+     ]
+    },
+    {
+     "fact": "Extension at the earliest 8 weeks before expiry; appointment ideally 4-6 weeks before expiry",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "Aufenthaltstitel können in der Regel frühestens 8 Wochen vor Ablauf verlängert werden."
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Der Termin selbst sollte möglichst 4-6 Wochen vor Ablauf des Aufenthaltstitels liegen."
+      }
+     ]
+    },
+    {
+     "fact": "Applying/requesting the appointment before expiry keeps the permit valid until the decision/appointment",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "Wichtig: Vereinbaren Sie den Termin, bevor Ihr Aufenthaltstitel ungültig wird."
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Dann wird der Aufenthaltstitel im Bundesgebiet bis zum reservierten Termin als fortbestehend betrachtet."
+      },
+      {
+       "file": "aufenthg_en_81.txt",
+       "text": "the current residence title is deemed to remain in force from the time it expires until the time of the decision"
+      },
+      {
+       "file": "aufenthg_de_81.txt",
+       "text": "gilt der bisherige Aufenthaltstitel vom Zeitpunkt seines Ablaufs bis zur Entscheidung"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h12": {
+   "facts": [
+    {
+     "fact": "A change of study program must be allowed if, overall, the studies are pursued properly (also between university types)",
+     "phrases": [
+      {
+       "file": "vab_a16b.txt",
+       "text": "Ein Studiengangwechsel ist zuzulassen, wenn bei Gesamtbetrachtung des bisherigen Studienverlaufs davon auszugehen"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Dies gilt für einen Wechsel zwischen verschiedenen Hochschularten"
+      }
+     ]
+    },
+    {
+     "fact": "A mere shift of focus is always allowed (programs identical up to the switch, semesters credited, or one bridging semester)",
+     "phrases": [
+      {
+       "file": "vab_a16b.txt",
+       "text": "Kein Fachrichtungswechsel, sondern lediglich eine stets zulässige Schwerpunktverlagerung im Rahmen des Studiums"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "dass die betroffenen Studiengänge bis zum Wechsel identisch sind"
+      }
+     ]
+    },
+    {
+     "fact": "What matters is finishing within a reasonable time (average study length plus 3 bonus semesters; beyond that a study prognosis)",
+     "phrases": [
+      {
+       "file": "vab_a16b.txt",
+       "text": "Für die Verlängerung der Aufenthaltserlaubnis ist allein maßgeblich, ob weiterhin ein Studienabschluss in angemessenem Zeitraum"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "um nicht mehr als drei Bonus-Semester überschreitet"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "extended if the purpose of residence has not yet been achieved and is achievable within a reasonable period of time"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "wird verlängert, wenn der Aufenthaltszweck noch nicht erreicht ist und in einem angemessenen Zeitraum"
+      }
+     ]
+    },
+    {
+     "fact": "Ending studies without a degree ends the residence permit",
+     "phrases": [
+      {
+       "file": "vab_a16b.txt",
+       "text": "AE erlischt mit der Beendigung des Studiums an einer staatlich anerkannten Hochschule ohne Hochschulabschluss"
+      }
+     ]
+    }
+   ],
+   "note": "Whether a program change must be notified to the immigration office is not stated in the corpus."
+  },
+  "h13": {
+   "facts": [
+    {
+     "fact": "As a rule 2 years on first issue and extension, normally not less than 1 year",
+     "phrases": [
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "for the first time and for each subsequent extension is, as a rule, two years"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "Die Geltungsdauer der Aufenthaltserlaubnis beträgt bei Ersterteilung und Verlängerung in der Regel zwei"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "Die Geltungsdauer der Aufenthaltserlaubnis beträgt bei Ersterteilung und Verlängerung in der Regel zwei Jahre"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Nur ausnahmsweise soll die Geltungsdauer ein Jahr oder weniger betragen"
+      }
+     ]
+    },
+    {
+     "fact": "If the course takes less than 2 years, the permit is granted only for its duration",
+     "phrases": [
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "Where the course of study takes less than two years, the temporary residence permit is"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "Dauert das Studium weniger als zwei Jahre, so wird die Aufenthaltserlaubnis nur für die Dauer des Studiums erteilt"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "Dauert das Studium weniger als zwei Jahre, so wird die Aufenthaltserlaubnis nur für die Dauer des Studiums erteilt"
+      }
+     ]
+    },
+    {
+     "fact": "At least 2 years for Union/multilateral mobility programmes or university agreements",
+     "phrases": [
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "The period of validity is at least two years if the foreigner takes part in Union or multilateral programmes"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "Sie beträgt mindestens zwei Jahre, wenn der Ausländer an einem Unions- oder multilateralen Programm"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "Sie beträgt mindestens zwei Jahre, wenn der Ausländer an einem Unions- oder multilateralen Programm"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h14": {
+   "facts": [
+    {
+     "fact": "If the permit was valid when the appointment was requested, it counts as continuing (with its conditions; you can keep working/studying) until the appointment; legally a timely application keeps it in force until the decision",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "Dann wird der Aufenthaltstitel im Bundesgebiet bis zum reservierten Termin als fortbestehend betrachtet."
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Sie können bis zum Termin weiterarbeiten oder studieren."
+      },
+      {
+       "file": "aufenthg_en_81.txt",
+       "text": "the current residence title is deemed to remain in force from the time it expires until the time of the decision"
+      },
+      {
+       "file": "aufenthg_de_81.txt",
+       "text": "gilt der bisherige Aufenthaltstitel vom Zeitpunkt seines Ablaufs bis zur Entscheidung"
+      },
+      {
+       "file": "vab_a81.txt",
+       "text": "den bisherigen Aufenthaltstitel fortgelten lässt - und zwar mit allen sich daraus ergebenden Rechten"
+      }
+     ]
+    },
+    {
+     "fact": "The appointment request plus the old permit is proof; you must attend; travel abroad only within the last permit's validity",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "gilt zusammen mit Ihrem bisherigen Aufenthaltstitel als Nachweis über Ihren erlaubten Aufenthalt"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Voraussetzung ist, dass Sie zum reservierten Termin kommen."
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "Reisen ins Ausland sind jedoch nur innerhalb der Gültigkeit des Ihnen zuletzt erteilten Aufenthaltstitels möglich."
+      }
+     ]
+    },
+    {
+     "fact": "A Fiktionsbescheinigung certifies this effect; fee 13 EUR",
+     "phrases": [
+      {
+       "file": "aufenthg_en_81.txt",
+       "text": "certificate confirming the effect of the application (provisional residence document)"
+      },
+      {
+       "file": "aufenthg_de_81.txt",
+       "text": "Bescheinigung über die Wirkung seiner Antragstellung (Fiktionsbescheinigung)"
+      },
+      {
+       "file": "vab_a81.txt",
+       "text": "Die für eine Fiktionsbescheinigung zu erhebende Gebühr beträgt nach § 47 Abs. 1 Nr. 8 AufenthV 13 Euro."
+      },
+      {
+       "file": "vab_a81.txt",
+       "text": "der erst nach Ablauf der Gültigkeit des Titels liegt, ist ihm"
+      }
+     ]
+    },
+    {
+     "fact": "Does not apply if the permit had already expired when the appointment was requested / application filed",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "Ihr Aufenthaltstitel war am Tag der Vereinbarung des Termins noch gültig?"
+      },
+      {
+       "file": "vab_a81.txt",
+       "text": "Wird der Antrag erst nach Ablauf der Geltungsdauer des bestehenden Aufenthaltstitels gestellt, entfaltet er"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h15": {
+   "facts": [
+    {
+     "fact": "Residence permit to look for a job for up to 18 months",
+     "phrases": [
+      {
+       "file": "aufenthg_en_20.txt",
+       "text": "the temporary residence permit is granted for a period of up to 18 months"
+      },
+      {
+       "file": "aufenthg_de_20.txt",
+       "text": "für einen Zeitraum von bis zu 18 Monaten erteilt"
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "Dann wird die Aufenthaltserlaubnis für maximal 18 Monate verlängert, damit Sie einen Arbeitsplatz finden"
+      }
+     ]
+    },
+    {
+     "fact": "Entitlement after successfully completing a degree in Germany",
+     "phrases": [
+      {
+       "file": "aufenthg_en_20.txt",
+       "text": "foreigners are granted a temporary residence permit, if they successfully completed a course of study"
+      },
+      {
+       "file": "aufenthg_de_20.txt",
+       "text": "wird einem Ausländer nach erfolgreichem Abschluss eines Studiums im Bundesgebiet"
+      },
+      {
+       "file": "vab_a20.txt",
+       "text": "seines Aufenthalts nach erfolgreichem Abschluss des Studiums hat der Absolvent einen gesetzlichen"
+      }
+     ]
+    },
+    {
+     "fact": "Not extendable beyond the maximum; subsistence must be secured",
+     "phrases": [
+      {
+       "file": "aufenthg_en_20.txt",
+       "text": "It may not be extended beyond these maximum periods."
+      },
+      {
+       "file": "aufenthg_de_20.txt",
+       "text": "Die Verlängerung nach Absatz 1 über diese Zeiträume hinaus ist ausgeschlossen"
+      },
+      {
+       "file": "aufenthg_de_20.txt",
+       "text": "Die Erteilung einer Aufenthaltserlaubnis nach Absatz 1 setzt die Lebensunterhaltssicherung voraus"
+      }
+     ]
+    },
+    {
+     "fact": "Any economic activity, incl. self-employment, is allowed during the job search",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Mit der Aufenthaltserlaubnis zur Suche nach einem Arbeitsplatz ist Ihnen jede Erwerbstätigkeit gestattet."
+      }
+     ]
+    }
+   ],
+   "note": "Secondary points not labelled (4-fact limit): 18 months run from graduation, in doubt the last exam (vab_a20.txt 'das Datum der letzten Prüfung'); apply directly after the degree (vab_a20.txt)."
+  },
+  "h16": {
+   "facts": [
+    {
+     "fact": "A residence permit expires once you have been out of Germany for 6 months",
+     "phrases": [
+      {
+       "file": "lea_erloeschen.md",
+       "text": "Eine Aufenthaltserlaubnis erlischt ab 6 Monaten nach der Ausreise aus Deutschland."
+      }
+     ]
+    },
+    {
+     "fact": "A longer period can be allowed only on application before leaving, if the stay abroad serves Germany's interests (e.g. guest semesters)",
+     "phrases": [
+      {
+       "file": "lea_erloeschen.md",
+       "text": "Dann stellen Sie bitte vorher bei uns einen Antrag."
+      },
+      {
+       "file": "lea_erloeschen.md",
+       "text": "Eine längere Frist kann auf Antrag erlaubt werden, wenn der Aufenthalt im Ausland den Interessen der Bundesrepublik Deutschland dient"
+      },
+      {
+       "file": "lea_erloeschen.md",
+       "text": "für ein oder zwei Gastsemester an einer ausländischen Hochschule"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h17": {
+   "facts": [
+    {
+     "fact": "US citizens can enter visa-free, also for stays longer than a short stay (e.g. study)",
+     "phrases": [
+      {
+       "file": "aufenthv_de_41.txt",
+       "text": "können auch für einen Aufenthalt, der kein Kurzaufenthalt ist, visumfrei"
+      },
+      {
+       "file": "visum_studium.md",
+       "text": "San Marino, Vereinigtes Königreich Großbritannien und Nordirland, Vereinigte Staaten von Amerika"
+      }
+     ]
+    },
+    {
+     "fact": "The residence permit can be obtained in Germany",
+     "phrases": [
+      {
+       "file": "aufenthv_de_41.txt",
+       "text": "Ein erforderlicher Aufenthaltstitel kann im Bundesgebiet eingeholt werden."
+      }
+     ]
+    },
+    {
+     "fact": "It must be applied for within 90 days of entry",
+     "phrases": [
+      {
+       "file": "aufenthv_de_41.txt",
+       "text": "Ein erforderlicher Aufenthaltstitel ist innerhalb von 90 Tagen nach der Einreise zu beantragen."
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h18": {
+   "facts": [
+    {
+     "fact": "Up to 140 full working days per calendar year (280 half days); also on a one-year student visa",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "zur Ausübung einer Beschäftigung für insgesamt 140 volle Arbeitstage im Kalenderjahr"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "employment of up to a total of 140 working days per year"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "Beschäftigungen, die insgesamt bis zu 140 Arbeitstage im Jahr nicht überschreiten dürfen"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "Beschäftigungen, die insgesamt bis zu 140 Arbeitstage im Jahr nicht überschreiten dürfen"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Beschäftigung an bis zu 140 vollen Arbeitstagen"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "mit dem Visum maximal 140 ganze Tage im Jahr arbeiten dürfen"
+      },
+      {
+       "file": "lea_visum_national.md",
+       "text": "mit dem Visum maximal 140 Tage im Jahr arbeiten sowie studentische Nebentätigkeiten"
+      }
+     ]
+    },
+    {
+     "fact": "A day of up to 4 hours counts as a half working day",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "jeder einzelne Tag mit bis zu vier Stunden als halber Arbeitstag"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "every day on which the working time does not exceed four hours may be"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "für jeden Tag, an dem die Arbeitszeit bis zu vier Stunden beträgt, als halber"
+      }
+     ]
+    },
+    {
+     "fact": "Alternatively a flat 2.5 days per calendar week (in the lecture period only if at most 20 hours/week)",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "für jede Kalenderwoche pauschal 2,5 Arbeitstage"
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "während der Vorlesungszeit nur für eine Beschäftigung von maximal 20 Stunden pro Kalenderwoche zulässig"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "during the semester, if a maximum of 20 hours per calendar week are"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "während der Vorlesungszeit, wenn sie bis zu 20 Stunden je Kalenderwoche ausgeübt werden"
+      }
+     ]
+    },
+    {
+     "fact": "Student jobs (at the university) and mandatory internships do not count",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Studentische Nebentätigkeiten sind ohne zeitliche Beschränkung erlaubt, werden nicht auf die 140 Tage angerechnet."
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "Alle in Ihrem Studiengang vorgeschriebenen Pflicht-Praktika sind erlaubt."
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "Student jobs are not counted. Part-time employment will be counted"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "Studentische Nebentätigkeiten werden nicht angerechnet. Teilzeitbeschäftigungen"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h19": {
+   "facts": [
+    {
+     "fact": "A day with up to 4 hours of work counts as a half working day; more than 4 hours counts as a full day",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "jeder einzelne Tag mit bis zu vier Stunden als halber Arbeitstag und mit mehr als vier Stunden als ganzer Arbeitstag"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "jeder einzelne Tag mit bis zu vier Stunden als halber Arbeitstag und mit mehr als vier Stunden als ganzer Arbeitstag"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "an dem die Arbeitszeit bis zu vier Stunden beträgt, als halber Arbeitstag, ansonsten als voller Arbeitstag"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "counted for the working day account as one-half working day, otherwise as a full working day"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "an dem die Arbeitszeit bis zu vier Stunden beträgt, als halber Arbeitstag, ansonsten als voller Arbeitstag"
+      }
+     ]
+    },
+    {
+     "fact": "Alternatively a flat 2.5 working days per calendar week; during the lecture period only if at most 20 hours per week",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "während der Vorlesungszeit nur für eine Beschäftigung von maximal 20 Stunden pro Kalenderwoche zulässig"
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "für jede Kalenderwoche pauschal 2,5 Arbeitstage"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "für jede Kalenderwoche pauschal 2,5 Arbeitstage"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "unabhängig von der Verteilung der Arbeitszeit als zweieinhalb Arbeitstage auf das Arbeitstagekonto angerechnet"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "independent of how the working time is distributed, as two and one-half working days"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "unabhängig von der Verteilung der Arbeitszeit als zweieinhalb Arbeitstage auf das Arbeitstagekonto angerechnet"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h20": {
+   "facts": [
+    {
+     "fact": "Student side jobs (e.g. research/student assistant, wissenschaftliche Hilfskraft, at a university or research institution) are allowed without time limit and not counted toward the 140 days",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Studentische Nebentätigkeiten sind ohne zeitliche Beschränkung erlaubt, werden nicht auf die 140 Tage angerechnet"
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "an Hochschulen und wissenschaftlichen Einrichtungen als wissenschaftliche Hilfskraft"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "ohne zeitliche Beschränkung studentische Nebentätigkeiten an der Hochschule oder an einer anderen wissenschaftlichen Einrichtung auszuüben"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "(Arbeitstagekonto). Studentische Nebentätigkeiten werden nicht angerechnet. Teilzeitbeschäftigungen werden"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "account). Student jobs are not counted. Part-time employment will be counted"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "(Arbeitstagekonto). Studentische Nebentätigkeiten werden nicht angerechnet. Teilzeitbeschäftigungen werden"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "maximal 140 ganze Tage im Jahr arbeiten dürfen. Studentische Nebentätigkeiten werden nicht angerechnet."
+      }
+     ]
+    },
+    {
+     "fact": "Studentenwerk jobs without relation to studies (e.g. cafeteria/Mensa) are not student side jobs and do count",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Keine studentischen Nebentätigkeiten sind zum Beispiel Beschäftigungen beim Studentenwerk, ohne einen Bezug zum Studium"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Hier ist etwa an Hilfstätigkeiten in der Mensa o.ä. zu denken."
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h21": {
+   "facts": [
+    {
+     "fact": "Voluntary or recommended internships (not required by the study regulations) count as ordinary employment within the 140 days or need LEA permission, paid or unpaid",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Andere Praktika sind nur im Zeitrahmen der 140 erlaubten Tage für eine Beschäftigung"
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "Es ist dabei egal, ob für das Praktikum ein Gehalt gezahlt wird."
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Sonstige empfohlene oder freiwillige Beschäftigungen, die als Praktika bezeichnet werden"
+      }
+     ]
+    },
+    {
+     "fact": "Mandatory internships required by the study/exam regulations are allowed and not counted toward the 140 days",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Alle in Ihrem Studiengang vorgeschriebenen Pflicht-Praktika sind erlaubt."
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Sie werden entsprechend nicht auf die Beschäftigungszeit von 140/280 -Tagen angerechnet."
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Praktika, die vorgeschriebener Bestandteil des Studiums oder zur Erreichung des Ausbildungszieles nachweislich"
+      }
+     ]
+    }
+   ],
+   "note": "The AufenthG § 16b text itself does not distinguish voluntary from mandatory internships for the 140-day account; the distinction is stated in lea_studium.md and VAB."
+  },
+  "h22": {
+   "facts": [
+    {
+     "fact": "Self-employment including freelancing is permitted as a side activity with the LEA-issued study permit",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Eine selbständige Tätigkeit (auch freiberuflich) ist mit der durch das Landesamt für Einwanderung erteilten Aufenthaltserlaubnis als Nebenerwerb gestattet"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Nach § 21 Abs. 6 kann die selbständige Erwerbstätigkeit im Ermessen erlaubt werden."
+      }
+     ]
+    },
+    {
+     "fact": "Studying must remain the main purpose; study progress must not be endangered",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Der Studienfortschritt darf durch die selbständige Tätigkeit also nicht gefährdet sein."
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "Im Vordergrund muss weiterhin das ordnungsgemäße Studium stehen."
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "der Studierenden ausgeübt, wenn der Studienfortschritt nicht gefährdet ist."
+      }
+     ]
+    },
+    {
+     "fact": "Taking up self-employment requires German health insurance (for students otherwise insured via home country)",
+     "phrases": [
+      {
+       "file": "tk_studenten_ausland.md",
+       "text": "eine Beschaeftigung aufnimmt, oder - eine selbststaendige Taetigkeit aufnimmt."
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h23": {
+   "facts": [
+    {
+     "fact": "A study-preparatory language course after admission is part of the study purpose (§ 16b(1)), so the same 140-day employment rule applies",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Dies gilt nun auch bei einem Aufenthalt zur Studienvorbereitung im ersten Jahr des Aufenthalts."
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "Der Aufenthaltszweck des Studiums umfasst auch studienvorbereitende Maßnahmen"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "Residence for study purposes also extends to measures to prepare for studies"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "Der Aufenthaltszweck des Studiums umfasst auch studienvorbereitende Maßnahmen"
+      }
+     ]
+    },
+    {
+     "fact": "Preparatory language course without admission (§ 16b(5) no. 2): subsections (2) to (4) incl. the 140-day rule apply accordingly; VAB: employment only during language-school holidays",
+     "phrases": [
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "In den Fällen des Satzes 1 Nummer 2 und 3 sind die Absätze 2 bis 4 entsprechend anzuwenden"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "sentence 1 nos. 2 and 3, subsections (2) to (4) are to be applied accordingly"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "In den Fällen des Satzes 1 Nummer 2 und 3 sind die Absätze 2 bis 4 entsprechend anzuwenden"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "Beschäftigung in den Ferienzeiten der Sprachschulen (nicht Semesterferien)"
+      }
+     ]
+    },
+    {
+     "fact": "Language course not preparing for study (§ 16f): employment up to 20 hours per week only, no self-employment",
+     "phrases": [
+      {
+       "file": "aufenthg_de_16f.txt",
+       "text": "berechtigt nur zur Ausübung einer Beschäftigung von bis zu 20 Stunden je Woche"
+      },
+      {
+       "file": "aufenthg_en_16f.txt",
+       "text": "to attend a language course only entitles the foreigner to pursue employment of up to 20 hours per week"
+      },
+      {
+       "file": "vab_a16f.txt",
+       "text": "berechtigt zur Ausübung einer Nebenbeschäftigung von bis zu zwanzig Stunden je Woche"
+      },
+      {
+       "file": "vab_a16f.txt",
+       "text": "die selbständige Tätigkeit entgegen § 21 Abs. 6 nicht zu erlauben"
+      }
+     ]
+    }
+   ],
+   "note": "Statute (§ 16b(5) applies (3) accordingly) and VAB (only language-school holidays) differ for the no-admission case; both phrases are in the same fact."
+  },
+  "h24": {
+   "facts": [
+    {
+     "fact": "Compulsory student insurance (low student contribution) lasts at most until age 30",
+     "phrases": [
+      {
+       "file": "sgb_de_5.txt",
+       "text": "längstens bis zur Vollendung des dreißigsten Lebensjahres; Studenten nach Vollendung des dreißigsten Lebensjahres"
+      },
+      {
+       "file": "gkv_versicherte.md",
+       "text": "längstens bis zur Vollendung des 30. Lebensjahres versicherungspflichtig"
+      }
+     ]
+    },
+    {
+     "fact": "After 30 only if the type of training or family/personal reasons (e.g. second educational route) justify exceeding the age limit",
+     "phrases": [
+      {
+       "file": "sgb_de_5.txt",
+       "text": "sind nur versicherungspflichtig, wenn die Art der Ausbildung oder familiäre sowie persönliche Gründe"
+      },
+      {
+       "file": "sgb_de_5.txt",
+       "text": "Bildungswegs, die Überschreitung der Altersgrenze rechtfertigen"
+      }
+     ]
+    }
+   ],
+   "note": "The corpus does not spell out the alternative cover for a 31-year-old student (voluntary statutory or private); only the general hint on voluntary membership after family insurance exists."
+  },
+  "h25": {
+   "facts": [
+    {
+     "fact": "Compulsorily insured students pay a particularly low contribution of currently 87.38 EUR for health insurance",
+     "phrases": [
+      {
+       "file": "gkv_versicherte.md",
+       "text": "zahlen sie einen besonders niedrigen Beitrag von derzeit 87,38 Euro zur Krankenversicherung"
+      }
+     ]
+    },
+    {
+     "fact": "Plus the insurer-specific additional contribution (Zusatzbeitrag)",
+     "phrases": [
+      {
+       "file": "gkv_versicherte.md",
+       "text": "zuzüglich des kassenindividuellen Zusatzbeitrags, den die Krankenkassen von ihren Mitgliedern erheben können"
+      }
+     ]
+    },
+    {
+     "fact": "The student rate applies to compulsorily insured students up to age 30",
+     "phrases": [
+      {
+       "file": "gkv_versicherte.md",
+       "text": "Studierende sind nach dem Ende der Familienversicherung längstens bis zur Vollendung des 30. Lebensjahres versicherungspflichtig"
+      }
+     ]
+    }
+   ],
+   "note": "Partial: the corpus gives no Zusatzbeitrag amount, no long-term-care (Pflege) contribution and no total monthly figure."
+  },
+  "h26": {
+   "facts": [
+    {
+     "fact": "Students from EU/EEA countries are usually already insured through their home country (no German policy needed just for studying)",
+     "phrases": [
+      {
+       "file": "tk_studenten_ausland.md",
+       "text": "ist in der Regel bereits ueber das Heimatland versichert"
+      },
+      {
+       "file": "sgb_de_5.txt",
+       "text": "über- oder zwischenstaatlichen Rechts kein Anspruch auf Sachleistungen besteht, längstens bis zur"
+      }
+     ]
+    },
+    {
+     "fact": "For enrolment the university needs an electronic notification from a German statutory health insurer",
+     "phrases": [
+      {
+       "file": "tk_studenten_ausland.md",
+       "text": "benoetigt die Hochschule eine elektronische Meldung einer gesetzlichen Krankenkasse"
+      },
+      {
+       "file": "sgb_de_199a.txt",
+       "text": "nicht gesetzlich versichert ist, weil er versicherungsfrei, von der Versicherungspflicht befreit oder nicht versicherungspflichtig ist"
+      }
+     ]
+    },
+    {
+     "fact": "The insurer issues it after you upload a picture of the front and back of your EHIC",
+     "phrases": [
+      {
+       "file": "tk_studenten_ausland.md",
+       "text": "ein Bild der Vorder- und Rueckseite der europaeischen Krankenversicherungskarte (EHIC)"
+      }
+     ]
+    },
+    {
+     "fact": "German insurance becomes necessary when taking up employment or self-employment",
+     "phrases": [
+      {
+       "file": "tk_studenten_ausland.md",
+       "text": "eine Beschaeftigung aufnimmt, oder - eine selbststaendige Taetigkeit aufnimmt."
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h27": {
+   "facts": [
+    {
+     "fact": "Travel health insurance only suffices for short stays up to 12 months (e.g. exchange students) or for entry",
+     "phrases": [
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Allein bei kurzfristigen Aufenthalten von bis zu 12 Monaten, beispielsweise bei Austauschstudenten"
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "auch wenn zur Einreise eine Reisekrankenversicherung genügte"
+      }
+     ]
+    },
+    {
+     "fact": "For the residence permit you need German statutory or private insurance; statutory always counts as adequate",
+     "phrases": [
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "um eine deutsche gesetzliche oder private Krankenversicherung handeln"
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Bei einem gesetzlichen Krankenversicherungsschutz ist von einem ausreichenden Krankenversicherungsschutz auszugehen."
+      }
+     ]
+    },
+    {
+     "fact": "Private insurance must be equivalent: no large exclusions, deductible max 1,200 EUR/year, no reimbursement cap, § 257(2a) SGB V, valid at least one year",
+     "phrases": [
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "keinen höheren Selbstbehalt als 1200 Euro im Jahr"
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Der private Krankenversicherungsschutz muss mindestens ein Jahr gelten."
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "keine Begrenzung der zu erstattenden Kosten im Krankheitsfall"
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "die in § 257 Abs. 2a SGB V normierten Grundsätze erfüllt"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h28": {
+   "facts": [
+    {
+     "fact": "Marginal employment (Minijob) is insurance-free in that job",
+     "phrases": [
+      {
+       "file": "sgb_de_7.txt",
+       "text": "Wer eine geringfügige Beschäftigung nach §§ 8, 8a des Vierten Buches ausübt, ist in dieser Beschäftigung versicherungsfrei"
+      }
+     ]
+    },
+    {
+     "fact": "The 2026 marginal-employment limit is 603 EUR per month (500 EUR is below it)",
+     "phrases": [
+      {
+       "file": "gkv_versicherte.md",
+       "text": "über der Geringfügigkeitsgrenze (2026: 603 Euro monatlich) liegt"
+      },
+      {
+       "file": "gkv_versicherte.md",
+       "text": "deren Arbeitsentgelt aus der Beschäftigung mehr als 603 Euro monatlich (Stand 2026) beträgt"
+      }
+     ]
+    },
+    {
+     "fact": "Family insurance allows income from marginal employment up to the limit (603 EUR/month)",
+     "phrases": [
+      {
+       "file": "gkv_versicherte.md",
+       "text": "Die Einkommensgrenze liegt bei 603 Euro monatlich (Stand 2026)."
+      },
+      {
+       "file": "sgb_de_10.txt",
+       "text": "ist ein regelmäßiges monatliches Gesamteinkommen im Sinne des Satzes 1 Nummer 5 bis zur Geringfügigkeitsgrenze zulässig"
+      }
+     ]
+    }
+   ],
+   "note": "That the student still needs own cover (student, family or other) is not stated as such in the corpus."
+  },
+  "h29": {
+   "facts": [
+    {
+     "fact": "Family insurance of children normally ends at 18, at 23 if not gainfully employed",
+     "phrases": [
+      {
+       "file": "sgb_de_10.txt",
+       "text": "bis zur Vollendung des dreiundzwanzigsten Lebensjahres, wenn sie nicht erwerbstätig sind"
+      },
+      {
+       "file": "gkv_versicherte.md",
+       "text": "Sie endet grundsätzlich mit der Vollendung des 18. Lebensjahres, bei nicht erwerbstätigen Kindern mit der Vollendung des 23. Lebensjahres"
+      }
+     ]
+    },
+    {
+     "fact": "Up to 25 if in school, vocational training/studies or a voluntary service year",
+     "phrases": [
+      {
+       "file": "sgb_de_10.txt",
+       "text": "bis zur Vollendung des fünfundzwanzigsten Lebensjahres, wenn sie sich in Schul- oder Berufsausbildung"
+      },
+      {
+       "file": "gkv_versicherte.md",
+       "text": "dann endet die Familienversicherung mit Vollendung des 25. Lebensjahres"
+      }
+     ]
+    },
+    {
+     "fact": "Extended beyond 25 by service-caused interruptions or delays, up to 12 months",
+     "phrases": [
+      {
+       "file": "sgb_de_10.txt",
+       "text": "einen der Dauer dieses Dienstes entsprechenden Zeitraum über das fünfundzwanzigste Lebensjahr"
+      },
+      {
+       "file": "gkv_versicherte.md",
+       "text": "besteht die Versicherung über das 25. Lebensjahr hinaus für die Dauer von höchstens zwölf Monaten"
+      }
+     ]
+    },
+    {
+     "fact": "No age limit for children with a disability who cannot support themselves",
+     "phrases": [
+      {
+       "file": "sgb_de_10.txt",
+       "text": "ohne Altersgrenze, wenn sie als Menschen mit Behinderungen"
+      },
+      {
+       "file": "gkv_versicherte.md",
+       "text": "Ohne Altersgrenze sind Kinder nur versichert, wenn sie infolge körperlicher, geistiger oder seelischer Behinderung"
+      }
+     ]
+    }
+   ],
+   "note": "The general conditions (parent member, residence in Germany, income max 603 EUR) are not labelled as separate facts (4-fact cap); the age limits are the core."
+  },
+  "h30": {
+   "facts": [
+    {
+     "fact": "Before enrolment the student must prove statutory insurance status: insured (or from semester start), or not insured because exempt, released or not subject",
+     "phrases": [
+      {
+       "file": "sgb_de_199a.txt",
+       "text": "Einschreibung nachzuweisen, dass er in der gesetzlichen Krankenversicherung versichert ist"
+      },
+      {
+       "file": "sgb_de_199a.txt",
+       "text": "nicht gesetzlich versichert ist, weil er versicherungsfrei, von der Versicherungspflicht befreit oder nicht versicherungspflichtig ist"
+      },
+      {
+       "file": "tk_studenten_ausland.md",
+       "text": "benoetigt die Hochschule eine elektronische Meldung einer gesetzlichen Krankenkasse"
+      }
+     ]
+    },
+    {
+     "fact": "The student asks the health insurer to send the notification to the university (EU/EHIC students via EHIC upload)",
+     "phrases": [
+      {
+       "file": "sgb_de_199a.txt",
+       "text": "Der Studieninteressierte fordert bei der Krankenkasse an, dass die Krankenkasse den Nachweis"
+      },
+      {
+       "file": "tk_studenten_ausland.md",
+       "text": "Die Krankenkasse kann diese Meldung veranlassen."
+      }
+     ]
+    },
+    {
+     "fact": "The notification contains name, address, date of birth and insurance number if available",
+     "phrases": [
+      {
+       "file": "sgb_de_199a.txt",
+       "text": "auch Angaben über Name, Anschrift und Geburtsdatum des Studieninteressierten sowie dessen Krankenversichertennummer"
+      }
+     ]
+    },
+    {
+     "fact": "Responsible insurer: current insurer; the last one if exempt/not subject; the one that granted a § 8 release",
+     "phrases": [
+      {
+       "file": "sgb_de_199a.txt",
+       "text": "Krankenkasse, bei der zuletzt eine Versicherung bestand"
+      },
+      {
+       "file": "sgb_de_199a.txt",
+       "text": "von der Versicherungspflicht befreit worden ist, die Krankenkasse, die die Befreiung vorgenommen hat"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h31": {
+   "facts": [
+    {
+     "fact": "Moving into a new (main) residence, also within Berlin, must be registered within 14 days / two weeks of moving in",
+     "phrases": [
+      {
+       "file": "bmg_de_17.txt",
+       "text": "hat sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden"
+      },
+      {
+       "file": "bmg_en_17.txt",
+       "text": "required to register with the registration authority within two weeks of moving in"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "müssen Sie sich innerhalb von 14 Tagen nach Ihrem Einzug anmelden"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Für die Anmeldung haben Sie 14 Tage Zeit."
+      }
+     ]
+    },
+    {
+     "fact": "No separate deregistration needed: deregistration only applies if you do not move into a new residence in Germany",
+     "phrases": [
+      {
+       "file": "bmg_de_17.txt",
+       "text": "Wer aus einer Wohnung auszieht und keine neue Wohnung im Inland bezieht"
+      },
+      {
+       "file": "bmg_en_17.txt",
+       "text": "moves out of a residence and does not move into another residence in Germany"
+      }
+     ]
+    },
+    {
+     "fact": "Registration needs the landlord confirmation (Wohnungsgeberbestätigung)",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Wohnungsgeber/innen sind verpflichtet, ihren Mietern/Mieterinnen den Einzug innerhalb von zwei Wochen"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Sie brauchen das ausgefüllte Anmelde-Formular und die Einzugs-Bestätigung vom Wohnungs-Geber."
+      }
+     ]
+    }
+   ],
+   "note": "Free of charge ('Gebühren keine') is not labelled: the only phrase is too short/generic."
+  },
+  "h32": {
+   "facts": [
+    {
+     "fact": "Up to 140 full working days per calendar year (or 280 half days)",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "zur Ausübung einer Beschäftigung für insgesamt 140 volle Arbeitstage im Kalenderjahr"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "Beschäftigungen, die insgesamt bis zu 140 Arbeitstage im Jahr nicht überschreiten dürfen"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "the holder to employment of up to a total of 140 working days per year"
+      },
+      {
+       "file": "lea_aufenthaltserlaubnis_studium.md",
+       "text": "Beschäftigungen, die insgesamt bis zu 140 Arbeitstage im Jahr nicht überschreiten dürfen"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "ganze oder 280 halbe Tage beschränkt"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "mit dem Visum maximal 140 ganze Tage im Jahr arbeiten dürfen"
+      },
+      {
+       "file": "lea_visum_national.md",
+       "text": "mit dem Visum maximal 140 Tage im Jahr arbeiten sowie studentische Nebentätigkeiten ausüben dürfen"
+      }
+     ]
+    },
+    {
+     "fact": "A day with up to 4 hours counts as a half working day",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "jeder einzelne Tag mit bis zu vier Stunden als halber Arbeitstag und mit mehr als vier Stunden als ganzer Arbeitstag"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "jeder einzelne Tag mit bis zu vier Stunden als halber Arbeitstag und mit mehr als vier Stunden als ganzer Arbeitstag"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "an dem die Arbeitszeit bis zu vier Stunden beträgt, als halber Arbeitstag, ansonsten als voller Arbeitstag"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "counted for the working day account as one-half working day, otherwise as a full working day"
+      }
+     ]
+    },
+    {
+     "fact": "Alternatively a flat 2.5 days per week (in the lecture period only with at most 20 hours/week)",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "während der Vorlesungszeit nur für eine Beschäftigung von maximal 20 Stunden pro Kalenderwoche zulässig"
+      },
+      {
+       "file": "lea_studium.md",
+       "text": "für jede Kalenderwoche pauschal 2,5 Arbeitstage"
+      },
+      {
+       "file": "vab_a16b.txt",
+       "text": "für jede Kalenderwoche pauschal 2,5 Arbeitstage"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "unabhängig von der Verteilung der Arbeitszeit als zweieinhalb Arbeitstage auf das Arbeitstagekonto angerechnet"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "independent of how the working time is distributed, as two and one-half working days"
+      }
+     ]
+    },
+    {
+     "fact": "Student side jobs (studentische Nebentätigkeiten) are not counted",
+     "phrases": [
+      {
+       "file": "lea_studium.md",
+       "text": "Studentische Nebentätigkeiten sind ohne zeitliche Beschränkung erlaubt, werden nicht auf die 140 Tage angerechnet"
+      },
+      {
+       "file": "aufenthg_de_16b.txt",
+       "text": "(Arbeitstagekonto). Studentische Nebentätigkeiten werden nicht angerechnet. Teilzeitbeschäftigungen werden"
+      },
+      {
+       "file": "aufenthg_en_16b.txt",
+       "text": "account). Student jobs are not counted. Part-time employment will be counted"
+      },
+      {
+       "file": "lea_termine.md",
+       "text": "maximal 140 ganze Tage im Jahr arbeiten dürfen. Studentische Nebentätigkeiten werden nicht angerechnet."
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "h33": {
+   "facts": [
+    {
+     "fact": "Adequate health insurance must be proven; the study residence permit is not issued without it",
+     "phrases": [
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Die Aufenthaltserlaubnis wird nicht erteilt, ohne dass ein ausreichender Krankenversicherungsschutz nachgewiesen ist"
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Für die Erteilung des Aufenthaltstitels im Inland muss ein Vertrag abgeschlossen werden"
+      }
+     ]
+    },
+    {
+     "fact": "German statutory insurance always counts as adequate; private insurance is also possible",
+     "phrases": [
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Bei einem gesetzlichen Krankenversicherungsschutz ist von einem ausreichenden Krankenversicherungsschutz auszugehen."
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "um eine deutsche gesetzliche oder private Krankenversicherung handeln"
+      }
+     ]
+    },
+    {
+     "fact": "Private insurance must be equivalent: no large exclusions, deductible max 1,200 EUR/year, § 257(2a) SGB V, valid at least one year",
+     "phrases": [
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "keinen höheren Selbstbehalt als 1200 Euro im Jahr"
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Der private Krankenversicherungsschutz muss mindestens ein Jahr gelten."
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "die in § 257 Abs. 2a SGB V normierten Grundsätze erfüllt"
+      }
+     ]
+    },
+    {
+     "fact": "Travel insurance only suffices for entry and for stays up to 12 months",
+     "phrases": [
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "Allein bei kurzfristigen Aufenthalten von bis zu 12 Monaten, beispielsweise bei Austauschstudenten"
+      },
+      {
+       "file": "lea_krankenversicherung.md",
+       "text": "auch wenn zur Einreise eine Reisekrankenversicherung genügte"
+      }
+     ]
+    }
+   ],
+   "note": "Question is in Arabic; phrases are German (corpus language)."
+  },
+  "h34": {
+   "facts": [
+    {
+     "fact": "Online registration is not possible with an electronic residence permit (eAT)",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Die Online-Anmeldung ist mit einem elektronischen Aufenthaltstitel (eAT) nicht möglich."
+      }
+     ]
+    },
+    {
+     "fact": "Online registration requires German or EU citizenship, ID card/eID card with online function and PIN, and a BundID account",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Für die Online-Anmeldung: Deutsche Staatsbürgerschaft oder Sie sind EU-Bürger/in"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Sie benötigen ein BundID-Konto sowie einen Personalausweis oder eine eID-Karte, jeweils mit aktivierter Online-Ausweisfunktion (eID)"
+      }
+     ]
+    },
+    {
+     "fact": "eAT holders register in person at the Bürgeramt with passport (and eAT) and the landlord confirmation",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Reisepass ggf. zusammen mit dem eAT, für ausländische Staatsangehörige"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Vereinbaren Sie einen Termin im Bürgeramt und erscheinen Sie persönlich oder in Vertretung."
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Ihrem elektronischen Aufenthaltstitel (eAT) werden direkt vor Ort aktualisiert"
+      }
+     ]
+    }
+   ],
+   "note": "Question is in Arabic; phrases are German (corpus language)."
+  },
+  "h35": {
+   "facts": [
+    {
+     "fact": "Address registration (Anmeldung): processed immediately, the registration certificate is issued on the spot",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Nach Prüfung der Unterlagen erhalten Sie sofort die Meldebestätigung."
+      },
+      {
+       "file": "anmeldung_nebenwohnung.md",
+       "text": "Nach Prüfung der Unterlagen erhalten Sie sofort die Meldebestätigung."
+      }
+     ]
+    },
+    {
+     "fact": "LEA (immigration office): free appointments are sometimes only available months ahead",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "In einigen Referaten sind freie Termine nicht kurzfristig, sondern erst in einigen Monaten verfügbar."
+      }
+     ]
+    },
+    {
+     "fact": "Study visa: the immigration office has three weeks and two working days to respond (silence procedure)",
+     "phrases": [
+      {
+       "file": "visum_studium.md",
+       "text": "Wenn die zuständige Ausländerbehörde innerhalb von drei Wochen und zwei Werktagen keine Stellungnahme abgibt"
+      }
+     ]
+    }
+   ],
+   "note": "Deliberately ambiguous (no procedure named). Labelled the three most likely readings: Anmeldung processing time, LEA appointment waiting time, study-visa processing. A good answer asks or separates cases. Partial: no overall durations in the corpus."
+  },
+  "h36": {
+   "facts": [
+    {
+     "fact": "Address registration in person: foreign nationals bring their passport (with eAT if any), documents in original",
+     "phrases": [
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Reisepass ggf. zusammen mit dem eAT, für ausländische Staatsangehörige"
+      },
+      {
+       "file": "anmeldung_hauptwohnung.md",
+       "text": "Dokumente für alle umziehenden Personen im Original mit"
+      },
+      {
+       "file": "anmeldung_nebenwohnung.md",
+       "text": "Passersatzpapiere oder Reisepass oder eAT für ausländische Staatsangehörige"
+      },
+      {
+       "file": "anmeldung_hauptwohnung_leicht.md",
+       "text": "Personal-Ausweis, Reise-Pass, National-Pass oder Pass-Ersatz-Papiere"
+      },
+      {
+       "file": "bmg_de_23.txt",
+       "text": "dem anerkannten und gültigen Pass oder Passersatzpapier sowie der Bestätigung des Wohnungsgebers"
+      },
+      {
+       "file": "bmg_en_23.txt",
+       "text": "recognised and valid passport or passport substitute and the confirmation from the supplier of the residence"
+      }
+     ]
+    },
+    {
+     "fact": "LEA appointment: bring the documents named in the email invitation from the responsible unit",
+     "phrases": [
+      {
+       "file": "lea_termine.md",
+       "text": "per E-Mail eine Einladung mit allen Daten zum Termin zum Ausdrucken. Darin stehen auch alle nötigen Unterlagen und Gebühren."
+      }
+     ]
+    }
+   ],
+   "note": "Deliberately ambiguous (no appointment named). Labelled the two most likely readings: Anmeldung at the Bürgeramt (passport yes, plus landlord confirmation, covered by the BMG § 23 phrases) and LEA appointment (documents per invitation email; the corpus does not list them). Partial."
+  }
+ }
+}

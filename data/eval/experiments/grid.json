@@ -1,0 +1,60 @@
+{
+ "_comment": "Edit the grids here; the code reads everything from this file. Prices are USD per 1M tokens (check them before a paid run). Times are rough assumptions for --dry-run estimates only.",
+ "stage1": {
+  "strategies": ["section", "fixed", "semantic"],
+  "sizes": [500, 750, 1000, 1500],
+  "overlaps": [0, 150, 300],
+  "semantic": {"sentence_model": "text-embedding-3-small", "breakpoint_percentile": 25},
+  "embedding_model": "text-embedding-3-small",
+  "query_form": "english",
+  "retrieval": {"fusion": "w70", "rerank": 20, "top_k": 6, "cap": 2, "twins": "keep"},
+  "budgets": [1000, 1500],
+  "rerank_top": 5,
+  "rerank_pool": 80,
+  "rerank_select": 2
+ },
+ "stage2": {
+  "models": ["text-embedding-3-small", "text-embedding-3-large", "BAAI/bge-m3"],
+  "query_forms": ["original", "english"],
+  "_scoring": "same as stage 1: stage1.retrieval and stage1.budgets"
+ },
+ "stage3": {
+  "fusions": ["w50", "w70", "rrf60"],
+  "reranks": [0, 20, 40, 80],
+  "top_ks": [3, 5, 6, 8],
+  "caps": [1, 2, 3],
+  "twins": ["keep", "one"]
+ },
+ "stage3b": {
+  "nlists": [8, 16, 20],
+  "nprobes": [1, 2, 4, "all"]
+ },
+ "smoke": {
+  "questions": 5,
+  "query_form": "original",
+  "retrieval": {"fusion": "w70", "rerank": 0, "top_k": 6, "cap": 2, "twins": "keep"}
+ },
+ "models": {
+  "expansion": "gpt-4.1-mini",
+  "description": "gpt-4.1-mini",
+  "reranker": "BAAI/bge-reranker-v2-m3"
+ },
+ "tie_points": 2,
+ "prices": {
+  "gpt-4.1-mini": {"input": 0.40, "output": 1.60},
+  "text-embedding-3-small": 0.02,
+  "text-embedding-3-large": 0.13,
+  "BAAI/bge-m3": 0.0
+ },
+ "assumptions": {
+  "chars_per_token": 4,
+  "expansion": {"input_tokens": 330, "output_tokens": 40, "seconds": 1.2},
+  "description": {"prompt_overhead_tokens": 450, "output_tokens": 90, "seconds": 1.5},
+  "query_embedding_seconds": 0.2,
+  "api_embedding_tokens_per_second": 20000,
+  "local_embedding_chars_per_second": 4000,
+  "local_model_download_seconds": 300,
+  "rerank_seconds_per_pair": 0.042,
+  "search_seconds_per_question": 0.02
+ }
+}

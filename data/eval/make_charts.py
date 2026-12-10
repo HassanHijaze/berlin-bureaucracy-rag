@@ -1,0 +1,422 @@
+"""Build the README charts from the saved result files (no API calls).
+
+Reads eval_results/experiments/stage1.json, stage2.json, stage3.json,
+validate.json, eval_results/offtopic_scores_v2.json and
+eval_results/answer_quality.json, and writes PNGs to docs/images/. Every
+number shown comes from those files.
+
+usage: python data/eval/make_charts.py
+"""
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+EXPERIMENTS = ROOT / "eval_results" / "experiments"
+OFFTOPIC = ROOT / "eval_results" / "offtopic_scores_v2.json"
+ANSWERS = ROOT / "eval_results" / "answer_quality.json"
+OUT = ROOT / "docs" / "images"
+
+# Reference light palette: categorical slots 1-3 (validated for every pair),
+# a neutral for "not chosen", text and grid inks.
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+NEUTRAL = "#b4b4b4"
+TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
+LIVE = {"fusion": "w70", "rerank": 20, "top_k": 6, "cap": 2, "twins": "keep"}
+
+plt.rcParams.update(
+    {
+        "figure.dpi": 150,
+        "savefig.dpi": 150,
+        "font.size": 10,
+        "axes.edgecolor": GRID,
+        "axes.labelcolor": TEXT_2,
+        "axes.titlecolor": TEXT,
+        "axes.titlesize": 12,
+        "axes.titleweight": "bold",
+        "axes.titlelocation": "left",
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.grid": True,
+        "axes.axisbelow": True,
+        "grid.color": GRID,
+        "grid.linewidth": 0.8,
+        "xtick.color": TEXT_2,
+        "ytick.color": TEXT_2,
+        "legend.frameon": False,
+        "legend.labelcolor": TEXT,
+    }
+)
+
+
+def rows(name: str) -> list[dict]:
+    """The rows of an experiment stage's result file."""
+    return json.loads((EXPERIMENTS / f"{name}.json").read_text("utf-8"))["rows"]
+
+
+def percent(value: float) -> str:
+    """A rate as shown in the result tables (one decimal)."""
+    return f"{value:.1%}"
+
+
+def titles(axis: plt.Axes, title: str, subtitle: str) -> None:
+    """A bold title with a smaller subtitle line under it."""
+    axis.set_title(title, pad=24)
+    axis.text(0, 1.025, subtitle, transform=axis.transAxes, color=TEXT_2, fontsize=9)
+
+
+def finish(figure: plt.Figure, name: str, source: str, note: str = "") -> None:
+    """Add the source line (and an optional note above it) and save the chart."""
+    footer = f"{note}\nSource: {source}" if note else f"Source: {source}"
+    figure.text(0.01, 0.01, footer, color=TEXT_2, fontsize=8, linespacing=1.6)
+    figure.tight_layout(rect=(0, 0.09 if note else 0.04, 1, 1))
+    OUT.mkdir(parents=True, exist_ok=True)
+    figure.savefig(OUT / name, facecolor="white")
+    plt.close(figure)
+    print(f"wrote {OUT / name}")
+
+
+def label_bars(axis: plt.Axes, bars: list, texts: list[str]) -> None:
+    """Direct value labels above vertical bars."""
+    for bar, text in zip(bars, texts, strict=True):
+        axis.annotate(
+            text,
+            (bar.get_x() + bar.get_width() / 2, bar.get_height()),
+            xytext=(0, 3),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            color=TEXT,
+            fontsize=8,
+        )
+
+
+def stage1_chunking() -> None:
+    """Hit at equal token budgets: the best chunking per method."""
+    data = rows("stage1")
+    chosen = {}
+    for row in data:
+        method = row["index"].split("-")[0]
+        key = (row["budget1000_hit"], row["budget1000_mrr"])
+        if method not in chosen or key > chosen[method][0]:
+            chosen[method] = (key, row)
+    picked = [chosen[m][1] for m in ("fixed", "semantic", "section")]
+    carried = next(r for r in data if r["index"] == "section-750-0")
+    if carried not in picked:
+        picked.append(carried)
+    labels = [r["index"] for r in picked]
+    labels = [
+        f"{label}\n(carried forward)" if label == "section-750-0" else label
+        for label in labels
+    ]
+
+    figure, axis = plt.subplots(figsize=(8, 4.2))
+    width = 0.36
+    positions = range(len(picked))
+    for offset, budget, color in ((-width / 2, 1000, BLUE), (width / 2, 1500, ORANGE)):
+        values = [r[f"budget{budget}_hit"] for r in picked]
+        bars = axis.bar(
+            [p + offset for p in positions],
+            values,
+            width - 0.04,
+            color=color,
+            label=f"{budget:,} tokens",
+        )
+        label_bars(axis, bars, [percent(v) for v in values])
+    axis.set_xticks(list(positions), labels)
+    axis.set_ylim(0.6, 0.95)
+    axis.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    axis.set_ylabel("Hit (dev, in scope)")
+    axis.grid(axis="x", visible=False)
+    axis.legend(loc="upper left", ncols=2)
+    titles(
+        axis,
+        "Stage 1: chunking at an equal token budget",
+        "Best chunking per method (36 tried); text-embedding-3-small, "
+        "m3 on the top 20",
+    )
+    finish(figure, "stage1_chunking.png", "eval_results/experiments/stage1.json")
+
+
+def stage2_embeddings() -> None:
+    """Hit@6 per embedding model (English query form)."""
+    data = [r for r in rows("stage2") if r["query_form"] == "english"]
+    data.sort(key=lambda r: r["hit"])
+    figure, axis = plt.subplots(figsize=(8, 3.0))
+    colors = [BLUE if r["model"] == "text-embedding-3-large" else NEUTRAL for r in data]
+    bars = axis.barh([r["model"] for r in data], [r["hit"] for r in data], color=colors)
+    for bar, row in zip(bars, data, strict=True):
+        axis.annotate(
+            percent(row["hit"]),
+            (bar.get_width(), bar.get_y() + bar.get_height() / 2),
+            xytext=(4, 0),
+            textcoords="offset points",
+            va="center",
+            color=TEXT,
+            fontsize=9,
+        )
+    axis.set_xlim(0.6, 0.95)
+    axis.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    axis.set_xlabel("Hit@6 (dev, in scope)")
+    axis.grid(axis="y", visible=False)
+    titles(
+        axis,
+        "Stage 2: embedding model (chosen in blue)",
+        "section-750-0, English queries, hybrid 70/30, m3 on the top 20, "
+        "top 6, cap 2",
+    )
+    finish(figure, "stage2_embeddings.png", "eval_results/experiments/stage2.json")
+
+
+def stage3_fusion_pool() -> None:
+    """Hit@6 vs retrieval latency for each fusion and reranker pool."""
+    data = [
+        r
+        for r in rows("stage3")
+        if (r["top_k"], r["cap"], r["twins"])
+        == (LIVE["top_k"], LIVE["cap"], LIVE["twins"])
+    ]
+    colors = {"w70": BLUE, "w50": ORANGE, "rrf60": AQUA}
+    names = {"w70": "70/30", "w50": "50/50", "rrf60": "RRF"}
+    markers = {0: "o", 20: "s", 40: "^", 80: "D"}
+    figure, axis = plt.subplots(figsize=(8, 4.6))
+    for fusion, color in colors.items():
+        for row in (r for r in data if r["fusion"] == fusion):
+            axis.scatter(
+                row["latency_p50"],
+                row["hit"],
+                s=64,
+                color=color,
+                marker=markers[row["rerank"]],
+                edgecolors="white",
+                linewidths=1.5,
+                zorder=3,
+            )
+    live = next(r for r in data if (r["fusion"], r["rerank"]) == (LIVE["fusion"], 20))
+    axis.scatter(
+        live["latency_p50"],
+        live["hit"],
+        s=260,
+        facecolors="none",
+        edgecolors=TEXT,
+        linewidths=1.5,
+        zorder=4,
+    )
+    axis.annotate(
+        f"chosen: 70/30, pool 20\n{percent(live['hit'])}, {live['latency_p50']:.2f} s",
+        (live["latency_p50"], live["hit"]),
+        xytext=(16, -28),
+        textcoords="offset points",
+        color=TEXT,
+        fontsize=9,
+    )
+    handles = [
+        plt.Line2D([], [], color=c, marker="o", ls="", label=f"fusion {names[f]}")
+        for f, c in colors.items()
+    ] + [
+        plt.Line2D(
+            [],
+            [],
+            color=TEXT_2,
+            marker=m,
+            ls="",
+            label=f"pool {p}" if p else "no rerank",
+        )
+        for p, m in markers.items()
+    ]
+    axis.legend(handles=handles, loc="lower right", ncols=2, fontsize=8)
+    axis.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    axis.set_xlabel("Retrieval latency P50 (s)")
+    axis.set_ylabel("Hit@6 (dev, in scope)")
+    titles(
+        axis,
+        "Stage 3: fusion and reranker pool",
+        "section-750-0, text-embedding-3-large, top 6, cap 2 (chosen point circled)",
+    )
+    finish(figure, "stage3_fusion_pool.png", "eval_results/experiments/stage3.json")
+
+
+def validation() -> None:
+    """Held-out retrieval: v1, v2 without descriptions, v2 (live)."""
+    data = json.loads((EXPERIMENTS / "validate.json").read_text("utf-8"))
+    # In validate.json, "v2" is v2 without descriptions and "v2_desc" the live v2.
+    setups = [
+        ("v1 (old)", data["v1"]["heldout"], NEUTRAL),
+        ("v2 without\ndescriptions", data["v2"]["heldout"], ORANGE),
+        ("v2 (live)", data["v2_desc"]["heldout"], BLUE),
+    ]
+    figure, axes = plt.subplots(1, 2, figsize=(8, 3.6))
+    for axis, key, title, form in (
+        (axes[0], "hit", "Hit@6", percent),
+        (axes[1], "mrr", "MRR@6", lambda v: f"{v:.3f}"),
+    ):
+        values = [row[key] for _, row, _ in setups]
+        bars = axis.bar(
+            [name for name, _, _ in setups],
+            values,
+            color=[color for _, _, color in setups],
+            width=0.6,
+        )
+        label_bars(axis, bars, [form(v) for v in values])
+        axis.set_ylim(0.6, 1.05)
+        axis.set_title(title, fontsize=11)
+        axis.grid(axis="x", visible=False)
+        axis.tick_params(axis="x", labelsize=8)
+    axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    figure.suptitle(
+        f"Retrieval on held-out ({setups[0][1]['n']} in-scope questions, without h04)",
+        x=0.01,
+        ha="left",
+        fontweight="bold",
+        color=TEXT,
+    )
+    finish(figure, "validation_heldout.png", "eval_results/experiments/validate.json")
+
+
+def offtopic_threshold() -> None:
+    """Questions blocked by the off-topic check, per threshold."""
+    data = json.loads(OFFTOPIC.read_text("utf-8"))
+    thresholds = sorted(data["thresholds"], key=float)
+    x = [float(t) for t in thresholds]
+    out_of_scope = {
+        "dev": len(data["dev_out_of_scope"]),
+        "heldout": len(data["heldout_out_of_scope"]),
+    }
+    figure, axes = plt.subplots(1, 2, figsize=(9, 3.8), sharex=True)
+    for group, color, name in (("dev", BLUE, "dev"), ("heldout", ORANGE, "held-out")):
+        wrong = [
+            len(data["thresholds"][t][group]["in_scope_blocked"]) for t in thresholds
+        ]
+        blocked = [
+            out_of_scope[group]
+            - len(data["thresholds"][t][group]["out_of_scope_passed"])
+            for t in thresholds
+        ]
+        axes[0].plot(x, wrong, color=color, linewidth=2, label=name)
+        axes[1].plot(x, blocked, color=color, linewidth=2)
+    for axis in axes:
+        axis.axvline(0.20, color=TEXT, linewidth=1.2)
+        axis.axvline(0.27, color=TEXT_2, linewidth=1, linestyle="--")
+        axis.set_xlabel("Threshold (best cosine score of the 6 chunks)")
+    figure.legend(loc="upper right", ncols=2, fontsize=9)
+    axes[0].annotate(
+        "0.20 (live)",
+        (0.20, 0),
+        xytext=(-64, 30),
+        textcoords="offset points",
+        color=TEXT,
+        fontsize=9,
+    )
+    axes[0].annotate(
+        "0.27: highest with\n0 false blocks",
+        (0.27, 0),
+        xytext=(4, 60),
+        textcoords="offset points",
+        color=TEXT_2,
+        fontsize=8,
+    )
+    axes[0].set_title("In-scope questions wrongly blocked", fontsize=11)
+    axes[1].set_title(
+        f"Out-of-scope blocked ({out_of_scope['dev']} dev, "
+        f"{out_of_scope['heldout']} held-out)",
+        fontsize=11,
+    )
+    figure.suptitle(
+        "Off-topic threshold (v2 with descriptions)",
+        x=0.01,
+        ha="left",
+        fontweight="bold",
+        color=TEXT,
+    )
+    finish(figure, "offtopic_threshold.png", "eval_results/offtopic_scores_v2.json")
+
+
+def answer_quality() -> None:
+    """Verdicts on the 100 dev questions, v1 vs v2.
+
+    Both runs were graded with the same rule and are shown with the same
+    categories.
+    """
+    data = json.loads(ANSWERS.read_text("utf-8"))
+    runs = [("v1", data["dev_100"]["v1"]), ("v2 (live)", data["dev_100"]["v2"])]
+    groups = [
+        ("complete", lambda r: r["complete"], BLUE, None),
+        ("correctly declined", lambda r: r["correctly_declined"], AQUA, None),
+        ("incomplete", lambda r: r["incomplete"], ORANGE, None),
+        (
+            "wrong, risky or wrongly declined",
+            lambda r: r["wrong"] + r["risky"] + r["wrongly_declined"],
+            "#7a7a7a",
+            "///",
+        ),
+    ]
+    figure, axis = plt.subplots(figsize=(8, 3.4))
+    for row_number, (_, run) in enumerate(reversed(runs)):
+        left = 0
+        for label, value, color, hatch in groups:
+            count = value(run)
+            axis.barh(
+                row_number,
+                count,
+                left=left,
+                color=color,
+                hatch=hatch,
+                edgecolor="white",
+                linewidth=2,
+                height=0.55,
+                label=label if row_number == 0 else None,
+            )
+            if count:
+                # Narrow segments get their label above the bar.
+                small = count < 3
+                text = str(count)
+                axis.text(
+                    left + count / 2,
+                    row_number + (0.42 if small else 0),
+                    text,
+                    ha="center",
+                    va="center",
+                    color=TEXT if small else "white",
+                    fontsize=9,
+                    fontweight="bold",
+                )
+            left += count
+        axis.text(
+            101,
+            row_number,
+            f"{run['good']}/{run['total']} good",
+            va="center",
+            color=TEXT,
+            fontsize=9,
+        )
+    axis.set_yticks([0, 1], [name for name, _ in reversed(runs)])
+    axis.set_xlim(0, 114)
+    axis.set_xlabel("Questions (of 100)")
+    axis.grid(visible=False)
+    axis.set_ylim(-0.5, 1.75)
+    axis.legend(loc="upper center", bbox_to_anchor=(0.45, -0.3), ncols=4, fontsize=8)
+    axis.set_title("Answer quality on the 100 dev questions")
+    finish(
+        figure,
+        "answer_quality_dev.png",
+        "eval_results/answer_quality.json",
+    )
+
+
+def main() -> None:
+    """Build every chart."""
+    stage1_chunking()
+    stage2_embeddings()
+    stage3_fusion_pool()
+    validation()
+    offtopic_threshold()
+    answer_quality()
+
+
+if __name__ == "__main__":
+    main()
