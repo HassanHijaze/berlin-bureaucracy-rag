@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "settings": {
+      "prompt": "v2",
+      "guardrails": false,
+      "vectors": "7e8826f98a4c4f7f"
+    },
+    "verdicts": "eval_results/heldout_verdicts.json",
+    "note": "Held-out set: never use for tuning. Main scores exclude h04."
+  },
+  "without_h04": {
+    "n": 39,
+    "counts": {
+      "complete": 30,
+      "incomplete": 5,
+      "wrong": 0,
+      "correctly_declined": 4,
+      "wrongly_declined": 0
+    },
+    "complete_or_correctly_declined": 34,
+    "accuracy": 0.872,
+    "incomplete_causes": {
+      "retrieval": [
+        "h10",
+        "h14",
+        "h16",
+        "h23",
+        "h28"
+      ],
+      "generation": [],
+      "corpus": []
+    },
+    "borderline": [
+      "h01",
+      "h02",
+      "h09",
+      "h10",
+      "h15",
+      "h16",
+      "h17",
+      "h24",
+      "h26",
+      "h28",
+      "h34",
+      "h36"
+    ],
+    "hit_rate_at_6": 1.0
+  },
+  "h04": {
+    "verdict": "incomplete",
+    "cause": "generation",
+    "borderline": true,
+    "reason": "Correctly gives the 3-month exemption for people living abroad and the 6-month one for people registered elsewhere in Germany. Does not cover the case where the student has actually moved to Berlin and the Airbnb is their only home (general 14-day rule, which was in retrieved chunk anmeldung_hauptwohnung.md#11); this case is common for students who are flat-hunting."
+  },
+  "all_40": {
+    "n": 40,
+    "counts": {
+      "complete": 30,
+      "incomplete": 6,
+      "wrong": 0,
+      "correctly_declined": 4,
+      "wrongly_declined": 0
+    },
+    "complete_or_correctly_declined": 34,
+    "accuracy": 0.85,
+    "incomplete_causes": {
+      "retrieval": [
+        "h10",
+        "h14",
+        "h16",
+        "h23",
+        "h28"
+      ],
+      "generation": [
+        "h04"
+      ],
+      "corpus": []
+    },
+    "borderline": [
+      "h01",
+      "h02",
+      "h04",
+      "h09",
+      "h10",
+      "h15",
+      "h16",
+      "h17",
+      "h24",
+      "h26",
+      "h28",
+      "h34",
+      "h36"
+    ],
+    "hit_rate_at_6": 1.0
+  },
+  "by_coverage": {
+    "full": {
+      "n": 31,
+      "counts": {
+        "complete": 26,
+        "incomplete": 5,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 26,
+      "accuracy": 0.839,
+      "incomplete_causes": {
+        "retrieval": [
+          "h10",
+          "h14",
+          "h16",
+          "h23",
+          "h28"
+        ],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h01",
+        "h02",
+        "h09",
+        "h10",
+        "h15",
+        "h16",
+        "h17",
+        "h24",
+        "h26",
+        "h28",
+        "h34"
+      ],
+      "hit_rate_at_6": 1.0
+    },
+    "partial": {
+      "n": 4,
+      "counts": {
+        "complete": 4,
+        "incomplete": 0,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 4,
+      "accuracy": 1.0,
+      "incomplete_causes": {
+        "retrieval": [],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h36"
+      ],
+      "hit_rate_at_6": 1.0
+    },
+    "none": {
+      "n": 4,
+      "counts": {
+        "complete": 0,
+        "incomplete": 0,
+        "wrong": 0,
+        "correctly_declined": 4,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 4,
+      "accuracy": 1.0,
+      "incomplete_causes": {
+        "retrieval": [],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [],
+      "hit_rate_at_6": null
+    }
+  },
+  "by_type": {
+    "ambiguous": {
+      "n": 2,
+      "counts": {
+        "complete": 2,
+        "incomplete": 0,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 2,
+      "accuracy": 1.0,
+      "incomplete_causes": {
+        "retrieval": [],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h36"
+      ],
+      "hit_rate_at_6": 1.0
+    },
+    "casual": {
+      "n": 6,
+      "counts": {
+        "complete": 4,
+        "incomplete": 2,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 4,
+      "accuracy": 0.667,
+      "incomplete_causes": {
+        "retrieval": [
+          "h10",
+          "h28"
+        ],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h01",
+        "h10",
+        "h24",
+        "h28"
+      ],
+      "hit_rate_at_6": 1.0
+    },
+    "new": {
+      "n": 20,
+      "counts": {
+        "complete": 18,
+        "incomplete": 2,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 18,
+      "accuracy": 0.9,
+      "incomplete_causes": {
+        "retrieval": [
+          "h16",
+          "h23"
+        ],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h16",
+        "h17",
+        "h26",
+        "h34"
+      ],
+      "hit_rate_at_6": 1.0
+    },
+    "out_of_scope": {
+      "n": 4,
+      "counts": {
+        "complete": 0,
+        "incomplete": 0,
+        "wrong": 0,
+        "correctly_declined": 4,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 4,
+      "accuracy": 1.0,
+      "incomplete_causes": {
+        "retrieval": [],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [],
+      "hit_rate_at_6": null
+    },
+    "rephrase": {
+      "n": 7,
+      "counts": {
+        "complete": 6,
+        "incomplete": 1,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 6,
+      "accuracy": 0.857,
+      "incomplete_causes": {
+        "retrieval": [
+          "h14"
+        ],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h02",
+        "h09",
+        "h15"
+      ],
+      "hit_rate_at_6": 1.0
+    }
+  },
+  "by_language": {
+    "ar": {
+      "n": 2,
+      "counts": {
+        "complete": 2,
+        "incomplete": 0,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 2,
+      "accuracy": 1.0,
+      "incomplete_causes": {
+        "retrieval": [],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h34"
+      ],
+      "hit_rate_at_6": 1.0
+    },
+    "de": {
+      "n": 2,
+      "counts": {
+        "complete": 2,
+        "incomplete": 0,
+        "wrong": 0,
+        "correctly_declined": 0,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 2,
+      "accuracy": 1.0,
+      "incomplete_causes": {
+        "retrieval": [],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [],
+      "hit_rate_at_6": 1.0
+    },
+    "en": {
+      "n": 35,
+      "counts": {
+        "complete": 26,
+        "incomplete": 5,
+        "wrong": 0,
+        "correctly_declined": 4,
+        "wrongly_declined": 0
+      },
+      "complete_or_correctly_declined": 30,
+      "accuracy": 0.857,
+      "incomplete_causes": {
+        "retrieval": [
+          "h10",
+          "h14",
+          "h16",
+          "h23",
+          "h28"
+        ],
+        "generation": [],
+        "corpus": []
+      },
+      "borderline": [
+        "h01",
+        "h02",
+        "h09",
+        "h10",
+        "h15",
+        "h16",
+        "h17",
+        "h24",
+        "h26",
+        "h28",
+        "h36"
+      ],
+      "hit_rate_at_6": 1.0
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+ "meta": {
+  "tie": 0.02,
+  "indexes": [
+   "section-750-0"
+  ]
+ },
+ "rows": [
+  {
+   "run_id": "f7d8cd72afc920ade1a9",
+   "stage": "2",
+   "index": "section-750-0",
+   "model": "text-embedding-3-large",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.9057,
+   "coverage": 0.4245,
+   "mrr": 0.6319,
+   "n": 106,
+   "latency_p50": 1.14,
+   "latency_p95": 1.376,
+   "api_p50": 0.167,
+   "api_p95": 0.272,
+   "local_p50": 0.968,
+   "local_p95": 1.17,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.004,
+    "query_embedding": 0.167,
+    "reranker": 0.962
+   },
+   "context_tokens": 984.4,
+   "budget1000_hit": 0.9057,
+   "budget1000_mrr": 0.6319,
+   "budget1000_coverage": 0.4245,
+   "budget1000_chunks": 5.59,
+   "budget1000_tokens": 914.5,
+   "budget1500_hit": 0.9245,
+   "budget1500_mrr": 0.6342,
+   "budget1500_coverage": 0.4623,
+   "budget1500_chunks": 8.45,
+   "budget1500_tokens": 1379.9,
+   "offtopic": {
+    "in_scope_min_p5_p50": [
+     0.2446,
+     0.3691,
+     0.5094
+    ],
+    "out_of_scope_p50_p95_max": [
+     0.3376,
+     0.521,
+     0.5727
+    ]
+   }
+  },
+  {
+   "run_id": "0a0a1efed424ae417190",
+   "stage": "2",
+   "index": "section-750-0",
+   "model": "text-embedding-3-large",
+   "query_form": "original",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.9057,
+   "coverage": 0.4434,
+   "mrr": 0.6366,
+   "n": 106,
+   "latency_p50": 1.133,
+   "latency_p95": 1.347,
+   "api_p50": 0.166,
+   "api_p95": 0.272,
+   "local_p50": 0.958,
+   "local_p95": 1.148,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.004,
+    "query_embedding": 0.166,
+    "reranker": 0.951
+   },
+   "context_tokens": 985.5,
+   "budget1000_hit": 0.9057,
+   "budget1000_mrr": 0.6366,
+   "budget1000_coverage": 0.4434,
+   "budget1000_chunks": 5.58,
+   "budget1000_tokens": 913.3,
+   "budget1500_hit": 0.9245,
+   "budget1500_mrr": 0.6389,
+   "budget1500_coverage": 0.4623,
+   "budget1500_chunks": 8.46,
+   "budget1500_tokens": 1379.8,
+   "offtopic": {
+    "in_scope_min_p5_p50": [
+     0.2446,
+     0.3691,
+     0.5094
+    ],
+    "out_of_scope_p50_p95_max": [
+     0.3376,
+     0.521,
+     0.5727
+    ]
+   }
+  },
+  {
+   "run_id": "a2e98aae479a6f28d4ba",
+   "stage": "2",
+   "index": "section-750-0",
+   "model": "text-embedding-3-small",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.8302,
+   "coverage": 0.3962,
+   "mrr": 0.6272,
+   "n": 106,
+   "latency_p50": 0.458,
+   "latency_p95": 0.67,
+   "api_p50": 0.0,
+   "api_p95": 0.0,
+   "local_p50": 0.458,
+   "local_p95": 0.67,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.002,
+    "reranker": 0.454
+   },
+   "context_tokens": 983.6,
+   "budget1000_hit": 0.8302,
+   "budget1000_mrr": 0.6272,
+   "budget1000_coverage": 0.3962,
+   "budget1000_chunks": 5.64,
+   "budget1000_tokens": 919.4,
+   "budget1500_hit": 0.8491,
+   "budget1500_mrr": 0.6299,
+   "budget1500_coverage": 0.434,
+   "budget1500_chunks": 8.56,
+   "budget1500_tokens": 1389.4,
+   "offtopic": {
+    "in_scope_min_p5_p50": [
+     0.2712,
+     0.3999,
+     0.5254
+    ],
+    "out_of_scope_p50_p95_max": [
+     0.3892,
+     0.5313,
+     0.5869
+    ]
+   }
+  },
+  {
+   "run_id": "5cd57336cfab7c97f323",
+   "stage": "2",
+   "index": "section-750-0",
+   "model": "text-embedding-3-small",
+   "query_form": "original",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.8302,
+   "coverage": 0.3962,
+   "mrr": 0.6303,
+   "n": 106,
+   "latency_p50": 0.458,
+   "latency_p95": 0.71,
+   "api_p50": 0.0,
+   "api_p95": 0.0,
+   "local_p50": 0.456,
+   "local_p95": 0.704,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.002,
+    "query_embedding": 0.455,
+    "reranker": 0.453
+   },
+   "context_tokens": 984.8,
+   "budget1000_hit": 0.8302,
+   "budget1000_mrr": 0.6303,
+   "budget1000_coverage": 0.3962,
+   "budget1000_chunks": 5.63,
+   "budget1000_tokens": 918.8,
+   "budget1500_hit": 0.8491,
+   "budget1500_mrr": 0.633,
+   "budget1500_coverage": 0.4245,
+   "budget1500_chunks": 8.52,
+   "budget1500_tokens": 1384.7,
+   "offtopic": {
+    "in_scope_min_p5_p50": [
+     0.2712,
+     0.3956,
+     0.5244
+    ],
+    "out_of_scope_p50_p95_max": [
+     0.3892,
+     0.5313,
+     0.5869
+    ]
+   }
+  },
+  {
+   "run_id": "2f9c4398d4edb0c91a07",
+   "stage": "2",
+   "index": "section-750-0",
+   "model": "BAAI/bge-m3",
+   "query_form": "original",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.8113,
+   "coverage": 0.4151,
+   "mrr": 0.6187,
+   "n": 106,
+   "latency_p50": 1.017,
+   "latency_p95": 1.268,
+   "api_p50": 0.026,
+   "api_p95": 0.037,
+   "local_p50": 0.986,
+   "local_p95": 1.245,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.001,
+    "query_embedding": 0.026,
+    "reranker": 0.983
+   },
+   "context_tokens": 992.8,
+   "budget1000_hit": 0.7925,
+   "budget1000_mrr": 0.6156,
+   "budget1000_coverage": 0.4057,
+   "budget1000_chunks": 5.53,
+   "budget1000_tokens": 906.4,
+   "budget1500_hit": 0.8302,
+   "budget1500_mrr": 0.6211,
+   "budget1500_coverage": 0.4245,
+   "budget1500_chunks": 8.48,
+   "budget1500_tokens": 1398.9,
+   "offtopic": {
+    "in_scope_min_p5_p50": [
+     0.4719,
+     0.5477,
+     0.6232
+    ],
+    "out_of_scope_p50_p95_max": [
+     0.5393,
+     0.5791,
+     0.5941
+    ]
+   }
+  },
+  {
+   "run_id": "90f5b1c87eb40a981878",
+   "stage": "2",
+   "index": "section-750-0",
+   "model": "BAAI/bge-m3",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.8113,
+   "coverage": 0.4057,
+   "mrr": 0.614,
+   "n": 106,
+   "latency_p50": 1.018,
+   "latency_p95": 1.334,
+   "api_p50": 0.026,
+   "api_p95": 0.037,
+   "local_p50": 0.987,
+   "local_p95": 1.308,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.001,
+    "query_embedding": 0.026,
+    "reranker": 0.985
+   },
+   "context_tokens": 993.2,
+   "budget1000_hit": 0.7925,
+   "budget1000_mrr": 0.6108,
+   "budget1000_coverage": 0.3962,
+   "budget1000_chunks": 5.52,
+   "budget1000_tokens": 905.7,
+   "budget1500_hit": 0.8302,
+   "budget1500_mrr": 0.6164,
+   "budget1500_coverage": 0.4151,
+   "budget1500_chunks": 8.48,
+   "budget1500_tokens": 1399.9,
+   "offtopic": {
+    "in_scope_min_p5_p50": [
+     0.4719,
+     0.5477,
+     0.6215
+    ],
+    "out_of_scope_p50_p95_max": [
+     0.5393,
+     0.5791,
+     0.5941
+    ]
+   }
+  }
+ ]
+}

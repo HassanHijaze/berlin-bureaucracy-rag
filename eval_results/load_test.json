@@ -1,0 +1,95 @@
+{
+  "settings": {
+    "stubbed": "OpenAI (expansion, injection check, embedding, answer) and Pinecone",
+    "reranker": "stub",
+    "delays_seconds": {
+      "expansion": 0.6,
+      "injection_check": 0.4,
+      "embedding": 0.15,
+      "rerank": 0.3,
+      "answer": 4.0
+    },
+    "requests_per_worker": 3,
+    "answer_cache": "off",
+    "git_commit": "6088b5193deab631f3fb8c5056f95da296b2fe05",
+    "git_dirty": true,
+    "served_models": {
+      "gpt-4.1-mini": [
+        "gpt-4.1-mini"
+      ],
+      "gpt-5.6": [
+        "gpt-5.6"
+      ],
+      "text-embedding-3-large": [
+        "text-embedding-3-large"
+      ]
+    },
+    "token_usage": {
+      "steps": {
+        "answer": {
+          "model": "gpt-5.6",
+          "calls": 109,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        "embedding": {
+          "model": "text-embedding-3-large",
+          "calls": 109,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        "expansion": {
+          "model": "gpt-4.1-mini",
+          "calls": 109,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        "injection_check": {
+          "model": "gpt-4.1-mini",
+          "calls": 109,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        }
+      },
+      "total_cost_usd": 0.0
+    }
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 3,
+      "errors": 0,
+      "requests_per_second": 0.2,
+      "p50_seconds": 5.076,
+      "p95_seconds": 5.078
+    },
+    {
+      "concurrency": 5,
+      "requests": 15,
+      "errors": 0,
+      "requests_per_second": 0.98,
+      "p50_seconds": 5.105,
+      "p95_seconds": 5.121
+    },
+    {
+      "concurrency": 10,
+      "requests": 30,
+      "errors": 0,
+      "requests_per_second": 1.93,
+      "p50_seconds": 5.151,
+      "p95_seconds": 5.215
+    },
+    {
+      "concurrency": 20,
+      "requests": 60,
+      "errors": 0,
+      "requests_per_second": 3.77,
+      "p50_seconds": 5.293,
+      "p95_seconds": 5.351
+    }
+  ]
+}

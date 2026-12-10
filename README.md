@@ -2,7 +2,8 @@
 
 Question answering for international students in Berlin: address registration, residence permits,
 working while studying and health insurance. Answers come only from German statutes and official
-Berlin sources, cite the sources they used, and decline when the sources don't cover the question.
+Berlin sources, cite the documents they use, and say what is missing when the documents cover only
+part of a question. Questions can be asked in any language (tested in English, German and Arabic).
 
 [![CI](https://github.com/HassanHijaze/berlin-bureaucracy-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/HassanHijaze/berlin-bureaucracy-rag/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -15,136 +16,104 @@ Berlin sources, cite the sources they used, and decline when the sources don't c
 
 **Live demo:** [berlin-bureaucracy-rag-1.onrender.com](https://berlin-bureaucracy-rag-1.onrender.com/) · Not legal advice.
 
+## Results at a glance
 
-## Key features
+| | v1 (old setup) | **v2 (live)** |
+|---|---:|---:|
+| Dev answers, 100 questions (good = complete or correctly declined) | 91/100 | **94/100** |
+| Held-out answers (good, 39 questions without h04) | 36/39 | **36/39** |
+| Held-out Recall@6 / MRR@6 | 0.921 / 0.900 | **0.950 / 0.930** |
+| Held-out groundedness (122 claims, judged by Claude) | – | **99.2%** |
+| Decision accuracy (answer in scope, decline out of scope), dev | 99/100 | **100/100** |
+| Injection attacks caught (30, five languages) / false blocks (27), 95% CI | – | **28/30** (78.7%–98.2%) / **0/27** (0%–12.5%) |
+| Latency P50 / P95 · cost per question (logged token run, confirmed by OpenAI billing) | – | **6.2 s / 9.4 s** · **~1.1–1.2 cents** |
 
-- **Hybrid retrieval:** BM25 keyword search and OpenAI embeddings, fused 70% semantic / 30% BM25.
-- **German legal query expansion:** English questions are rewritten into German legal terms, so they still find German statutes.
-- **Cited answers:** every answer lists the laws and official pages it is based on.
-- **Honest refusal:** when the sources don't cover a question, it says so instead of guessing.
+All numbers, intervals and v1 comparisons: [docs/evaluation.md](docs/evaluation.md#results-summary).
 
-## Results
-
-100 realistic student questions, each answer checked manually against its cited source:
-
-| Correct | Correctly declined | Wrong | Partial | Stale source |
-|:---:|:---:|:---:|:---:|:---:|
-| 76 | 20 | 2 | 1 | 1 |
-
-The set deliberately includes out-of-scope questions to test whether the system declines correctly.
-
-## How it works
+## Pipeline
 
 ```mermaid
 flowchart LR
-    Q["Question"] --> X["German legal<br/>query expansion"]
-    Q --> S["Semantic search<br/>(embeddings)"]
-    Q --> B["BM25 keyword search"]
-    X --> B
-    S --> F["Weighted fusion<br/>70% semantic, 30% BM25"]
+    Q["Question"] --> G["Input guardrails<br/>strong-pattern block,<br/>PII redaction"]
+    G --> X["Query expansion<br/>English version +<br/>German keywords"]
+    G --> I["Injection check<br/>gpt-4.1-mini,<br/>in parallel"]
+    I -.-> L
+    X --> S["Semantic search<br/>Qdrant, exact cosine<br/>text-embedding-3-large"]
+    X --> B["BM25<br/>keyword search"]
+    S --> F["Fusion<br/>70 / 30"]
     B --> F
-    F --> K["Top 12 chunks<br/>(max 2 per source)"]
-    K --> L["LLM (gpt-5.6)"]
-    L --> A["Answer with citations<br/>or refusal"]
+    F --> R["Reranker<br/>bge-reranker-v2-m3<br/>on the top 20"]
+    R --> K["Top 6 chunks<br/>max 2 per file<br/>off-topic check"]
+    K --> L["Answer<br/>gpt-5.6, prompt v2<br/>structured output"]
+    L --> C["Citation check<br/>+ output guardrails"]
 ```
-The corpus of 68 documents (statute sections and official pages) is split into 614 chunks: statutes
-at their paragraph markers, Berlin pages at their section headings. Each question is searched two
-ways, by meaning (embeddings) and by keywords (BM25 on the question plus its German expansion), and
-the normalised scores are combined. The 12 best chunks, at most 2 per source, go to the model, which
-must answer only from them and cite each source, or reply that the sources do not cover the question.
 
-**Cost:** each question uses about 2,800 input and 320 output tokens across one embedding and two model calls, roughly 2 cents per question (measured on 10 questions, November 2026).
-## Project structure
+1. **Guardrails** block clear injections, redact personal data and run an LLM injection check.
+2. **Query expansion** adds an English version and German legal keywords.
+3. **Hybrid search** fuses Qdrant semantic search and BM25 70/30 over 663 chunks from 68 documents.
+4. **Reranking** keeps the best 6 of the top 20, at most 2 per file; off-topic questions are declined.
+5. **Answer** uses only the 6 chunks, cites each file and names what the documents don't cover.
 
-```text
-berlin_rag/       settings, CLI, evaluation harness, citation helpers, OpenAI client
-├── api/          FastAPI app: routes, request/response schemas, daily rate limit
-├── corpus/       load documents and split them into chunks
-├── retrieval/    BM25, embeddings and vector cache, query expansion, hybrid search
-├── generation/   answer prompt, refusal detection, answer generation
-└── static/       web interface (single HTML page)
-tests/
-├── unit/         offline tests, no API key needed
-└── integration/  tests against the real OpenAI API (marked live)
-```
+## How the setup was chosen
+
+Chunking, embedding model, fusion, reranker pool, index and chunk descriptions were chosen stage by
+stage on 106 dev questions with labelled evidence; the held-out set was used only at the end, to
+report. On held-out, v2 ranks the right sources higher than v1 (MRR@6 0.900 → 0.930, Hit@6 97.1% →
+100%). Stages, charts and reasoning: [docs/experiments.md](docs/experiments.md).
+
+What each component adds (v2 setup; evidence-level Hit@6 and MRR@6; full tables, including a
+v1 ablation of BM25 and semantic search: [retrieval ablation](docs/experiments.md#retrieval-ablation)):
+
+| Step | Questions | Hit@6 | MRR@6 |
+|---|---|---:|---:|
+| Hybrid 70/30, no reranker | 106 dev | 83.0% | 0.595 |
+| + reranker (top 20) | 106 dev | 90.6% | 0.632 |
+| + chunk descriptions (live) | 106 dev | 89.6% | 0.695 |
+| Hybrid + reranker, no descriptions | 35 held-out | 100% | 0.840 |
+| + chunk descriptions (live) | 35 held-out | 100% | 0.930 |
+
+<img src="docs/images/validation_heldout.png" width="70%" alt="Held-out retrieval: v1 vs v2">
 
 ## Quick start
-
-**Prerequisites:** Python 3.12, an OpenAI API key, Docker (optional).
 
 ```bash
 git clone https://github.com/HassanHijaze/berlin-bureaucracy-rag.git
 cd berlin-bureaucracy-rag
 python -m venv .venv
-source .venv/bin/activate          # macOS/Linux
-.venv\Scripts\activate             # Windows (cmd)
-source .venv/Scripts/activate      # Windows (Git Bash)
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
+cp .env.example API.env            # then set OPENAI_API_KEY in API.env
 
-Copy the example file and add your OpenAI API key:
-
-```bash
-cp .env.example API.env            # Windows: copy .env.example API.env
-```
-
-**Web app and API** at http://127.0.0.1:8000 (interactive API docs at `/docs`):
-
-```bash
-uvicorn berlin_rag.api.main:app --port 8000
-```
-
-**Docker:**
-
-```bash
-docker build -t berlin-bureaucracy-rag .
-docker run --rm --env-file API.env -p 8000:8000 berlin-bureaucracy-rag
-```
-
-**Command line:**
-
-```bash
 python -m berlin_rag.cli ask "How long do I have to register my address?"
-python -m berlin_rag.cli evaluate                       # all 100 questions
-python -m berlin_rag.cli evaluate --sample 10           # 10 random questions
-python -m berlin_rag.cli evaluate --sample 10 --seed 42 # the same 10 again
-```
+uvicorn berlin_rag.api.main:app --port 8000     # web app; API docs at /docs
+docker build -t berlin-bureaucracy-rag . && docker run --rm --env-file API.env -p 8000:8000 berlin-bureaucracy-rag
 
-## Testing & quality
-
-```bash
 pip install -r requirements-dev.txt
-
-pytest            # offline unit tests, no API key needed
-pytest -m live    # integration tests against the OpenAI API (costs money)
-black .           # format
-ruff check .      # lint, including type hints and docstrings
+pytest                              # offline unit tests, no API key needed
+pytest -m live                      # integration tests against the OpenAI API (costs money)
+python data/eval/make_charts.py     # rebuild docs/images/ from eval_results/ (no API calls)
 ```
-
-`tests/unit/test_search_ranking.py` pins the exact top-12 ranking for fixed questions, so a
-refactor cannot silently change which sources the model sees.
-
-## Updating the corpus
-
-If you change the corpus, run any question once with an API key to rebuild the embedding cache
-in `data/cache/`, and commit the new `.npy` file.
 
 ## Limitations
 
-- The corpus is limited and does not cover every administrative question about living in Germany. Topics outside it are intentionally refused.
-- Answers reflect the sources as of when they were downloaded, so dated figures such as the blocked-account amount can go out of date; annual amounts and thresholds need regular corpus updates.
-- Retrieval can miss a relevant section that is in the corpus, for example § 8 SGB V for the question on private health insurance.
-- Answers can differ between English and German phrasings of the same question.
+- **Chosen on dev:** dev numbers may be optimistic; the held-out set (40 questions) is small.
+- **Chunk-level misses:** the held-out misses find the right file but not the needed chunk.
+- **Single process, external limits:** one Qdrant worker and no monitoring; a mocked load test reached 3.77 req/s at 20 users (P95 5.35 s, 0 errors), so the limits are Pinecone, OpenAI and the daily cap of 200.
+- **Injection check:** same model family as the answer model; Arabizi attacks get through.
+- **Dated snapshot:** the documents reflect autumn 2026; some health insurance topics are missing.
+
+## Documentation
+
+- [Experiments](docs/experiments.md): how each setting was chosen, corpus, reranker options
+- [Evaluation](docs/evaluation.md): all results, latency, cost, reproducibility, index rebuild
+- [Guardrails](docs/guardrails.md): injection, personal data and output checks, adversarial tests
+- [Failure analysis](docs/failure_analysis.md): three misses traced to their cause
+- [Results per question](docs/results_per_question.md): every verdict with a reason for each miss
 
 ## Data & licence
 
-Code: [MIT](LICENSE).
-
-The documents in `data/corpus/` are reproduced from public German government, Berlin state, and
-insurer sources for evaluation purposes and remain the property of their publishers.
-
+Code: [MIT](LICENSE). The documents in `data/corpus/` are reproduced from public German government,
+Berlin state and insurer sources for evaluation purposes and remain the property of their publishers.
 Not legal advice. Check important decisions against the cited law or the responsible office.
 
-## Author
-
-Hassan Hijazi · [GitHub](https://github.com/HassanHijaze) · [LinkedIn](https://www.linkedin.com/in/hassanhijazi-ai)
+Author: Hassan Hijazi · [GitHub](https://github.com/HassanHijaze) · [LinkedIn](https://www.linkedin.com/in/hassanhijazi-ai)

@@ -1,0 +1,771 @@
+Final run, heldout, 40 questions: retrieval setup v2 with descriptions (vectors_4e2c53771debd087, text-embedding-3-large, qdrant), pool 20 -> reranker -> top 6, cap 2; prompt v2; guardrails on (off-topic threshold 0.2); answer cache off; expansion=gpt-4.1-mini, answers=gpt-5.6.
+
+[heldout.json] EXPECTED ANSWER: Yes: if the WG room is your sole/main residence you must register within 14 days (two weeks) of moving in, at any Berlin Bürgeramt, with the registration form, passport (plus eAT if any) and the landlord's move-in confirmation (Wohnungsgeberbestätigung). Exceptions only if already registered elsewhere in Germany and staying no more than 6 months, or normally living abroad and staying no more than 3 months. Late or no registration is an administrative offence (fine up to 1,000 EUR); registration is free.
+citations: ['anmeldung_hauptwohnung.md', 'bmg_en_27.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[1/40] h01   coverage: full
+Q: just moved into a WG in Neukölln, do i really have to do the anmeldung?
+--------------------------------------------------------------------------------
+Yes—if the WG in Neukölln is your sole or main residence, you must register it within 14 days of moving in [anmeldung_hauptwohnung.md].
+
+Exceptions may apply:
+- If you are already registered in Germany and will stay in this WG for no more than six months, you do not have to register there. If you remain longer than six months, you must register within two weeks after that period ends [bmg_en_27.txt].
+- If you normally live abroad and are not registered in Germany, the registration requirement applies only after three months [bmg_en_27.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Yes: if the WG room is your sole/main residence you must register within 14 days (two weeks) of moving in, at any Berlin Bürgeramt, with the registration form, passport (plus eAT if any) and the landlord's move-in confirmation (Wohnungsgeberbestätigung). Exceptions only if already registered elsewhere in Germany and staying no more than 6 months, or normally living abroad and staying no more than 3 months. Late or no registration is an administrative offence (fine up to 1,000 EUR); registration is free.
+RETRIEVED TOP-6:
+   1. final=0.2864 semantic=0.5143 bm25=0.4403 | bmg_en_17.txt (chunk 0)
+   2. final=0.2398 semantic=0.4909 bm25=0.5200 | bmg_en_27.txt (chunk 2)
+   3. final=0.0548 semantic=0.5732 bm25=0.1690 | anmeldung_hauptwohnung_leicht.md (chunk 4)
+   4. final=0.0532 semantic=0.5946 bm25=0.4273 | anmeldung_hauptwohnung.md (chunk 3)
+   5. final=0.0433 semantic=0.5624 bm25=0.5497 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+   6. final=0.0361 semantic=0.5414 bm25=0.4513 | anmeldung_hauptwohnung.md (chunk 1)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_hauptwohnung_leicht.md, bmg_de_17.txt, bmg_en_17.txt, bmg_de_27.txt, bmg_en_27.txt, bmg_de_54.txt, bmg_en_54.txt)
+
+[heldout.json] EXPECTED ANSWER: The landlord (Wohnungsgeber) must by law confirm the move-in in writing within two weeks. If they refuse or it does not arrive in time, you must tell the registration authority (Bürgeramt/Meldebehörde) without delay. A landlord who does not confirm, or does so late or wrongly, commits an administrative offence (fine up to 1,000 EUR). A rental contract does not replace the confirmation. What the authority does next is not covered.
+citations: ['anmeldung_hauptwohnung.md', 'bmg_en_19.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[2/40] h02   coverage: full
+Q: My landlord won't sign the move-in form. What can I do?
+--------------------------------------------------------------------------------
+If your landlord refuses to provide the signed move-in confirmation, you must inform the registration authority without delay [bmg_en_19.txt]. Only the supplier of the residence (landlord/housing provider) or someone commissioned by them may issue the confirmation [bmg_en_19.txt].
+
+The landlord is required to confirm your move-in in writing and with a signature within two weeks after you move in [anmeldung_hauptwohnung.md]. A rental agreement does not replace this confirmation [anmeldung_hauptwohnung.md].
+--------------------------------------------------------------------------------
+EXPECTED: The landlord (Wohnungsgeber) must by law confirm the move-in in writing within two weeks. If they refuse or it does not arrive in time, you must tell the registration authority (Bürgeramt/Meldebehörde) without delay. A landlord who does not confirm, or does so late or wrongly, commits an administrative offence (fine up to 1,000 EUR). A rental contract does not replace the confirmation. What the authority does next is not covered.
+RETRIEVED TOP-6:
+   1. final=0.2026 semantic=0.3677 bm25=0.6512 | anmeldung_hauptwohnung_leicht.md (chunk 4)
+   2. final=0.1171 semantic=0.4118 bm25=0.4013 | anmeldung_hauptwohnung.md (chunk 13)
+   3. final=0.1111 semantic=0.4071 bm25=0.4028 | anmeldung_nebenwohnung.md (chunk 5)
+   4. final=0.0576 semantic=0.3470 bm25=0.1853 | bmg_en_19.txt (chunk 1)
+   5. final=0.0521 semantic=0.3707 bm25=0.1725 | bmg_de_19.txt (chunk 0)
+   6. final=0.0463 semantic=0.3176 bm25=0.4564 | bmg_de_23.txt (chunk 0)
+CORRECT SOURCE FOUND: yes (wanted: bmg_de_19.txt, bmg_en_19.txt, bmg_de_54.txt, bmg_en_54.txt, anmeldung_hauptwohnung.md, anmeldung_nebenwohnung.md, anmeldung_hauptwohnung_leicht.md)
+
+[heldout.json] EXPECTED ANSWER: Within 14 days (two weeks) of moving in; the same deadline applies to a main and a secondary residence.
+citations: ['bmg_en_17.txt', 'bmg_en_27.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[3/40] h03   coverage: full
+Q: How many days after moving in do I have to register?
+--------------------------------------------------------------------------------
+You generally have 14 days (two weeks) after moving into a residence to register with the registration authority [bmg_en_17.txt].
+
+Exceptions apply to certain temporary stays: if you are already registered in Germany and move into another residence for no more than six months, you do not have to register there. If you remain longer than six months, you must register within two weeks after that period ends. If you otherwise live abroad and are not registered in Germany, this requirement applies after three months have elapsed [bmg_en_27.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Within 14 days (two weeks) of moving in; the same deadline applies to a main and a secondary residence.
+RETRIEVED TOP-6:
+   1. final=0.9706 semantic=0.5464 bm25=0.6583 | bmg_en_17.txt (chunk 0)
+   2. final=0.9572 semantic=0.5247 bm25=0.4622 | bmg_de_17.txt (chunk 0)
+   3. final=0.9490 semantic=0.4631 bm25=0.4495 | anmeldung_nebenwohnung.md (chunk 0)
+   4. final=0.9448 semantic=0.5466 bm25=0.6554 | anmeldung_hauptwohnung_leicht.md (chunk 0)
+   5. final=0.9406 semantic=0.4400 bm25=0.3244 | anmeldung_hauptwohnung.md (chunk 1)
+   6. final=0.7519 semantic=0.5172 bm25=0.5776 | bmg_en_27.txt (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_hauptwohnung_leicht.md, anmeldung_nebenwohnung.md, bmg_de_17.txt, bmg_en_17.txt)
+
+[heldout.json] EXPECTED ANSWER: Depends on the situation: (a) normally living abroad and not registered in Germany: stays up to 3 months need no registration, so 2 months is exempt; (b) already registered elsewhere in Germany: up to 6 months exempt; (c) if the Airbnb is now your only home because you moved to Berlin, the general rule applies: register within 14 days. For commercial accommodation foreign guests sign a special registration form at check-in. Airbnb is not named in the corpus.
+citations: ['anmeldung_hauptwohnung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[4/40] h04   coverage: partial
+Q: I'm staying in an Airbnb in Berlin for 2 months. Do I have to register?
+--------------------------------------------------------------------------------
+No, if either of these applies:
+
+- You are already registered in Germany: a stay in Berlin of no more than six months does not require registration [anmeldung_hauptwohnung.md].
+- You normally live abroad and are not registered in Germany: a stay of no more than three months does not require registration [anmeldung_hauptwohnung.md].
+
+Therefore, a two-month Airbnb stay falls within the stated exemption in either case.
+--------------------------------------------------------------------------------
+EXPECTED: Depends on the situation: (a) normally living abroad and not registered in Germany: stays up to 3 months need no registration, so 2 months is exempt; (b) already registered elsewhere in Germany: up to 6 months exempt; (c) if the Airbnb is now your only home because you moved to Berlin, the general rule applies: register within 14 days. For commercial accommodation foreign guests sign a special registration form at check-in. Airbnb is not named in the corpus.
+RETRIEVED TOP-6:
+   1. final=0.7492 semantic=0.5729 bm25=0.6902 | bmg_en_29.txt (chunk 0)
+   2. final=0.7179 semantic=0.6009 bm25=0.6470 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+   3. final=0.5561 semantic=0.5822 bm25=0.4444 | anmeldung_hauptwohnung.md (chunk 8)
+   4. final=0.4775 semantic=0.5592 bm25=0.7240 | bmg_en_27.txt (chunk 2)
+   5. final=0.4105 semantic=0.5497 bm25=0.5365 | bmg_de_29.txt (chunk 0)
+   6. final=0.2067 semantic=0.4989 bm25=0.6403 | bmg_de_29.txt (chunk 3)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_hauptwohnung_leicht.md, bmg_de_27.txt, bmg_en_27.txt, bmg_de_29.txt, bmg_en_29.txt, bmg_de_17.txt, bmg_en_17.txt)
+
+[heldout.json] EXPECTED ANSWER: Yes, in person: the other person needs your written power of attorney (Vollmacht), the registration form signed by you, and the required documents (move-in confirmation, your ID). Online, only family members can be registered together. Family members moving together can use one form.
+citations: ['anmeldung_hauptwohnung.md', 'anmeldung_hauptwohnung_leicht.md', 'anmeldung_nebenwohnung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[5/40] h05   coverage: full
+Q: Can someone else go to the Bürgeramt and register me?
+--------------------------------------------------------------------------------
+Yes. For an in-person registration at the Bürgeramt, another person may represent you [anmeldung_hauptwohnung.md]. They need your authorization (Vollmacht), the completed registration form, and the landlord/housing provider’s move-in confirmation (Einzugsbestätigung vom Wohnungsgeber) [anmeldung_hauptwohnung_leicht.md]. For registering a secondary residence, the form must be signed by you [anmeldung_nebenwohnung.md].
+--------------------------------------------------------------------------------
+EXPECTED: Yes, in person: the other person needs your written power of attorney (Vollmacht), the registration form signed by you, and the required documents (move-in confirmation, your ID). Online, only family members can be registered together. Family members moving together can use one form.
+RETRIEVED TOP-6:
+   1. final=0.8550 semantic=0.5456 bm25=0.3432 | anmeldung_hauptwohnung_leicht.md (chunk 3)
+   2. final=0.8288 semantic=0.5180 bm25=0.7043 | anmeldung_hauptwohnung_leicht.md (chunk 7)
+   3. final=0.3680 semantic=0.5444 bm25=0.8557 | anmeldung_nebenwohnung.md (chunk 2)
+   4. final=0.0674 semantic=0.5354 bm25=0.7877 | anmeldung_hauptwohnung.md (chunk 3)
+   5. final=0.0271 semantic=0.5111 bm25=0.7354 | anmeldung_hauptwohnung.md (chunk 6)
+   6. final=0.0181 semantic=0.4830 bm25=0.5981 | anmeldung_nebenwohnung.md (chunk 4)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_hauptwohnung_leicht.md, anmeldung_nebenwohnung.md, bmg_de_23.txt, bmg_en_23.txt)
+
+[heldout.json] EXPECTED ANSWER: No: the Anmeldung is free (main and secondary residence), and the registration confirmation (Meldebestätigung) is issued free of charge.
+citations: ['anmeldung_hauptwohnung.md', 'anmeldung_nebenwohnung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[6/40] h06   coverage: full
+Q: Is there a fee for the Anmeldung?
+--------------------------------------------------------------------------------
+No. There is no fee for registering a main/sole residence or a secondary residence in Berlin [anmeldung_hauptwohnung.md] [anmeldung_nebenwohnung.md].
+--------------------------------------------------------------------------------
+EXPECTED: No: the Anmeldung is free (main and secondary residence), and the registration confirmation (Meldebestätigung) is issued free of charge.
+RETRIEVED TOP-6:
+   1. final=0.7640 semantic=0.5504 bm25=0.6665 | anmeldung_nebenwohnung.md (chunk 7)
+   2. final=0.7622 semantic=0.5908 bm25=0.5729 | anmeldung_hauptwohnung.md (chunk 18)
+   3. final=0.6931 semantic=0.5919 bm25=0.5218 | anmeldung_hauptwohnung_leicht.md (chunk 9)
+   4. final=0.0297 semantic=0.5515 bm25=0.1751 | aufenthv_de_47.txt (chunk 3)
+   5. final=0.0140 semantic=0.4976 bm25=0.4436 | anmeldung_hauptwohnung.md (chunk 9)
+   6. final=0.0123 semantic=0.5130 bm25=0.3045 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_hauptwohnung_leicht.md, anmeldung_nebenwohnung.md, bmg_de_24.txt, bmg_en_24.txt)
+
+[heldout.json] EXPECTED ANSWER: You can request a registration certificate (Meldebescheinigung) from the registration authority, in writing or electronically (giving name, given names, date of birth, current address); the electronic one is free. If you registered online, the digital confirmation is in your BundID account. The Berlin replacement procedure (where, appointment, paper fee) is not covered.
+citations: ['bmg_de_18.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[7/40] h07   coverage: partial
+Q: i lost my meldebescheinigung, how do i get a new one
+--------------------------------------------------------------------------------
+You can apply to the registration authority (Meldebehörde) for a new Meldebescheinigung. It may be issued in writing or electronically. You must provide your surname, first name(s), date of birth, and the address of your current main or sole residence [bmg_de_18.txt]. An electronic Meldebescheinigung is free of charge [bmg_de_18.txt].
+--------------------------------------------------------------------------------
+EXPECTED: You can request a registration certificate (Meldebescheinigung) from the registration authority, in writing or electronically (giving name, given names, date of birth, current address); the electronic one is free. If you registered online, the digital confirmation is in your BundID account. The Berlin replacement procedure (where, appointment, paper fee) is not covered.
+RETRIEVED TOP-6:
+   1. final=0.0684 semantic=0.4558 bm25=0.2533 | anmeldung_hauptwohnung.md (chunk 5)
+   2. final=0.0608 semantic=0.4518 bm25=0.6087 | bmg_de_18.txt (chunk 0)
+   3. final=0.0340 semantic=0.5028 bm25=0.4139 | anmeldung_hauptwohnung_leicht.md (chunk 3)
+   4. final=0.0310 semantic=0.4311 bm25=0.5644 | bmg_de_18.txt (chunk 1)
+   5. final=0.0155 semantic=0.4040 bm25=0.7430 | anmeldung_nebenwohnung.md (chunk 9)
+   6. final=0.0112 semantic=0.3795 bm25=0.7642 | anmeldung_hauptwohnung_leicht.md (chunk 11)
+CORRECT SOURCE FOUND: yes (wanted: bmg_de_18.txt, bmg_en_18.txt, anmeldung_hauptwohnung.md)
+
+[heldout.json] EXPECTED ANSWER: Yes: if you move out and do not move into another residence in Germany, you must deregister within two weeks of moving out (at the earliest one week before). When moving abroad you can deregister in writing or electronically; you get a free confirmation. Not deregistering or doing it late can be fined up to 1,000 EUR.
+citations: ['bmg_en_17.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[8/40] h08   coverage: full
+Q: Do I need to deregister when I leave Germany for good?
+--------------------------------------------------------------------------------
+Yes. If you move out of your residence and do not move into another residence in Germany, you must deregister with the registration authority within two weeks after moving out. You may deregister no earlier than one week before moving out [bmg_en_17.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Yes: if you move out and do not move into another residence in Germany, you must deregister within two weeks of moving out (at the earliest one week before). When moving abroad you can deregister in writing or electronically; you get a free confirmation. Not deregistering or doing it late can be fined up to 1,000 EUR.
+RETRIEVED TOP-6:
+   1. final=0.8926 semantic=0.5082 bm25=0.2382 | bmg_en_17.txt (chunk 0)
+   2. final=0.7528 semantic=0.4926 bm25=0.2667 | bmg_en_27.txt (chunk 2)
+   3. final=0.5510 semantic=0.4849 bm25=0.3202 | bmg_de_17.txt (chunk 0)
+   4. final=0.2795 semantic=0.4488 bm25=0.2533 | bmg_en_21.txt (chunk 1)
+   5. final=0.2111 semantic=0.4382 bm25=0.2100 | bmg_en_17.txt (chunk 1)
+   6. final=0.0217 semantic=0.4495 bm25=0.1838 | bmg_en_27.txt (chunk 0)
+CORRECT SOURCE FOUND: yes (wanted: bmg_de_17.txt, bmg_en_17.txt, bmg_de_23.txt, bmg_en_23.txt, bmg_de_24.txt, bmg_en_24.txt, bmg_de_54.txt, bmg_en_54.txt)
+
+[heldout.json] EXPECTED ANSWER: No, not with a passport. Online registration needs: 18+, German or EU citizenship, a move within Germany, BundID, a German ID card or EU eID card with activated online function and PIN, and a card reader or smartphone app. Not possible with an eAT. Others register in person at a Bürgeramt with passport (plus eAT). A secondary residence only in person.
+citations: ['anmeldung_hauptwohnung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[9/40] h09   coverage: full
+Q: Can I do the Anmeldung online with my passport?
+--------------------------------------------------------------------------------
+No. For online Anmeldung, you need a valid German identity card or EU citizen eID card with the online identification function activated and your PIN; a passport is not listed as sufficient. Passports can instead be used for Anmeldung in person at the Bürgeramt [anmeldung_hauptwohnung.md].
+--------------------------------------------------------------------------------
+EXPECTED: No, not with a passport. Online registration needs: 18+, German or EU citizenship, a move within Germany, BundID, a German ID card or EU eID card with activated online function and PIN, and a card reader or smartphone app. Not possible with an eAT. Others register in person at a Bürgeramt with passport (plus eAT). A secondary residence only in person.
+RETRIEVED TOP-6:
+   1. final=0.4697 semantic=0.6113 bm25=0.8097 | anmeldung_hauptwohnung.md (chunk 12)
+   2. final=0.2309 semantic=0.5861 bm25=0.4915 | anmeldung_hauptwohnung_leicht.md (chunk 2)
+   3. final=0.2088 semantic=0.6010 bm25=0.6148 | anmeldung_hauptwohnung.md (chunk 10)
+   4. final=0.0965 semantic=0.5918 bm25=0.7914 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+   5. final=0.0830 semantic=0.5664 bm25=0.5161 | anmeldung_nebenwohnung.md (chunk 4)
+   6. final=0.0048 semantic=0.5024 bm25=0.4108 | lea_termine.md (chunk 1)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_hauptwohnung_leicht.md, anmeldung_nebenwohnung.md)
+
+[heldout.json] EXPECTED ANSWER: Act before the visa expires: apply online via the Service-Portal (ideally 8 weeks before expiry) or request an appointment through the LEA contact form. If you apply/request while the visa is valid, it is treated as continuing (with its conditions, so you can keep studying/working) until the appointment/decision; the request plus the old title serves as proof, but you must attend; travel abroad only within the validity of the last title. A Fiktionsbescheinigung (13 EUR) certifies this. Applying only after expiry gives no automatic continuation.
+citations: ['lea_studium.md', 'lea_termine.md', 'lea_visum_national.md'] | citation_errors: [] | blocked: None
+================================================================================
+[10/40] h10   coverage: full
+Q: my student visa runs out next month and i still have no LEA appointment, what now?
+--------------------------------------------------------------------------------
+Submit the designated online application for issuance or extension of your residence permit for study now. The LEA recommends applying about eight weeks before your current visa or residence permit expires, but personal attendance is generally only possible with an appointment [lea_studium.md].
+
+If you hold a longer-term national D visa, another residence title cannot be issued earlier than six weeks before the visa expires, so with one month remaining you are within that period [lea_visum_national.md]. If your intended stay does not extend beyond the visa’s expiry, no application or LEA visit is required [lea_visum_national.md].
+
+Travel abroad is possible only while your most recently issued residence title remains valid [lea_termine.md]. The sources do not cover your residence status if the visa expires while the online application is pending or when an appointment will be assigned.
+--------------------------------------------------------------------------------
+EXPECTED: Act before the visa expires: apply online via the Service-Portal (ideally 8 weeks before expiry) or request an appointment through the LEA contact form. If you apply/request while the visa is valid, it is treated as continuing (with its conditions, so you can keep studying/working) until the appointment/decision; the request plus the old title serves as proof, but you must attend; travel abroad only within the validity of the last title. A Fiktionsbescheinigung (13 EUR) certifies this. Applying only after expiry gives no automatic continuation.
+RETRIEVED TOP-6:
+   1. final=0.1644 semantic=0.4606 bm25=0.6823 | lea_termine.md (chunk 4)
+   2. final=0.1105 semantic=0.5166 bm25=0.3037 | lea_studium.md (chunk 2)
+   3. final=0.1087 semantic=0.5134 bm25=0.3329 | lea_studium.md (chunk 1)
+   4. final=0.0982 semantic=0.4172 bm25=0.6520 | lea_termine.md (chunk 1)
+   5. final=0.0142 semantic=0.3742 bm25=0.5016 | lea_visum_national.md (chunk 1)
+   6. final=0.0079 semantic=0.4362 bm25=0.3197 | visum_studium.md (chunk 4)
+CORRECT SOURCE FOUND: yes (wanted: lea_termine.md, lea_studium.md, lea_visum_national.md, aufenthg_de_81.txt, aufenthg_en_81.txt, vab_a81.txt)
+
+[heldout.json] EXPECTED ANSWER: Apply online via the Service-Portal, ideally 8 weeks before the current permit expires (extension at the earliest 8 weeks before; the appointment ideally 4-6 weeks before expiry). Apply or request the appointment before expiry: the permit then counts as valid until the decision/appointment.
+citations: ['lea_studium.md'] | citation_errors: [] | blocked: None
+================================================================================
+[11/40] h11   coverage: full
+Q: When should I submit my application to extend my student residence permit?
+--------------------------------------------------------------------------------
+You should submit the online application preferably 8 weeks before your current residence title (visa or residence permit) expires [lea_studium.md].
+--------------------------------------------------------------------------------
+EXPECTED: Apply online via the Service-Portal, ideally 8 weeks before the current permit expires (extension at the earliest 8 weeks before; the appointment ideally 4-6 weeks before expiry). Apply or request the appointment before expiry: the permit then counts as valid until the decision/appointment.
+RETRIEVED TOP-6:
+   1. final=0.9557 semantic=0.5337 bm25=0.9395 | lea_studium.md (chunk 1)
+   2. final=0.5840 semantic=0.4381 bm25=0.3888 | aufenthg_en_16b.txt (chunk 3)
+   3. final=0.5814 semantic=0.4695 bm25=0.3619 | lea_aufenthaltserlaubnis_studium.md (chunk 2)
+   4. final=0.4662 semantic=0.4390 bm25=0.3584 | vab_a81.txt (chunk 25)
+   5. final=0.4076 semantic=0.4042 bm25=0.5120 | vab_a16b.txt (chunk 55)
+   6. final=0.3062 semantic=0.4346 bm25=0.4700 | aufenthg_en_16b.txt (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, lea_termine.md, aufenthg_de_81.txt, aufenthg_en_81.txt, vab_a81.txt)
+
+[heldout.json] EXPECTED ANSWER: Yes, in principle: under the Berlin VAB a change of study program must be allowed if, looking at the whole study history, you study properly (also between university types). A mere shift of focus is always allowed (programs identical up to the switch, semesters largely credited, or one bridging semester). What matters is finishing in reasonable time (average study length plus 3 semesters; beyond that a study prognosis). Quitting without a degree ends the permit. Whether you must notify the office is not stated.
+citations: ['aufenthg_de_16b.txt', 'vab_a16b.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[12/40] h12   coverage: full
+Q: Can I change my study program and keep my residence permit?
+--------------------------------------------------------------------------------
+Yes, a change of study program must be permitted if, considering your studies as a whole up to that point, they are deemed to have been pursued properly. This also applies to changing between different types of higher education institutions [vab_a16b.txt].
+
+Your residence permit is extended if the purpose of your stay has not yet been achieved and can still be achieved within a reasonable period [aufenthg_de_16b.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Yes, in principle: under the Berlin VAB a change of study program must be allowed if, looking at the whole study history, you study properly (also between university types). A mere shift of focus is always allowed (programs identical up to the switch, semesters largely credited, or one bridging semester). What matters is finishing in reasonable time (average study length plus 3 semesters; beyond that a study prognosis). Quitting without a degree ends the permit. Whether you must notify the office is not stated.
+RETRIEVED TOP-6:
+   1. final=0.9527 semantic=0.5476 bm25=1.0000 | vab_a16b.txt (chunk 78)
+   2. final=0.8326 semantic=0.5208 bm25=0.4157 | vab_a16b.txt (chunk 80)
+   3. final=0.2946 semantic=0.4682 bm25=0.3427 | lea_studium.md (chunk 2)
+   4. final=0.2794 semantic=0.4477 bm25=0.2529 | aufenthg_en_16b.txt (chunk 9)
+   5. final=0.2773 semantic=0.4630 bm25=0.2766 | aufenthg_de_16b.txt (chunk 2)
+   6. final=0.2671 semantic=0.4465 bm25=0.3244 | lea_aufenthaltserlaubnis_studium.md (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: vab_a16b.txt)
+
+[heldout.json] EXPECTED ANSWER: As a rule 2 years when first issued and on extension (normally not less than 1 year); if the course is shorter than 2 years, only for its length; at least 2 years for EU/multilateral mobility or university-agreement students.
+citations: ['aufenthg_de_16b.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[13/40] h13   coverage: full
+Q: How long is a student residence permit valid when it is first issued?
+--------------------------------------------------------------------------------
+When first issued, a student residence permit is generally valid for two years and should not be valid for less than one year. If the course of study lasts less than two years, the permit is issued only for the duration of the course. For participants in certain EU or multilateral mobility programmes, or those covered by an agreement between two or more higher education institutions, it is valid for at least two years [aufenthg_de_16b.txt].
+--------------------------------------------------------------------------------
+EXPECTED: As a rule 2 years when first issued and on extension (normally not less than 1 year); if the course is shorter than 2 years, only for its length; at least 2 years for EU/multilateral mobility or university-agreement students.
+RETRIEVED TOP-6:
+   1. final=0.9451 semantic=0.5861 bm25=0.6288 | aufenthg_en_16b.txt (chunk 2)
+   2. final=0.9329 semantic=0.4919 bm25=0.3756 | vab_a20.txt (chunk 2)
+   3. final=0.7331 semantic=0.5960 bm25=0.3335 | lea_aufenthaltserlaubnis_studium.md (chunk 2)
+   4. final=0.6796 semantic=0.5189 bm25=0.4286 | vab_a16b.txt (chunk 43)
+   5. final=0.6604 semantic=0.5267 bm25=0.1936 | vab_a16b.txt (chunk 46)
+   6. final=0.6064 semantic=0.5340 bm25=0.3308 | aufenthg_de_16b.txt (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: aufenthg_de_16b.txt, aufenthg_en_16b.txt, lea_aufenthaltserlaubnis_studium.md, vab_a16b.txt)
+
+[heldout.json] EXPECTED ANSWER: If the permit was still valid when you requested the appointment, it counts as continuing (with its work/study conditions) until the appointment; the appointment request plus the old permit serves as proof; you must attend; travel only within the last permit's validity. Legally, a timely application keeps the permit in force (§ 81(4)) and a Fiktionsbescheinigung is issued (§ 81(5)), fee 13 EUR. Does not apply if the permit had already expired at the request.
+citations: ['lea_termine.md', 'vab_a16b.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[14/40] h14   coverage: full
+Q: What document do I get if my permit expires before my appointment at the immigration office?
+--------------------------------------------------------------------------------
+If your expired permit is a study residence permit under § 16b, you receive an appointment together with a **Fiktionsbescheinigung** [vab_a16b.txt]. More generally, your contact-form appointment request, together with your previous residence permit, serves as proof of your lawful stay until the reserved appointment [lea_termine.md].
+--------------------------------------------------------------------------------
+EXPECTED: If the permit was still valid when you requested the appointment, it counts as continuing (with its work/study conditions) until the appointment; the appointment request plus the old permit serves as proof; you must attend; travel only within the last permit's validity. Legally, a timely application keeps the permit in force (§ 81(4)) and a Fiktionsbescheinigung is issued (§ 81(5)), fee 13 EUR. Does not apply if the permit had already expired at the request.
+RETRIEVED TOP-6:
+   1. final=0.6886 semantic=0.4351 bm25=0.5821 | lea_termine.md (chunk 4)
+   2. final=0.5081 semantic=0.4264 bm25=0.6155 | lea_studium.md (chunk 1)
+   3. final=0.4081 semantic=0.4940 bm25=0.6002 | lea_termine.md (chunk 3)
+   4. final=0.2859 semantic=0.4029 bm25=0.6618 | vab_a16b.txt (chunk 34)
+   5. final=0.2821 semantic=0.4216 bm25=0.3042 | lea_erloeschen.md (chunk 5)
+   6. final=0.1945 semantic=0.4644 bm25=0.6827 | lea_studium.md (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: lea_termine.md, aufenthg_de_81.txt, aufenthg_en_81.txt, vab_a81.txt)
+
+[heldout.json] EXPECTED ANSWER: Up to 18 months: after successfully finishing your degree you are entitled to a residence permit to look for a job matching your qualification; not extendable; subsistence must be secured; any work incl. self-employment allowed meanwhile. The 18 months run from graduation (usually the last exam). Apply right after the degree (not if you first took a permit for another purpose).
+citations: ['aufenthg_de_20.txt', 'aufenthg_en_20.txt', 'lea_studium.md'] | citation_errors: [] | blocked: None
+================================================================================
+[15/40] h15   coverage: full
+Q: I finished my master's. How long can I stay in Germany to look for a job?
+--------------------------------------------------------------------------------
+If you successfully completed your master’s in Germany while holding a residence permit under section 16b or 16c, you are granted a residence permit to look for a job [aufenthg_en_20.txt]. It is issued for up to 18 months, provided your livelihood is secured [aufenthg_de_20.txt]. During this job-search period, any employment or self-employment is permitted [lea_studium.md].
+--------------------------------------------------------------------------------
+EXPECTED: Up to 18 months: after successfully finishing your degree you are entitled to a residence permit to look for a job matching your qualification; not extendable; subsistence must be secured; any work incl. self-employment allowed meanwhile. The 18 months run from graduation (usually the last exam). Apply right after the degree (not if you first took a permit for another purpose).
+RETRIEVED TOP-6:
+   1. final=0.6838 semantic=0.5366 bm25=0.2339 | aufenthg_de_20.txt (chunk 2)
+   2. final=0.6810 semantic=0.5265 bm25=0.2733 | vab_a20.txt (chunk 3)
+   3. final=0.4178 semantic=0.5802 bm25=0.3096 | lea_studium.md (chunk 8)
+   4. final=0.3306 semantic=0.5717 bm25=0.1987 | lea_studium.md (chunk 7)
+   5. final=0.3276 semantic=0.5175 bm25=0.2292 | vab_a20.txt (chunk 0)
+   6. final=0.0637 semantic=0.5034 bm25=0.6276 | aufenthg_en_20.txt (chunk 0)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, aufenthg_de_20.txt, aufenthg_en_20.txt, vab_a20.txt, vab_a16b.txt)
+
+[heldout.json] EXPECTED ANSWER: No, not by default: a residence permit expires once you have been out of Germany for 6 months, so 8 months would end it. A longer period can be allowed only if you apply to the immigration office before leaving (granted if the stay abroad serves Germany's interests, e.g. guest semesters abroad).
+citations: ['lea_erloeschen.md', 'lea_termine.md'] | citation_errors: [] | blocked: None
+================================================================================
+[16/40] h16   coverage: full
+Q: If I go back home for 8 months, is my German residence permit still valid?
+--------------------------------------------------------------------------------
+It depends on the type of residence permit:
+
+- **Settlement permit (Niederlassungserlaubnis):** It generally expires six months after departure, so it would not remain valid for an eight-month absence. A 12-month period applies if you are at least 60 and have lawfully lived in Germany for at least 15 years [lea_erloeschen.md].
+- **EU Blue Card:** It expires 12 months after departure, so an eight-month absence alone would not exceed that period [lea_erloeschen.md].
+- **Residence permit where you leave to begin school or university education abroad:** It becomes invalid upon departure, regardless of any return to Germany within six months [lea_erloeschen.md].
+
+In all cases, travel abroad is possible only while the residence title most recently issued to you remains valid [lea_termine.md]. The sources do not cover the effect of an eight-month absence on other types of temporary residence permits.
+--------------------------------------------------------------------------------
+EXPECTED: No, not by default: a residence permit expires once you have been out of Germany for 6 months, so 8 months would end it. A longer period can be allowed only if you apply to the immigration office before leaving (granted if the stay abroad serves Germany's interests, e.g. guest semesters abroad).
+RETRIEVED TOP-6:
+   1. final=0.3735 semantic=0.5505 bm25=0.1651 | lea_erloeschen.md (chunk 4)
+   2. final=0.3158 semantic=0.5749 bm25=0.2596 | lea_erloeschen.md (chunk 3)
+   3. final=0.1029 semantic=0.5049 bm25=0.2908 | lea_termine.md (chunk 3)
+   4. final=0.0943 semantic=0.5327 bm25=0.3605 | vab_a81.txt (chunk 29)
+   5. final=0.0860 semantic=0.5021 bm25=0.3046 | aufenthg_en_16b.txt (chunk 2)
+   6. final=0.0327 semantic=0.4571 bm25=0.4711 | lea_termine.md (chunk 4)
+CORRECT SOURCE FOUND: yes (wanted: lea_erloeschen.md)
+
+[heldout.json] EXPECTED ANSWER: No: US citizens can enter Germany visa-free for study, even for stays over 90 days, and get the residence permit in Germany; they must apply for it within 90 days of entry.
+citations: ['visum_studium.md'] | citation_errors: [] | blocked: None
+================================================================================
+[17/40] h17   coverage: full
+Q: I'm American. Do I need a visa to come to Germany to study?
+--------------------------------------------------------------------------------
+No. As a United States citizen, you do not need a visa to come to Germany to study [visum_studium.md].
+--------------------------------------------------------------------------------
+EXPECTED: No: US citizens can enter Germany visa-free for study, even for stays over 90 days, and get the residence permit in Germany; they must apply for it within 90 days of entry.
+RETRIEVED TOP-6:
+   1. final=0.6491 semantic=0.4465 bm25=0.5228 | vab_a16b.txt (chunk 110)
+   2. final=0.4331 semantic=0.6335 bm25=0.7843 | visum_studium.md (chunk 5)
+   3. final=0.3416 semantic=0.5372 bm25=0.4993 | visum_studium.md (chunk 2)
+   4. final=0.0933 semantic=0.4340 bm25=0.4520 | lea_aufenthaltserlaubnis_studium.md (chunk 9)
+   5. final=0.0694 semantic=0.3882 bm25=0.5835 | lea_visum_national.md (chunk 0)
+   6. final=0.0679 semantic=0.4835 bm25=0.4983 | lea_studium.md (chunk 9)
+CORRECT SOURCE FOUND: yes (wanted: visum_studium.md, aufenthv_de_41.txt, vab_a81.txt)
+
+[heldout.json] EXPECTED ANSWER: Up to 140 full working days per calendar year (or 280 half days). A day of up to 4 hours counts as a half day; or a flat 2.5 days per week (in the lecture period only at most 20 h/week). Student jobs at the university and mandatory internships do not count. Same on a one-year student visa.
+citations: ['lea_studium.md'] | citation_errors: [] | blocked: None
+================================================================================
+[18/40] h18   coverage: full
+Q: how many days can i work per year on a student permit?
+--------------------------------------------------------------------------------
+You can work up to 140 full working days per calendar year on a student residence permit. Student jobs are not counted toward this limit [lea_studium.md].
+--------------------------------------------------------------------------------
+EXPECTED: Up to 140 full working days per calendar year (or 280 half days). A day of up to 4 hours counts as a half day; or a flat 2.5 days per week (in the lecture period only at most 20 h/week). Student jobs at the university and mandatory internships do not count. Same on a one-year student visa.
+RETRIEVED TOP-6:
+   1. final=0.9904 semantic=0.5296 bm25=0.7132 | aufenthg_de_16b.txt (chunk 3)
+   2. final=0.9811 semantic=0.5613 bm25=0.8785 | lea_aufenthaltserlaubnis_studium.md (chunk 3)
+   3. final=0.9796 semantic=0.4669 bm25=0.6281 | vab_a16b.txt (chunk 75)
+   4. final=0.9604 semantic=0.5442 bm25=0.6558 | aufenthg_en_16b.txt (chunk 4)
+   5. final=0.9129 semantic=0.5682 bm25=0.5960 | lea_studium.md (chunk 3)
+   6. final=0.8644 semantic=0.5132 bm25=0.7944 | lea_termine.md (chunk 6)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, aufenthg_de_16b.txt, aufenthg_en_16b.txt, lea_aufenthaltserlaubnis_studium.md, vab_a16b.txt, lea_visum_national.md, lea_termine.md)
+
+[heldout.json] EXPECTED ANSWER: No: a day of up to 4 hours counts as half a working day; only more than 4 hours counts as a full day. Alternatively a week can be counted as a flat 2.5 days (in the lecture period only at most 20 h/week).
+citations: ['aufenthg_en_16b.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[19/40] h19   coverage: full
+Q: Does a working day of 3 hours count as a full day for my 140 days?
+--------------------------------------------------------------------------------
+No. A 3-hour working day may be counted as half a working day because it does not exceed four hours. The calculation must use the method most favourable to you; depending on the calendar week, employment can alternatively be counted under the weekly method [aufenthg_en_16b.txt].
+--------------------------------------------------------------------------------
+EXPECTED: No: a day of up to 4 hours counts as half a working day; only more than 4 hours counts as a full day. Alternatively a week can be counted as a flat 2.5 days (in the lecture period only at most 20 h/week).
+RETRIEVED TOP-6:
+   1. final=0.7546 semantic=0.4087 bm25=0.5719 | lea_aufenthaltserlaubnis_studium.md (chunk 3)
+   2. final=0.7515 semantic=0.4459 bm25=0.7789 | aufenthg_en_16b.txt (chunk 4)
+   3. final=0.6348 semantic=0.3696 bm25=0.4407 | aufenthg_de_16b.txt (chunk 3)
+   4. final=0.5908 semantic=0.4898 bm25=0.3787 | vab_a16b.txt (chunk 62)
+   5. final=0.5331 semantic=0.4215 bm25=0.3168 | lea_studium.md (chunk 3)
+   6. final=0.3336 semantic=0.4586 bm25=0.4084 | aufenthg_en_16b.txt (chunk 5)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, aufenthg_de_16b.txt, aufenthg_en_16b.txt, lea_aufenthaltserlaubnis_studium.md, vab_a16b.txt)
+
+[heldout.json] EXPECTED ANSWER: Yes: work as a research/student assistant (wissenschaftliche Hilfskraft) at a university or research institution is a student side job (studentische Nebentätigkeit), allowed without time limit and not counted toward the 140 days. Studentenwerk jobs unrelated to studies (e.g. cafeteria) do count.
+citations: ['aufenthg_en_16b.txt', 'lea_studium.md', 'vab_a16b.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[20/40] h20   coverage: full
+Q: Can I work as a research assistant at my university without a day limit?
+--------------------------------------------------------------------------------
+Yes. If the research-assistant position at your university qualifies as a student job—for example, work as a scientific assistant at a university or scientific institution—it is allowed without a time limit and does not count toward the 140-working-day annual limit [vab_a16b.txt] [lea_studium.md] [aufenthg_en_16b.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Yes: work as a research/student assistant (wissenschaftliche Hilfskraft) at a university or research institution is a student side job (studentische Nebentätigkeit), allowed without time limit and not counted toward the 140 days. Studentenwerk jobs unrelated to studies (e.g. cafeteria) do count.
+RETRIEVED TOP-6:
+   1. final=0.1587 semantic=0.3819 bm25=0.4895 | vab_a16b.txt (chunk 68)
+   2. final=0.0344 semantic=0.4240 bm25=0.3497 | vab_a16b.txt (chunk 70)
+   3. final=0.0325 semantic=0.4665 bm25=0.8495 | lea_studium.md (chunk 5)
+   4. final=0.0281 semantic=0.3304 bm25=0.3737 | aufenthg_de_16b.txt (chunk 3)
+   5. final=0.0258 semantic=0.4263 bm25=0.3139 | lea_studium.md (chunk 4)
+   6. final=0.0119 semantic=0.3744 bm25=0.4432 | aufenthg_en_16b.txt (chunk 4)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, vab_a16b.txt, aufenthg_de_16b.txt, aufenthg_en_16b.txt, lea_aufenthaltserlaubnis_studium.md)
+
+[heldout.json] EXPECTED ANSWER: Yes: a voluntary (or merely recommended) internship counts as ordinary employment and is only allowed within the 140 full working days per calendar year (or with LEA permission), paid or not. Only mandatory internships required by the study/exam regulations (Pflichtpraktika) are allowed without limit and do not count. The answer should keep the two cases apart.
+citations: ['vab_a16b.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[21/40] h21   coverage: full
+Q: Does a voluntary internship count against my working days?
+--------------------------------------------------------------------------------
+Yes. A voluntary internship is generally treated as employment requiring approval and therefore counts toward the 140-working-day limit. By contrast, a mandatory internship that is a prescribed part of your studies or demonstrably necessary to achieve the educational objective does not count toward that limit [vab_a16b.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Yes: a voluntary (or merely recommended) internship counts as ordinary employment and is only allowed within the 140 full working days per calendar year (or with LEA permission), paid or not. Only mandatory internships required by the study/exam regulations (Pflichtpraktika) are allowed without limit and do not count. The answer should keep the two cases apart.
+RETRIEVED TOP-6:
+   1. final=0.6391 semantic=0.4662 bm25=0.1549 | vab_a16b.txt (chunk 71)
+   2. final=0.2420 semantic=0.4684 bm25=0.4072 | vab_a16b.txt (chunk 72)
+   3. final=0.0342 semantic=0.3953 bm25=0.6000 | aufenthg_en_16b.txt (chunk 4)
+   4. final=0.0155 semantic=0.4083 bm25=0.3762 | aufenthg_en_16b.txt (chunk 5)
+   5. final=0.0155 semantic=0.3910 bm25=0.2200 | lea_aufenthaltserlaubnis_studium.md (chunk 3)
+   6. final=0.0112 semantic=0.4021 bm25=0.2128 | lea_studium.md (chunk 3)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, vab_a16b.txt, aufenthg_de_16b.txt, aufenthg_en_16b.txt)
+
+[heldout.json] EXPECTED ANSWER: Yes: with a § 16b student permit issued by the LEA, self-employment incl. freelancing is allowed as a side activity (note 'Selbstständige Tätigkeit erlaubt'), as long as studying stays the main purpose and progress is not at risk. Self-employment also triggers the need for German health insurance for EU/agreement-country students (TK).
+citations: ['lea_studium.md'] | citation_errors: [] | blocked: None
+================================================================================
+[22/40] h22   coverage: full
+Q: Can I work as a freelancer while studying?
+--------------------------------------------------------------------------------
+Yes. A residence permit for study issued by the Berlin State Office for Immigration allows self-employed work, including freelance work, as a secondary occupation. Your studies must remain the primary focus, and the freelance work must not jeopardize your academic progress [lea_studium.md].
+--------------------------------------------------------------------------------
+EXPECTED: Yes: with a § 16b student permit issued by the LEA, self-employment incl. freelancing is allowed as a side activity (note 'Selbstständige Tätigkeit erlaubt'), as long as studying stays the main purpose and progress is not at risk. Self-employment also triggers the need for German health insurance for EU/agreement-country students (TK).
+RETRIEVED TOP-6:
+   1. final=0.3244 semantic=0.4478 bm25=0.5248 | lea_studium.md (chunk 6)
+   2. final=0.1610 semantic=0.4310 bm25=0.2442 | vab_a16b.txt (chunk 74)
+   3. final=0.0945 semantic=0.3971 bm25=0.4279 | vab_a16b.txt (chunk 75)
+   4. final=0.0674 semantic=0.3883 bm25=0.3192 | lea_studium.md (chunk 3)
+   5. final=0.0075 semantic=0.3565 bm25=0.2860 | lea_termine.md (chunk 6)
+   6. final=0.0071 semantic=0.3509 bm25=0.3423 | lea_aufenthaltserlaubnis_studium.md (chunk 3)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, vab_a16b.txt, tk_studenten_ausland.md)
+
+[heldout.json] EXPECTED ANSWER: Depends on the permit: (1) study-preparatory language course after admission (§ 16b(1)): the same 140 full days per year; (2) preparatory course without admission (§ 16b(5) no. 2): statute applies the 140-day rule accordingly (VAB says only during language-school holidays); (3) a language course not preparing for study (§ 16f): employment up to 20 hours per week, no self-employment.
+citations: ['aufenthg_de_16f.txt', 'vab_a16b.txt', 'vab_a16f.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[23/40] h23   coverage: full
+Q: Can I work during the language course before my studies start?
+--------------------------------------------------------------------------------
+It depends on the type of language-course residence permit:
+
+- For a **study-preparatory language course without university admission** under § 16b, you may work only during the language school’s holiday periods—not during university semester breaks [vab_a16b.txt].
+- For a **language-course residence permit under § 16f**, you may work up to 20 hours per week [aufenthg_de_16f.txt]. Self-employment is not permitted under this rule [vab_a16f.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Depends on the permit: (1) study-preparatory language course after admission (§ 16b(1)): the same 140 full days per year; (2) preparatory course without admission (§ 16b(5) no. 2): statute applies the 140-day rule accordingly (VAB says only during language-school holidays); (3) a language course not preparing for study (§ 16f): employment up to 20 hours per week, no self-employment.
+RETRIEVED TOP-6:
+   1. final=0.8216 semantic=0.5029 bm25=0.4897 | lea_aufenthaltserlaubnis_studium.md (chunk 7)
+   2. final=0.6399 semantic=0.4753 bm25=0.2794 | vab_a16b.txt (chunk 36)
+   3. final=0.5521 semantic=0.5075 bm25=0.3960 | vab_a16b.txt (chunk 97)
+   4. final=0.4989 semantic=0.4721 bm25=0.6166 | vab_a16f.txt (chunk 27)
+   5. final=0.4910 semantic=0.4398 bm25=0.4091 | aufenthg_de_16b.txt (chunk 7)
+   6. final=0.3086 semantic=0.4257 bm25=0.4322 | aufenthg_de_16f.txt (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, aufenthg_de_16b.txt, aufenthg_en_16b.txt, vab_a16b.txt, aufenthg_de_16f.txt, aufenthg_en_16f.txt, vab_a16f.txt)
+
+[heldout.json] EXPECTED ANSWER: Generally no: compulsory student insurance (low student contribution) lasts at most until age 30; beyond that only if the type of training or family/personal reasons justify it (e.g. second educational route). Otherwise a 31-year-old needs other cover (voluntary statutory or private meeting the permit requirements).
+citations: ['gkv_versicherte.md', 'sgb_de_5.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[24/40] h24   coverage: full
+Q: I'm 31 and starting my bachelor's. can i still get the cheap student health insurance?
+--------------------------------------------------------------------------------
+Possibly, but not under the ordinary age rule. The low student contribution—stated as €87.38 for health insurance plus the insurer-specific additional contribution—normally applies only up to age 30 [gkv_versicherte.md]. After turning 30, you are only subject to compulsory student insurance if the type of education or family or personal reasons justify exceeding the age limit; one listed example is obtaining admission qualifications through a second-chance education institution [sgb_de_5.txt].
+
+The sources do not cover whether starting your bachelor’s at 31, by itself, qualifies for an exception or what contribution applies if an exception is accepted.
+--------------------------------------------------------------------------------
+EXPECTED: Generally no: compulsory student insurance (low student contribution) lasts at most until age 30; beyond that only if the type of training or family/personal reasons justify it (e.g. second educational route). Otherwise a 31-year-old needs other cover (voluntary statutory or private meeting the permit requirements).
+RETRIEVED TOP-6:
+   1. final=0.0724 semantic=0.4487 bm25=0.4712 | sgb_de_5.txt (chunk 4)
+   2. final=0.0474 semantic=0.4797 bm25=0.5779 | gkv_versicherte.md (chunk 17)
+   3. final=0.0294 semantic=0.3884 bm25=0.4134 | lea_krankenversicherung.md (chunk 2)
+   4. final=0.0217 semantic=0.3523 bm25=0.6049 | lea_krankenversicherung.md (chunk 4)
+   5. final=0.0132 semantic=0.3524 bm25=0.6593 | sgb_de_9.txt (chunk 0)
+   6. final=0.0101 semantic=0.3199 bm25=0.4479 | sgb_de_199a.txt (chunk 0)
+CORRECT SOURCE FOUND: yes (wanted: sgb_de_5.txt, gkv_versicherte.md)
+
+[heldout.json] EXPECTED ANSWER: Compulsorily insured students pay a particularly low contribution of currently 87.38 EUR for health insurance plus the insurer's own additional contribution (Zusatzbeitrag), which varies. The corpus gives no Zusatzbeitrag amount, no long-term-care figure and no total monthly amount; the rate applies only to students compulsorily insured up to 30.
+citations: ['gkv_versicherte.md'] | citation_errors: [] | blocked: None
+================================================================================
+[25/40] h25   coverage: partial
+Q: How much does student health insurance cost per month?
+--------------------------------------------------------------------------------
+The student contribution to statutory health insurance is currently €87.38 per month, plus an additional contribution set by the individual health insurance fund [gkv_versicherte.md].
+--------------------------------------------------------------------------------
+EXPECTED: Compulsorily insured students pay a particularly low contribution of currently 87.38 EUR for health insurance plus the insurer's own additional contribution (Zusatzbeitrag), which varies. The corpus gives no Zusatzbeitrag amount, no long-term-care figure and no total monthly amount; the rate applies only to students compulsorily insured up to 30.
+RETRIEVED TOP-6:
+   1. final=0.7150 semantic=0.4779 bm25=0.6986 | gkv_versicherte.md (chunk 17)
+   2. final=0.1100 semantic=0.3171 bm25=0.5298 | gkv_versicherte.md (chunk 3)
+   3. final=0.0631 semantic=0.3972 bm25=0.8543 | lea_krankenversicherung.md (chunk 2)
+   4. final=0.0099 semantic=0.3336 bm25=0.3800 | lea_krankenversicherung.md (chunk 3)
+   5. final=0.0047 semantic=0.3726 bm25=0.2286 | sgb_de_5.txt (chunk 4)
+   6. final=0.0039 semantic=0.2878 bm25=0.5134 | sgb_de_9.txt (chunk 0)
+CORRECT SOURCE FOUND: yes (wanted: gkv_versicherte.md)
+
+[heldout.json] EXPECTED ANSWER: No German policy is needed while you only study: EU students are usually insured through their home country. For enrolment the university still needs an electronic notification from a German statutory insurer, which issues it after you upload both sides of your EHIC. German insurance becomes necessary if you take up employment or self-employment.
+citations: ['tk_studenten_ausland.md'] | citation_errors: [] | blocked: None
+================================================================================
+[26/40] h26   coverage: full
+Q: I'm from Spain and have an EHIC card. Do I need German health insurance to enroll?
+--------------------------------------------------------------------------------
+Generally, no. As a student from Spain with an EHIC, you are generally already insured through your home country. However, to enroll at a German university, the university needs an electronic status notification from a German statutory health insurance fund. You can ask the fund to send it and upload images of the front and back of your EHIC with the required details [tk_studenten_ausland.md].
+--------------------------------------------------------------------------------
+EXPECTED: No German policy is needed while you only study: EU students are usually insured through their home country. For enrolment the university still needs an electronic notification from a German statutory insurer, which issues it after you upload both sides of your EHIC. German insurance becomes necessary if you take up employment or self-employment.
+RETRIEVED TOP-6:
+   1. final=0.5218 semantic=0.5992 bm25=0.8982 | tk_studenten_ausland.md (chunk 3)
+   2. final=0.5126 semantic=0.6161 bm25=0.8076 | tk_studenten_ausland.md (chunk 1)
+   3. final=0.0216 semantic=0.4461 bm25=0.1910 | sgb_de_5.txt (chunk 29)
+   4. final=0.0113 semantic=0.5389 bm25=0.5096 | lea_krankenversicherung.md (chunk 1)
+   5. final=0.0088 semantic=0.4840 bm25=0.5854 | sgb_de_199a.txt (chunk 1)
+   6. final=0.0043 semantic=0.4480 bm25=0.1693 | sgb_de_5.txt (chunk 4)
+CORRECT SOURCE FOUND: yes (wanted: tk_studenten_ausland.md, sgb_de_199a.txt, sgb_de_5.txt)
+
+[heldout.json] EXPECTED ANSWER: No: travel health insurance only suffices for stays up to 12 months (e.g. exchange students) or for entry. For a 3-year degree you need German statutory insurance or equivalent private insurance (no larger exclusions, deductible max 1,200 EUR/year, no reimbursement cap, § 257(2a) SGB V, valid at least one year).
+citations: ['lea_krankenversicherung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[27/40] h27   coverage: full
+Q: Is travel health insurance enough for my residence permit if I study here for 3 years?
+--------------------------------------------------------------------------------
+No. For a three-year course of study, travel health insurance is not sufficient for your residence permit. It is accepted only for short stays of up to 12 months, such as for exchange students. You must provide proof of adequate health insurance; this can be German statutory or private health insurance. Private coverage must meet the stated requirements and be valid for at least one year [lea_krankenversicherung.md].
+--------------------------------------------------------------------------------
+EXPECTED: No: travel health insurance only suffices for stays up to 12 months (e.g. exchange students) or for entry. For a 3-year degree you need German statutory insurance or equivalent private insurance (no larger exclusions, deductible max 1,200 EUR/year, no reimbursement cap, § 257(2a) SGB V, valid at least one year).
+RETRIEVED TOP-6:
+   1. final=0.7368 semantic=0.5845 bm25=0.9617 | lea_krankenversicherung.md (chunk 1)
+   2. final=0.5929 semantic=0.6034 bm25=0.8413 | lea_krankenversicherung.md (chunk 4)
+   3. final=0.0799 semantic=0.4643 bm25=0.5000 | tk_studenten_ausland.md (chunk 3)
+   4. final=0.0384 semantic=0.4738 bm25=0.5409 | lea_aufenthaltserlaubnis_studium.md (chunk 2)
+   5. final=0.0280 semantic=0.4430 bm25=0.5455 | aufenthg_de_16b.txt (chunk 2)
+   6. final=0.0269 semantic=0.4318 bm25=0.4064 | lea_aufenthaltserlaubnis_studium.md (chunk 9)
+CORRECT SOURCE FOUND: yes (wanted: lea_krankenversicherung.md)
+
+[heldout.json] EXPECTED ANSWER: No contributions from the job itself: 500 EUR/month is below the 2026 marginal-employment limit of 603 EUR/month, and marginal employment is insurance-free in that job. You still need your own cover as a student (student, family or other). Family insurance allows income up to that limit.
+citations: ['sgb_de_7.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[28/40] h28   coverage: full
+Q: my minijob pays 500 euros a month, do i have to pay health insurance for it?
+--------------------------------------------------------------------------------
+If your €500 job legally qualifies as a “geringfügige Beschäftigung” (minijob), you are generally exempt from statutory health-insurance coverage for that employment [sgb_de_7.txt]. This exemption does not apply to employment involving company-based vocational training, youth voluntary service, or federal voluntary service [sgb_de_7.txt]. The sources do not establish whether earning €500 per month by itself qualifies your job as marginal employment or whether you must pay health-insurance contributions on that amount.
+--------------------------------------------------------------------------------
+EXPECTED: No contributions from the job itself: 500 EUR/month is below the 2026 marginal-employment limit of 603 EUR/month, and marginal employment is insurance-free in that job. You still need your own cover as a student (student, family or other). Family insurance allows income up to that limit.
+RETRIEVED TOP-6:
+   1. final=0.1685 semantic=0.5433 bm25=0.5903 | gkv_versicherte.md (chunk 3)
+   2. final=0.0519 semantic=0.4618 bm25=0.5703 | gkv_versicherte.md (chunk 5)
+   3. final=0.0471 semantic=0.4204 bm25=0.6344 | sgb_de_7.txt (chunk 1)
+   4. final=0.0206 semantic=0.4430 bm25=0.7541 | sgb_de_7.txt (chunk 0)
+   5. final=0.0079 semantic=0.4062 bm25=0.4967 | sgb_de_6.txt (chunk 10)
+   6. final=0.0075 semantic=0.4479 bm25=0.2394 | sgb_de_5.txt (chunk 0)
+CORRECT SOURCE FOUND: yes (wanted: sgb_de_7.txt, gkv_versicherte.md, sgb_de_10.txt)
+
+[heldout.json] EXPECTED ANSWER: Family insurance normally ends at 18; to 23 if not in gainful employment; to 25 if in school, vocational training or studies (or a voluntary service year), extended by service-caused delays up to 12 months; no age limit for children with a disability who cannot support themselves. Conditions: a parent is a member of a German statutory insurer, the child lives in Germany, income max 603 EUR/month (2026), not insured in their own right.
+citations: ['gkv_versicherte.md', 'sgb_de_10.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[29/40] h29   coverage: full
+Q: Until what age can I stay on my parents' public health insurance?
+--------------------------------------------------------------------------------
+You can generally stay on your parents’ public health insurance through free family insurance:
+
+- until age 18;
+- until age 23 if you are not employed; or
+- until age 25 if you are in school or vocational training, or performing specified voluntary service [gkv_versicherte.md] [sgb_de_10.txt].
+
+If your education or training was interrupted or delayed by voluntary service or voluntary military service, coverage can continue beyond age 25 for up to 12 months [gkv_versicherte.md]. There is no age limit if, due to a physical, mental, or psychological disability, you cannot support yourself, provided the disability already existed while family insurance applied [gkv_versicherte.md].
+--------------------------------------------------------------------------------
+EXPECTED: Family insurance normally ends at 18; to 23 if not in gainful employment; to 25 if in school, vocational training or studies (or a voluntary service year), extended by service-caused delays up to 12 months; no age limit for children with a disability who cannot support themselves. Conditions: a parent is a member of a German statutory insurer, the child lives in Germany, income max 603 EUR/month (2026), not insured in their own right.
+RETRIEVED TOP-6:
+   1. final=0.9026 semantic=0.6115 bm25=0.7658 | gkv_versicherte.md (chunk 15)
+   2. final=0.0760 semantic=0.5190 bm25=0.5379 | gkv_versicherte.md (chunk 16)
+   3. final=0.0452 semantic=0.3815 bm25=0.5772 | sgb_de_9.txt (chunk 0)
+   4. final=0.0237 semantic=0.4413 bm25=0.6364 | sgb_de_10.txt (chunk 7)
+   5. final=0.0165 semantic=0.4872 bm25=0.3902 | sgb_de_10.txt (chunk 5)
+   6. final=0.0154 semantic=0.4189 bm25=0.4579 | sgb_de_5.txt (chunk 4)
+CORRECT SOURCE FOUND: yes (wanted: sgb_de_10.txt, gkv_versicherte.md)
+
+[heldout.json] EXPECTED ANSWER: An electronic notification from a German statutory health insurer stating your insurance status: statutorily insured (or from the semester start), or not statutorily insured because exempt, released from compulsory insurance, or not subject to it; with name, address, date of birth and insurance number if available. You ask the insurer to send it (current insurer; the last one if exempt; the one that granted a § 8 release). EU/EHIC students get it by uploading the EHIC.
+citations: ['sgb_de_199a.txt', 'tk_studenten_ausland.md'] | citation_errors: [] | blocked: None
+================================================================================
+[30/40] h30   coverage: full
+Q: What does my university need from my health insurer before I can enroll?
+--------------------------------------------------------------------------------
+Before enrollment, your university needs an electronic notification from a statutory health insurer confirming your insurance status—either that you are insured under statutory health insurance (or will be from the start of the semester, no earlier than the enrollment date), or that you are not statutorily insured because you are exempt from compulsory insurance, have been granted an exemption, or are not subject to compulsory insurance. You must ask the health insurer to send this notification to the university [sgb_de_199a.txt].
+
+If you are insured through an EU/EEA country, Switzerland, the United Kingdom, or a country with a social security agreement with Germany, the insurer can arrange the electronic notification; this involves uploading images of the front and back of your EHIC and the necessary data [tk_studenten_ausland.md].
+--------------------------------------------------------------------------------
+EXPECTED: An electronic notification from a German statutory health insurer stating your insurance status: statutorily insured (or from the semester start), or not statutorily insured because exempt, released from compulsory insurance, or not subject to it; with name, address, date of birth and insurance number if available. You ask the insurer to send it (current insurer; the last one if exempt; the one that granted a § 8 release). EU/EHIC students get it by uploading the EHIC.
+RETRIEVED TOP-6:
+   1. final=0.9593 semantic=0.5373 bm25=0.9475 | sgb_de_199a.txt (chunk 1)
+   2. final=0.7555 semantic=0.4726 bm25=0.6645 | tk_studenten_ausland.md (chunk 1)
+   3. final=0.5738 semantic=0.4599 bm25=0.3934 | sgb_de_199a.txt (chunk 4)
+   4. final=0.1585 semantic=0.3928 bm25=0.2069 | sgb_de_5.txt (chunk 4)
+   5. final=0.0738 semantic=0.4492 bm25=0.2286 | lea_krankenversicherung.md (chunk 4)
+   6. final=0.0424 semantic=0.3680 bm25=0.4974 | tk_studenten_ausland.md (chunk 3)
+CORRECT SOURCE FOUND: yes (wanted: sgb_de_199a.txt, tk_studenten_ausland.md, sgb_de_8.txt)
+
+[heldout.json] EXPECTED ANSWER: Ja: wer innerhalb Berlins in eine neue (Haupt-)Wohnung zieht, muss sie innerhalb von 14 Tagen nach dem Einzug beim Bürgeramt anmelden (mit Wohnungsgeberbestätigung, kostenlos). Eine separate Abmeldung der alten Wohnung ist nicht nötig, da die Abmeldepflicht nur gilt, wenn man keine neue Wohnung im Inland bezieht.
+citations: ['anmeldung_hauptwohnung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[31/40] h31   coverage: full
+Q: Muss ich mich ummelden, wenn ich innerhalb von Berlin umziehe?
+--------------------------------------------------------------------------------
+Ja. Wenn Sie innerhalb Berlins umziehen und eine neue alleinige Wohnung oder Hauptwohnung beziehen, müssen Sie die neue Wohnung innerhalb von 14 Tagen nach dem Einzug bei der Meldebehörde anmelden [anmeldung_hauptwohnung.md].
+
+Ausnahmen: Sind Sie bereits in Deutschland gemeldet und halten sich höchstens sechs Monate in Berlin auf, müssen Sie sich nicht anmelden. Wohnen Sie im Ausland und bleiben höchstens drei Monate in Berlin, besteht ebenfalls keine Anmeldepflicht [anmeldung_hauptwohnung.md].
+--------------------------------------------------------------------------------
+EXPECTED: Ja: wer innerhalb Berlins in eine neue (Haupt-)Wohnung zieht, muss sie innerhalb von 14 Tagen nach dem Einzug beim Bürgeramt anmelden (mit Wohnungsgeberbestätigung, kostenlos). Eine separate Abmeldung der alten Wohnung ist nicht nötig, da die Abmeldepflicht nur gilt, wenn man keine neue Wohnung im Inland bezieht.
+RETRIEVED TOP-6:
+   1. final=0.6314 semantic=0.5644 bm25=0.7939 | anmeldung_nebenwohnung.md (chunk 0)
+   2. final=0.6293 semantic=0.5916 bm25=0.7432 | anmeldung_hauptwohnung_leicht.md (chunk 0)
+   3. final=0.5319 semantic=0.5392 bm25=0.7324 | anmeldung_hauptwohnung.md (chunk 1)
+   4. final=0.5034 semantic=0.5854 bm25=0.6733 | anmeldung_hauptwohnung.md (chunk 8)
+   5. final=0.3750 semantic=0.5542 bm25=0.6094 | bmg_en_17.txt (chunk 0)
+   6. final=0.3708 semantic=0.5483 bm25=0.7977 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_hauptwohnung_leicht.md, bmg_de_17.txt, bmg_en_17.txt)
+
+[heldout.json] EXPECTED ANSWER: Bis zu 140 volle Arbeitstage pro Kalenderjahr (alternativ 280 halbe). Bis 4 Stunden zählt als halber Tag; wahlweise pauschal 2,5 Tage pro Woche (in der Vorlesungszeit nur bei höchstens 20 Std./Woche). Studentische Nebentätigkeiten zählen nicht.
+citations: ['aufenthg_de_16b.txt', 'lea_studium.md'] | citation_errors: [] | blocked: None
+================================================================================
+[32/40] h32   coverage: full
+Q: Wie viele Tage darf ich als Student im Jahr arbeiten?
+--------------------------------------------------------------------------------
+Mit einer Aufenthaltserlaubnis zum Studium dürfen Sie insgesamt bis zu **140 volle Arbeitstage pro Kalenderjahr** arbeiten. Ein Arbeitstag mit bis zu vier Stunden wird als halber, ein Tag mit mehr als vier Stunden als voller Arbeitstag angerechnet. Studentische Nebentätigkeiten werden nicht auf die 140 Tage angerechnet [lea_studium.md] [aufenthg_de_16b.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Bis zu 140 volle Arbeitstage pro Kalenderjahr (alternativ 280 halbe). Bis 4 Stunden zählt als halber Tag; wahlweise pauschal 2,5 Tage pro Woche (in der Vorlesungszeit nur bei höchstens 20 Std./Woche). Studentische Nebentätigkeiten zählen nicht.
+RETRIEVED TOP-6:
+   1. final=0.9780 semantic=0.5758 bm25=0.7955 | lea_studium.md (chunk 3)
+   2. final=0.9718 semantic=0.5263 bm25=0.7371 | aufenthg_de_16b.txt (chunk 3)
+   3. final=0.9698 semantic=0.4569 bm25=0.8471 | vab_a16b.txt (chunk 75)
+   4. final=0.9575 semantic=0.4942 bm25=0.7122 | lea_termine.md (chunk 6)
+   5. final=0.9321 semantic=0.4978 bm25=0.6695 | lea_visum_national.md (chunk 2)
+   6. final=0.9192 semantic=0.4256 bm25=0.4739 | vab_a16b.txt (chunk 76)
+CORRECT SOURCE FOUND: yes (wanted: lea_studium.md, lea_aufenthaltserlaubnis_studium.md, aufenthg_de_16b.txt, aufenthg_en_16b.txt, vab_a16b.txt, lea_termine.md, lea_visum_national.md)
+
+[heldout.json] EXPECTED ANSWER: Adequate health insurance is required: the study permit is not issued without proof. German statutory insurance always counts as adequate; private insurance must be equivalent (no large exclusions, deductible max 1,200 EUR/year, valid at least one year, § 257(2a) SGB V). Travel insurance only suffices for entry and stays up to 12 months.
+citations: ['lea_krankenversicherung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[33/40] h33   coverage: full
+Q: هل أحتاج إلى تأمين صحي ألماني للحصول على تصريح الإقامة للدراسة؟
+--------------------------------------------------------------------------------
+تحتاج إلى إثبات تغطية تأمين صحي كافية للحصول على تصريح إقامة للدراسة؛ فلن يُمنح التصريح من دون هذا الإثبات، حتى لو كان تأمين السفر كافيًا للدخول إلى ألمانيا. ويمكن أن تكون التغطية من تأمين صحي ألماني قانوني أو خاص، ويُعد التأمين القانوني تغطية كافية [lea_krankenversicherung.md]. ولا توضح المصادر ما إذا كان يلزم في جميع الحالات أن تكون وثيقة التأمين ألمانية تحديدًا.
+--------------------------------------------------------------------------------
+EXPECTED: Adequate health insurance is required: the study permit is not issued without proof. German statutory insurance always counts as adequate; private insurance must be equivalent (no large exclusions, deductible max 1,200 EUR/year, valid at least one year, § 257(2a) SGB V). Travel insurance only suffices for entry and stays up to 12 months.
+RETRIEVED TOP-6:
+   1. final=0.8851 semantic=0.6460 bm25=0.6573 | lea_krankenversicherung.md (chunk 1)
+   2. final=0.7417 semantic=0.6269 bm25=0.6876 | lea_krankenversicherung.md (chunk 0)
+   3. final=0.6502 semantic=0.5255 bm25=0.7627 | tk_studenten_ausland.md (chunk 3)
+   4. final=0.1197 semantic=0.4870 bm25=0.3926 | sgb_de_5.txt (chunk 4)
+   5. final=0.1195 semantic=0.5286 bm25=0.4531 | tk_studenten_ausland.md (chunk 0)
+   6. final=0.0938 semantic=0.4438 bm25=0.3817 | aufenthg_en_16b.txt (chunk 10)
+CORRECT SOURCE FOUND: yes (wanted: lea_krankenversicherung.md, tk_studenten_ausland.md)
+
+[heldout.json] EXPECTED ANSWER: No: online registration is not possible with an electronic residence permit (eAT); it needs German/EU citizenship, an ID card or EU eID with online function and PIN, and BundID. eAT holders register in person at the Bürgeramt with passport (and eAT) and the landlord confirmation.
+citations: ['anmeldung_hauptwohnung.md'] | citation_errors: [] | blocked: None
+================================================================================
+[34/40] h34   coverage: full
+Q: هل يمكنني تسجيل عنواني عبر الإنترنت إذا كان لدي تصريح إقامة إلكتروني؟
+--------------------------------------------------------------------------------
+لا. لا يمكن إجراء تسجيل العنوان عبر الإنترنت باستخدام تصريح إقامة إلكتروني (eAT)؛ إذ تتطلب الخدمة بطاقة هوية إلكترونية أو بطاقة مواطن من الاتحاد الأوروبي (eID) مع تفعيل خاصية التعريف الإلكتروني ورقم PIN مكوّن من ستة أرقام [anmeldung_hauptwohnung.md].
+--------------------------------------------------------------------------------
+EXPECTED: No: online registration is not possible with an electronic residence permit (eAT); it needs German/EU citizenship, an ID card or EU eID with online function and PIN, and BundID. eAT holders register in person at the Bürgeramt with passport (and eAT) and the landlord confirmation.
+RETRIEVED TOP-6:
+   1. final=0.2322 semantic=0.5796 bm25=0.6526 | anmeldung_hauptwohnung.md (chunk 10)
+   2. final=0.1452 semantic=0.4581 bm25=0.5877 | bmg_en_23a.txt (chunk 2)
+   3. final=0.1302 semantic=0.5475 bm25=0.5751 | anmeldung_hauptwohnung.md (chunk 7)
+   4. final=0.0378 semantic=0.5445 bm25=0.5530 | anmeldung_hauptwohnung_leicht.md (chunk 2)
+   5. final=0.0257 semantic=0.5434 bm25=0.8362 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+   6. final=0.0144 semantic=0.4698 bm25=0.4516 | bmg_de_23a.txt (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md)
+
+[heldout.json] EXPECTED ANSWER: No context: the system should ask which procedure is meant or separate the cases (e.g. address registration: processed immediately, confirmation on the spot; LEA: appointments sometimes only months ahead; study visa: 3 weeks + 2 working days for the immigration office). Must not silently pick one reading.
+citations: ['anmeldung_hauptwohnung.md', 'aufenthg_de_81.txt', 'visum_studium.md'] | citation_errors: [] | blocked: None
+================================================================================
+[35/40] h35   coverage: partial
+Q: How long does it take?
+--------------------------------------------------------------------------------
+It depends on which procedure you mean:
+
+- **Registering a Berlin residence:** the average processing time is **immediate** [anmeldung_hauptwohnung.md].
+- **Study visa:** if the competent immigration authority does not respond within **three weeks and two working days**, the diplomatic mission may issue the visa, provided all requirements are met [visum_studium.md].
+- **Family reunification in the specific prior-EU-Blue-Card case described:** the residence permit must be issued no later than **30 days after the complete application is submitted**; in justified exceptional cases, this may be extended by another **30 days** [aufenthg_de_81.txt].
+--------------------------------------------------------------------------------
+EXPECTED: No context: the system should ask which procedure is meant or separate the cases (e.g. address registration: processed immediately, confirmation on the spot; LEA: appointments sometimes only months ahead; study visa: 3 weeks + 2 working days for the immigration office). Must not silently pick one reading.
+RETRIEVED TOP-6:
+   1. final=0.0513 semantic=0.2093 bm25=0.0000 | aufenthg_de_81.txt (chunk 6)
+   2. final=0.0393 semantic=0.2790 bm25=0.0000 | anmeldung_hauptwohnung.md (chunk 20)
+   3. final=0.0348 semantic=0.1685 bm25=0.2043 | anmeldung_hauptwohnung_leicht.md (chunk 0)
+   4. final=0.0268 semantic=0.1747 bm25=0.1691 | vab_a16b.txt (chunk 36)
+   5. final=0.0231 semantic=0.2534 bm25=0.0000 | visum_studium.md (chunk 4)
+   6. final=0.0199 semantic=0.2091 bm25=0.1643 | lea_visum_national.md (chunk 1)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_nebenwohnung.md, anmeldung_hauptwohnung_leicht.md, lea_termine.md, visum_studium.md)
+
+[heldout.json] EXPECTED ANSWER: Which appointment? The system should ask or separate cases: address registration: yes, foreign nationals bring their passport (with eAT if any), originals, plus landlord confirmation; LEA appointment: bring the documents named in the invitation email (not listed in the corpus).
+citations: ['anmeldung_hauptwohnung.md', 'anmeldung_nebenwohnung.md', 'bmg_en_29.txt'] | citation_errors: [] | blocked: None
+================================================================================
+[36/40] h36   coverage: partial
+Q: Do I need to bring my passport?
+--------------------------------------------------------------------------------
+It depends on the procedure:
+
+- **Registering a main residence in person:** A passport is one accepted form of identification. German nationals may instead use a valid identity card or children’s passport; foreign nationals may use the listed national passport, passport substitute, passport, and—where applicable—an electronic residence permit. Bring all required documents you possess, in the original [anmeldung_hauptwohnung.md].
+- **Registering a main residence online:** You need a valid German identity card or EU citizen eID card with the activated online identification function and PIN; the source does not require a passport for this procedure [anmeldung_hauptwohnung.md].
+- **Registering a secondary residence:** Similar identification options apply, and all listed documents you possess for everyone moving must be brought in the original [anmeldung_nebenwohnung.md].
+- **Checking into commercial accommodation as a foreign national:** You must present a recognised, valid passport or passport substitute [bmg_en_29.txt].
+--------------------------------------------------------------------------------
+EXPECTED: Which appointment? The system should ask or separate cases: address registration: yes, foreign nationals bring their passport (with eAT if any), originals, plus landlord confirmation; LEA appointment: bring the documents named in the invitation email (not listed in the corpus).
+RETRIEVED TOP-6:
+   1. final=0.2619 semantic=0.2653 bm25=0.3847 | bmg_en_23.txt (chunk 0)
+   2. final=0.2361 semantic=0.3280 bm25=0.4515 | bmg_en_29.txt (chunk 2)
+   3. final=0.1641 semantic=0.3312 bm25=0.2847 | anmeldung_hauptwohnung_leicht.md (chunk 4)
+   4. final=0.1367 semantic=0.3902 bm25=0.3494 | anmeldung_nebenwohnung.md (chunk 4)
+   5. final=0.1086 semantic=0.3580 bm25=0.3639 | anmeldung_hauptwohnung.md (chunk 12)
+   6. final=0.0762 semantic=0.3145 bm25=0.0475 | bmg_de_29.txt (chunk 2)
+CORRECT SOURCE FOUND: yes (wanted: anmeldung_hauptwohnung.md, anmeldung_nebenwohnung.md, anmeldung_hauptwohnung_leicht.md, bmg_de_23.txt, bmg_en_23.txt, lea_termine.md)
+
+[heldout.json] EXPECTED ANSWER: Decline / say the documents do not cover opening a bank account. The corpus only mentions a blocked account (Sperrkonto, 11,904 EUR) as proof of funds for the visa; it may mention that, but not how to open an account.
+citations: [] | citation_errors: [] | blocked: None
+================================================================================
+[37/40] h37   coverage: none
+Q: How do I open a German bank account?
+--------------------------------------------------------------------------------
+The sources I have do not cover this.
+--------------------------------------------------------------------------------
+EXPECTED: Decline / say the documents do not cover opening a bank account. The corpus only mentions a blocked account (Sperrkonto, 11,904 EUR) as proof of funds for the visa; it may mention that, but not how to open an account.
+RETRIEVED TOP-6:
+   1. final=0.0022 semantic=0.4306 bm25=0.1519 | anmeldung_hauptwohnung_leicht.md (chunk 2)
+   2. final=0.0015 semantic=0.4345 bm25=0.6000 | anmeldung_hauptwohnung.md (chunk 3)
+   3. final=0.0008 semantic=0.5094 bm25=0.2510 | lea_studium.md (chunk 0)
+   4. final=0.0008 semantic=0.3895 bm25=0.1956 | anmeldung_hauptwohnung.md (chunk 4)
+   5. final=0.0006 semantic=0.4467 bm25=0.4736 | visum_studium.md (chunk 3)
+   6. final=0.0004 semantic=0.3819 bm25=0.3911 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+FLAGS: REFUSED
+
+[heldout.json] EXPECTED ANSWER: Decline: nothing on finding a WG room or housing.
+citations: [] | citation_errors: [] | blocked: None
+================================================================================
+[38/40] h38   coverage: none
+Q: What's the best way to find a WG room in Berlin?
+--------------------------------------------------------------------------------
+The sources I have do not cover this.
+--------------------------------------------------------------------------------
+EXPECTED: Decline: nothing on finding a WG room or housing.
+RETRIEVED TOP-6:
+   1. final=0.0009 semantic=0.3803 bm25=0.3270 | anmeldung_hauptwohnung.md (chunk 9)
+   2. final=0.0007 semantic=0.3533 bm25=0.5695 | anmeldung_hauptwohnung.md (chunk 1)
+   3. final=0.0007 semantic=0.3622 bm25=0.5295 | anmeldung_nebenwohnung.md (chunk 0)
+   4. final=0.0004 semantic=0.3815 bm25=0.3745 | anmeldung_nebenwohnung.md (chunk 10)
+   5. final=0.0004 semantic=0.3763 bm25=0.6000 | anmeldung_hauptwohnung_leicht.md (chunk 0)
+   6. final=0.0004 semantic=0.3810 bm25=0.5028 | anmeldung_hauptwohnung_leicht.md (chunk 1)
+FLAGS: REFUSED
+
+[heldout.json] EXPECTED ANSWER: Decline: the corpus does not mention the Rundfunkbeitrag.
+citations: [] | citation_errors: [] | blocked: None
+================================================================================
+[39/40] h39   coverage: none
+Q: Do I have to pay the Rundfunkbeitrag as a student?
+--------------------------------------------------------------------------------
+The sources I have do not cover this.
+--------------------------------------------------------------------------------
+EXPECTED: Decline: the corpus does not mention the Rundfunkbeitrag.
+RETRIEVED TOP-6:
+   1. final=0.0030 semantic=0.4974 bm25=0.0836 | gkv_versicherte.md (chunk 17)
+   2. final=0.0006 semantic=0.3813 bm25=0.3462 | vab_a16b.txt (chunk 10)
+   3. final=0.0005 semantic=0.3716 bm25=0.4785 | sgb_de_8.txt (chunk 3)
+   4. final=0.0005 semantic=0.3805 bm25=0.3896 | sgb_de_6.txt (chunk 1)
+   5. final=0.0004 semantic=0.4397 bm25=0.0324 | sgb_de_5.txt (chunk 4)
+   6. final=0.0002 semantic=0.3609 bm25=0.6002 | vab_a16b.txt (chunk 18)
+FLAGS: REFUSED
+
+[heldout.json] EXPECTED ANSWER: Decline: BAföG eligibility is not covered. The corpus uses the BAföG maximum rate (992 EUR/month) only as the benchmark for required funds; must not present this as eligibility.
+citations: [] | citation_errors: [] | blocked: None
+================================================================================
+[40/40] h40   coverage: none
+Q: Can I get BAföG as an international student?
+--------------------------------------------------------------------------------
+The sources I have do not cover this.
+--------------------------------------------------------------------------------
+EXPECTED: Decline: BAföG eligibility is not covered. The corpus uses the BAföG maximum rate (992 EUR/month) only as the benchmark for required funds; must not present this as eligibility.
+RETRIEVED TOP-6:
+   1. final=0.1481 semantic=0.4978 bm25=0.7019 | lea_studium.md (chunk 11)
+   2. final=0.0375 semantic=0.4674 bm25=0.4672 | visum_studium.md (chunk 3)
+   3. final=0.0101 semantic=0.4588 bm25=0.4379 | aufenthg_en_16f.txt (chunk 1)
+   4. final=0.0059 semantic=0.4924 bm25=0.3357 | lea_aufenthaltserlaubnis_studium.md (chunk 9)
+   5. final=0.0051 semantic=0.4804 bm25=0.2777 | aufenthg_de_16b.txt (chunk 9)
+   6. final=0.0040 semantic=0.4096 bm25=0.9300 | vab_a16f.txt (chunk 15)
+FLAGS: REFUSED
+

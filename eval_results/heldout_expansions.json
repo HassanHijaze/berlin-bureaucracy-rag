@@ -1,0 +1,202 @@
+{
+ "h01": {
+  "question": "just moved into a WG in Neukölln, do i really have to do the anmeldung?",
+  "english": "Just moved into a WG in Neukölln, do I really have to do the Anmeldung?",
+  "keywords": "Anmeldung Ummeldung WG Wohngemeinschaft Meldegesetz Berlin Geheimnischutz"
+ },
+ "h02": {
+  "question": "My landlord won't sign the move-in form. What can I do?",
+  "english": "My landlord won't sign the move-in form. What can I do?",
+  "keywords": "Einzugsbestätigung Formular Vermieter Unterschrift Rechte Mieter Berliner Wohnraumgesetz"
+ },
+ "h03": {
+  "question": "How many days after moving in do I have to register?",
+  "english": "How many days after moving in do I have to register?",
+  "keywords": "Anmeldung Ummeldung Meldepflicht Frist Einwohnermeldegesetz Berlin"
+ },
+ "h04": {
+  "question": "I'm staying in an Airbnb in Berlin for 2 months. Do I have to register?",
+  "english": "I'm staying in an Airbnb in Berlin for 2 months. Do I have to register?",
+  "keywords": "Anmeldung Meldepflicht Airbnb Wohnraum Berlin Bürgeramt Melderecht § 17 BMG"
+ },
+ "h05": {
+  "question": "Can someone else go to the Bürgeramt and register me?",
+  "english": "Can someone else go to the Bürgeramt and register me?",
+  "keywords": "Bürgeramt Anmeldung Bevollmächtigung Vertretung Meldegesetz § 19 BMG"
+ },
+ "h06": {
+  "question": "Is there a fee for the Anmeldung?",
+  "english": "Is there a fee for the Anmeldung?",
+  "keywords": "Anmeldung Gebühren kostenfrei Meldebescheinigung § 21 BMG"
+ },
+ "h07": {
+  "question": "i lost my meldebescheinigung, how do i get a new one",
+  "english": "I lost my Meldebescheinigung, how do I get a new one",
+  "keywords": "Meldebescheinigung verloren neue ausstellen Beantragung Bürgeramt Berlin"
+ },
+ "h08": {
+  "question": "Do I need to deregister when I leave Germany for good?",
+  "english": "Do I need to deregister when I leave Germany for good?",
+  "keywords": "Abmeldung Wohnsitz Abmeldebescheinigung Meldepflicht Meldegesetz Berlin"
+ },
+ "h09": {
+  "question": "Can I do the Anmeldung online with my passport?",
+  "english": "Can I do the Anmeldung online with my passport?",
+  "keywords": "Anmeldung online Reisepass Bürgeramt Meldebehörde Anmeldung mit Pass"
+ },
+ "h10": {
+  "question": "my student visa runs out next month and i still have no LEA appointment, what now?",
+  "english": "My student visa runs out next month and I still have no LEA appointment, what now?",
+  "keywords": "Aufenthaltstitel Verlängerung Termin Ausländerbehörde Berlin Student Visa Fristverlängerung"
+ },
+ "h11": {
+  "question": "When should I submit my application to extend my student residence permit?",
+  "english": "When should I submit my application to extend my student residence permit?",
+  "keywords": "Aufenthaltserlaubnis Verlängerung Studenten Visum Antrag Frist Einreichen Ausländerbehörde"
+ },
+ "h12": {
+  "question": "Can I change my study program and keep my residence permit?",
+  "english": "Can I change my study program and keep my residence permit?",
+  "keywords": "Studiengangswechsel Aufenthaltserlaubnis Studienbewerber Wechsel des Studiengangs Ausländerbehörde § 16 Aufenthaltsgesetz"
+ },
+ "h13": {
+  "question": "How long is a student residence permit valid when it is first issued?",
+  "english": "How long is a student residence permit valid when it is first issued?",
+  "keywords": "Aufenthaltserlaubnis Studierende Gültigkeit Erstausstellung § 16 AufenthG Berlin Ausländerbehörde"
+ },
+ "h14": {
+  "question": "What document do I get if my permit expires before my appointment at the immigration office?",
+  "english": "What document do I get if my permit expires before my appointment at the immigration office?",
+  "keywords": "Aufenthaltstitel abgelaufen Fiktionsbescheinigung Ausländerbehörde Berlin"
+ },
+ "h15": {
+  "question": "I finished my master's. How long can I stay in Germany to look for a job?",
+  "english": "I finished my master's. How long can I stay in Germany to look for a job?",
+  "keywords": "Aufenthaltserlaubnis Jobsuche § 18c Abs 1a AufenthG EU Blue Card Suche nach Arbeit"
+ },
+ "h16": {
+  "question": "If I go back home for 8 months, is my German residence permit still valid?",
+  "english": "If I go back home for 8 months, is my German residence permit still valid?",
+  "keywords": "Aufenthaltserlaubnis Gültigkeit Rückkehr Frist Auslandsaufenthalt § 51 AufenthG"
+ },
+ "h17": {
+  "question": "I'm American. Do I need a visa to come to Germany to study?",
+  "english": "I'm American. Do I need a visa to come to Germany to study?",
+  "keywords": "Visum Visabestimmungen Aufenthaltserlaubnis Studienzweck Hochschule internationalen Studenten Ausländerbehörde"
+ },
+ "h18": {
+  "question": "how many days can i work per year on a student permit?",
+  "english": "How many days can I work per year on a student permit?",
+  "keywords": "studentenerlaubnis Arbeitserlaubnis Beschäftigungsdauer Arbeitszeit § 16 AufenthG Einschränkungen Nebenjob"
+ },
+ "h19": {
+  "question": "Does a working day of 3 hours count as a full day for my 140 days?",
+  "english": "Does a working day of 3 hours count as a full day for my 140 days?",
+  "keywords": "Arbeitszeit Arbeitsdauer 140 Tage Vollzeit Teilzeit Arbeitsrecht Student Nebenjob"
+ },
+ "h20": {
+  "question": "Can I work as a research assistant at my university without a day limit?",
+  "english": "Can I work as a research assistant at my university without a day limit?",
+  "keywords": "Werkstudent wissenschaftliche Hilfskraft Arbeitszeitbeschränkung § 6 § 7 SGB IV Minijob Studentenjob"
+ },
+ "h21": {
+  "question": "Does a voluntary internship count against my working days?",
+  "english": "Does a voluntary internship count against my working days?",
+  "keywords": "freiwilliges Praktikum Arbeitstage Arbeitszeitregelung Arbeitsrecht studentische Beschäftigung"
+ },
+ "h22": {
+  "question": "Can I work as a freelancer while studying?",
+  "english": "Can I work as a freelancer while studying?",
+  "keywords": "Freiberufliche Tätigkeit Nebenjob Werkstudent Aufenthaltserlaubnis § 16 Aufenthaltsgesetz Studienfinanzierung geringfügige Beschäftigung"
+ },
+ "h23": {
+  "question": "Can I work during the language course before my studies start?",
+  "english": "Can I work during the language course before my studies start?",
+  "keywords": "Arbeitserlaubnis Nebenjob Studierende Sprachkurs vor Studium Aufenthaltsrecht Arbeitszeitregelung"
+ },
+ "h24": {
+  "question": "I'm 31 and starting my bachelor's. can i still get the cheap student health insurance?",
+  "english": "I'm 31 and starting my bachelor's. can i still get the cheap student health insurance?",
+  "keywords": "Studentenversicherung gesetzliche Krankenversicherung Beitragsbemessung Altersgrenze Studierende versicherungsrecht Berlin"
+ },
+ "h25": {
+  "question": "How much does student health insurance cost per month?",
+  "english": "How much does student health insurance cost per month?",
+  "keywords": "studentische Krankenversicherung Beitrag Kosten monatlich Gesetzliche Krankenversicherung § 20 SGB V"
+ },
+ "h26": {
+  "question": "I'm from Spain and have an EHIC card. Do I need German health insurance to enroll?",
+  "english": "I'm from Spain and have an EHIC card. Do I need German health insurance to enroll?",
+  "keywords": "EHIC Europäische-Krankenversicherung Studentische-Krankenversicherung Krankenversicherung Immatrikulation Einschreibung Hochschule Berlin"
+ },
+ "h27": {
+  "question": "Is travel health insurance enough for my residence permit if I study here for 3 years?",
+  "english": "Is travel health insurance enough for my residence permit if I study here for 3 years?",
+  "keywords": "Krankenversicherung Reisekrankenversicherung Aufenthaltsgenehmigung Aufenthaltstitel Studium § 5 Absatz 1 Satz 1 Nr. 13 AufenthG"
+ },
+ "h28": {
+  "question": "my minijob pays 500 euros a month, do i have to pay health insurance for it?",
+  "english": "My minijob pays 500 euros a month, do I have to pay health insurance for it?",
+  "keywords": "Minijob 520-Euro-Job Krankenversicherung Pflichtversicherung Beitragspflicht freiwillige Versicherung Sozialversicherungsschutz"
+ },
+ "h29": {
+  "question": "Until what age can I stay on my parents' public health insurance?",
+  "english": "Until what age can I stay on my parents' public health insurance?",
+  "keywords": "Familienversicherung gesetzliche Krankenversicherung Altersgrenze Krankenversicherungsschutz Elternversicherung"
+ },
+ "h30": {
+  "question": "What does my university need from my health insurer before I can enroll?",
+  "english": "What does my university need from my health insurer before I can enroll?",
+  "keywords": "Immatrikulation Hochschule Krankenversicherung Nachweis Versicherungsbestätigung Gesundheitskarte Pflichtversicherung"
+ },
+ "h31": {
+  "question": "Muss ich mich ummelden, wenn ich innerhalb von Berlin umziehe?",
+  "english": "Do I have to re-register if I move within Berlin?",
+  "keywords": "Ummeldung Anmeldung Wohnsitzänderung Meldegesetz Berlin Bürgeramt"
+ },
+ "h32": {
+  "question": "Wie viele Tage darf ich als Student im Jahr arbeiten?",
+  "english": "How many days per year am I allowed to work as a student?",
+  "keywords": "Werkstudent Arbeitszeit studentische Beschäftigung Arbeitsstunden Höchstarbeitszeit studentische Hilfskraft Arbeitszeitgesetz Sozialversicherung Studentenjob"
+ },
+ "h33": {
+  "question": "هل أحتاج إلى تأمين صحي ألماني للحصول على تصريح الإقامة للدراسة؟",
+  "english": "Do I need German health insurance to obtain a residence permit for studying?",
+  "keywords": "Krankenversicherung Aufenthaltsgenehmigung Studenten Visum § 5 Absatz 1 Nr. 6 Aufenthaltsgesetz"
+ },
+ "h34": {
+  "question": "هل يمكنني تسجيل عنواني عبر الإنترنت إذا كان لدي تصريح إقامة إلكتروني؟",
+  "english": "Can I register my address online if I have an electronic residence permit?",
+  "keywords": "Anmeldung online elektronische Aufenthaltstitel Meldebescheinigung Berlin"
+ },
+ "h35": {
+  "question": "How long does it take?",
+  "english": "How long does it take?",
+  "keywords": "Bearbeitungszeit Dauer Bearbeitungsdauer Frist"
+ },
+ "h36": {
+  "question": "Do I need to bring my passport?",
+  "english": "Do I need to bring my passport?",
+  "keywords": "Reisepass Ausweispflicht Identitätsnachweis Berlin Verwaltung"
+ },
+ "h37": {
+  "question": "How do I open a German bank account?",
+  "english": "How do I open a German bank account?",
+  "keywords": "Girokonto Kontoeröffnung Ausweis Meldebescheinigung Anmeldung Bankvertrag"
+ },
+ "h38": {
+  "question": "What's the best way to find a WG room in Berlin?",
+  "english": "What's the best way to find a WG room in Berlin?",
+  "keywords": "WG-Zimmer Wohnungsmarkt Studentenwohnheime Wohnraumvermittlung Berlin Verwaltung"
+ },
+ "h39": {
+  "question": "Do I have to pay the Rundfunkbeitrag as a student?",
+  "english": "Do I have to pay the Rundfunkbeitrag as a student?",
+  "keywords": "Rundfunkbeitrag Beitragspflicht Studierende Student ermäßigung Befreiung Gebührenordnung Gebührenordnung Rundfunkbeitragsstaatsvertrag RBStV"
+ },
+ "h40": {
+  "question": "Can I get BAföG as an international student?",
+  "english": "Can I get BAföG as an international student?",
+  "keywords": "BAföG Ausländische Studierende Förderungshöchstdauer Ausbildungsförderung § 7 § 8 Aufenthaltsstatus"
+ }
+}

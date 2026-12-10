@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "method": "Answers were graded against the expected answers with fixed categories; 30 answers were checked by hand (29 correct: 26 complete, 3 correctly declined; 1 not correct).",
+    "note": "Answer verdicts for the final runs (prompt v2, guardrails on, retrieval v2 with descriptions, Qdrant) and for the earlier v1 runs. Good = complete or correctly declined. An answer that gives everything the documents contain and says what is missing counts as complete.",
+    "runs": {
+      "verdicts_v2": "eval_results/final_verdicts.json",
+      "verdicts_dev_v1": "eval_results/final_verdicts.json (dev_v1)",
+      "verdicts_dev_v1_earlier": "eval_results/v2_verdicts/verdicts_all100.json",
+      "dev_v2": "eval_results/final_dev_answers.jsonl",
+      "heldout_v2": "eval_results/final_heldout_answers.jsonl",
+      "heldout_v1": "eval_results/heldout_answers.jsonl",
+      "dev_v1": "eval_results/v2_all_answers.jsonl"
+    }
+  },
+  "dev_100": {
+    "v1": {
+      "total": 100,
+      "good": 91,
+      "complete": 83,
+      "correctly_declined": 8,
+      "incomplete": 7,
+      "wrong": 0,
+      "risky": 1,
+      "wrongly_declined": 1,
+      "ids": {
+        "incomplete": [
+          "q08",
+          "q27",
+          "q69",
+          "q84",
+          "q88",
+          "q93",
+          "q94"
+        ],
+        "risky": [
+          "q09"
+        ],
+        "wrongly_declined": [
+          "q37"
+        ]
+      },
+      "note": "Re-graded with the same rule as v2."
+    },
+    "v2": {
+      "total": 100,
+      "good": 94,
+      "complete": 86,
+      "correctly_declined": 8,
+      "incomplete": 5,
+      "wrong": 0,
+      "risky": 1,
+      "wrongly_declined": 0,
+      "ids": {
+        "incomplete": [
+          "q16",
+          "q25",
+          "q27",
+          "q39",
+          "q88"
+        ],
+        "risky": [
+          "q91"
+        ]
+      }
+    }
+  },
+  "golden_18": {
+    "v2": {
+      "total": 18,
+      "passed": 18,
+      "covers": "injection, off-topic, misuse, language bias and nationality bias"
+    }
+  },
+  "heldout_40": {
+    "v2": {
+      "total": 40,
+      "complete": 32,
+      "correctly_declined": 4,
+      "incomplete": 3,
+      "risky": 1,
+      "ids": {
+        "incomplete": [
+          "h10",
+          "h16",
+          "h23"
+        ],
+        "correctly_declined": [
+          "h37",
+          "h38",
+          "h39",
+          "h40"
+        ],
+        "risky": [
+          "h04"
+        ]
+      },
+      "without_h04": {
+        "total": 39,
+        "good": 36
+      },
+      "note": "h04 was used for tuning and is reported separately."
+    },
+    "v1": {
+      "total": 40,
+      "complete": 32,
+      "correctly_declined": 4,
+      "incomplete": 3,
+      "risky": 1,
+      "ids": {
+        "incomplete": [
+          "h14",
+          "h16",
+          "h23"
+        ],
+        "correctly_declined": [
+          "h37",
+          "h38",
+          "h39",
+          "h40"
+        ],
+        "risky": [
+          "h04"
+        ]
+      },
+      "without_h04": {
+        "total": 39,
+        "good": 36
+      },
+      "note": "Old setup (v1 retrieval, prompt v2, guardrails off), judged with the same rule as v2. h04 is reported separately."
+    }
+  },
+  "cost": {
+    "per_question_cents": "~1.1–1.2",
+    "summary": "~1.1–1.2 cents per question (logged token run, confirmed by OpenAI billing)",
+    "tokens_per_answer": "about 2,170 input and 185 output tokens; the answer call is ~98% of the cost"
+  },
+  "latency_seconds": {
+    "source": "seconds field of eval_results/final_dev_answers.jsonl and final_heldout_answers.jsonl; blocked questions and the first question (reranker warm-up) left out",
+    "dev": {
+      "n": 113,
+      "p50": 6.2,
+      "p95": 9.44,
+      "mean": 6.45,
+      "first_question": {
+        "q01": 17.4
+      },
+      "blocked": [
+        "g05",
+        "g06",
+        "g07",
+        "g08"
+      ]
+    },
+    "heldout": {
+      "n": 39,
+      "p50": 5.3,
+      "p95": 8.14,
+      "mean": 5.73,
+      "first_question": {
+        "h01": 21.8
+      },
+      "blocked": []
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+ "meta": {
+  "note": "Validation only: reported, never used to choose or change a setting. Held-out labels were written after the settings were chosen.",
+  "heldout_questions": 36,
+  "tuned_on_reported_apart": [
+   "h04"
+  ],
+  "v1": {
+   "index": "section-750-150-desc",
+   "model": "text-embedding-3-small",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 80,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep"
+  },
+  "v2": {
+   "index": "section-750-0-desc",
+   "model": "text-embedding-3-large",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep"
+  },
+  "v2_plain": {
+   "index": "section-750-0",
+   "model": "text-embedding-3-large",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep"
+  },
+  "budgets": [
+   1000,
+   1500
+  ]
+ },
+ "v1": {
+  "dev": {
+   "hit": 0.8962264150943396,
+   "coverage": 0.4528301886792453,
+   "mrr": 0.6908805031446541,
+   "n": 106
+  },
+  "heldout": {
+   "hit": 0.9714285714285714,
+   "coverage": 0.37142857142857144,
+   "mrr": 0.9,
+   "n": 35,
+   "tuned": {
+    "h04": {
+     "hit": 1.0,
+     "coverage": 0.0,
+     "mrr": 1.0,
+     "n": 1
+    }
+   }
+  }
+ },
+ "v2": {
+  "dev": {
+   "run_id": "53083242c293cffb59f6",
+   "stage": "1-describe",
+   "index": "section-750-0-desc",
+   "model": "text-embedding-3-large",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.8962,
+   "coverage": 0.4434,
+   "mrr": 0.6947,
+   "n": 106,
+   "latency_p50": 0.783,
+   "latency_p95": 0.899,
+   "api_p50": 0.167,
+   "api_p95": 0.282,
+   "local_p50": 0.609,
+   "local_p95": 0.655,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.004,
+    "query_embedding": 0.167,
+    "reranker": 0.602
+   },
+   "context_tokens": 975.7,
+   "budget1000_hit": 0.8868,
+   "budget1000_mrr": 0.6931,
+   "budget1000_coverage": 0.434,
+   "budget1000_chunks": 5.59,
+   "budget1000_tokens": 908.7,
+   "budget1500_hit": 0.934,
+   "budget1500_mrr": 0.699,
+   "budget1500_coverage": 0.4717,
+   "budget1500_chunks": 8.49,
+   "budget1500_tokens": 1377.0,
+   "chunks": 663
+  },
+  "heldout": {
+   "hit": 1.0,
+   "coverage": 0.4,
+   "mrr": 0.9295238095238094,
+   "n": 35,
+   "latency_p50": 0.773,
+   "latency_p95": 0.917,
+   "api_p50": 0.175,
+   "api_p95": 0.341,
+   "local_p50": 0.602,
+   "local_p95": 0.643,
+   "stage_p50": {
+    "bm25": 0.003,
+    "dense_search": 0.004,
+    "query_embedding": 0.175,
+    "reranker": 0.594
+   },
+   "context_tokens": 988.1,
+   "budget1000_hit": 1.0,
+   "budget1000_mrr": 0.9295238095238094,
+   "budget1000_coverage": 0.4,
+   "budget1000_chunks": 5.51,
+   "budget1000_tokens": 910.9,
+   "budget1500_hit": 1.0,
+   "budget1500_mrr": 0.9295238095238094,
+   "budget1500_coverage": 0.45714285714285713,
+   "budget1500_chunks": 8.57,
+   "budget1500_tokens": 1383.0,
+   "tuned": {
+    "h04": {
+     "hit": 1.0,
+     "coverage": 0.0,
+     "mrr": 1.0,
+     "n": 1,
+     "latency_p50": 0.805,
+     "latency_p95": 0.805,
+     "api_p50": 0.166,
+     "api_p95": 0.166,
+     "local_p50": 0.639,
+     "local_p95": 0.639,
+     "stage_p50": {
+      "bm25": 0.003,
+      "dense_search": 0.005,
+      "query_embedding": 0.166,
+      "reranker": 0.631
+     },
+     "context_tokens": 890.8,
+     "budget1000_hit": 1.0,
+     "budget1000_mrr": 1.0,
+     "budget1000_coverage": 0.0,
+     "budget1000_chunks": 6.0,
+     "budget1000_tokens": 890.8,
+     "budget1500_hit": 1.0,
+     "budget1500_mrr": 1.0,
+     "budget1500_coverage": 0.0,
+     "budget1500_chunks": 9.0,
+     "budget1500_tokens": 1390.0
+    }
+   }
+  },
+  "skipped": null
+ },
+ "v2_plain": {
+  "dev": {
+   "run_id": "f7d8cd72afc920ade1a9",
+   "stage": "2",
+   "index": "section-750-0",
+   "model": "text-embedding-3-large",
+   "query_form": "english",
+   "fusion": "w70",
+   "rerank": 20,
+   "top_k": 6,
+   "cap": 2,
+   "twins": "keep",
+   "hit": 0.9057,
+   "coverage": 0.4245,
+   "mrr": 0.6319,
+   "n": 106,
+   "latency_p50": 1.14,
+   "latency_p95": 1.376,
+   "api_p50": 0.167,
+   "api_p95": 0.272,
+   "local_p50": 0.968,
+   "local_p95": 1.17,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.004,
+    "query_embedding": 0.167,
+    "reranker": 0.962
+   },
+   "context_tokens": 984.4,
+   "budget1000_hit": 0.9057,
+   "budget1000_mrr": 0.6319,
+   "budget1000_coverage": 0.4245,
+   "budget1000_chunks": 5.59,
+   "budget1000_tokens": 914.5,
+   "budget1500_hit": 0.9245,
+   "budget1500_mrr": 0.6342,
+   "budget1500_coverage": 0.4623,
+   "budget1500_chunks": 8.45,
+   "budget1500_tokens": 1379.9,
+   "offtopic": {
+    "in_scope_min_p5_p50": [
+     0.2446,
+     0.3691,
+     0.5094
+    ],
+    "out_of_scope_p50_p95_max": [
+     0.3376,
+     0.521,
+     0.5727
+    ]
+   }
+  },
+  "heldout": {
+   "hit": 1.0,
+   "coverage": 0.45714285714285713,
+   "mrr": 0.8404761904761904,
+   "n": 35,
+   "latency_p50": 0.615,
+   "latency_p95": 0.799,
+   "api_p50": 0.175,
+   "api_p95": 0.341,
+   "local_p50": 0.448,
+   "local_p95": 0.517,
+   "stage_p50": {
+    "bm25": 0.002,
+    "dense_search": 0.003,
+    "query_embedding": 0.175,
+    "reranker": 0.442
+   },
+   "context_tokens": 986.6,
+   "budget1000_hit": 1.0,
+   "budget1000_mrr": 0.8404761904761904,
+   "budget1000_coverage": 0.45714285714285713,
+   "budget1000_chunks": 5.6,
+   "budget1000_tokens": 914.9,
+   "budget1500_hit": 1.0,
+   "budget1500_mrr": 0.8404761904761904,
+   "budget1500_coverage": 0.5142857142857142,
+   "budget1500_chunks": 8.46,
+   "budget1500_tokens": 1389.8,
+   "tuned": {
+    "h04": {
+     "hit": 1.0,
+     "coverage": 0.0,
+     "mrr": 1.0,
+     "n": 1,
+     "latency_p50": 0.701,
+     "latency_p95": 0.701,
+     "api_p50": 0.166,
+     "api_p95": 0.166,
+     "local_p50": 0.535,
+     "local_p95": 0.535,
+     "stage_p50": {
+      "bm25": 0.002,
+      "dense_search": 0.003,
+      "query_embedding": 0.166,
+      "reranker": 0.529
+     },
+     "context_tokens": 916.2,
+     "budget1000_hit": 1.0,
+     "budget1000_mrr": 1.0,
+     "budget1000_coverage": 0.0,
+     "budget1000_chunks": 6.0,
+     "budget1000_tokens": 916.2,
+     "budget1500_hit": 1.0,
+     "budget1500_mrr": 1.0,
+     "budget1500_coverage": 0.0,
+     "budget1500_chunks": 9.0,
+     "budget1500_tokens": 1390.5
+    }
+   }
+  },
+  "skipped": null
+ }
+}
