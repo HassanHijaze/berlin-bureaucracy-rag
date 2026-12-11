@@ -19,5 +19,3 @@ eval_results/experiments/cache/
 eval_results/experiments/indexes/
 data/qdrant/
 
-# Demo recording work files (scripts/record_demo.py)
-build/
