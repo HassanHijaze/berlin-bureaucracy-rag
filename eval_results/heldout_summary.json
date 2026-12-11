@@ -13,7 +13,7 @@
    "v1": "eval_results\\heldout_answers.jsonl",
    "v2": "eval_results\\final_heldout_answers.jsonl"
   },
-  "git_commit": "b2726c7cb7adcbcd274f32b845b39057e141e1c1",
+  "git_commit": "75ec7d83616407e87c779854c21ec6e538c04bf0",
   "git_dirty": true,
   "served_models": {},
   "token_usage": {
@@ -158,6 +158,26 @@
     "wilson_95": [
      0.93,
      0.994
+    ]
+   }
+  },
+  "all_questions": {
+   "heldout_all": {
+    "part": 73,
+    "whole": 80,
+    "rate": 0.912,
+    "wilson_95": [
+     0.83,
+     0.957
+    ]
+   },
+   "dev_and_heldout": {
+    "part": 171,
+    "whole": 180,
+    "rate": 0.95,
+    "wilson_95": [
+     0.908,
+     0.973
     ]
    }
   },
@@ -382,6 +402,26 @@
     "wilson_95": [
      0.946,
      0.998
+    ]
+   }
+  },
+  "all_questions": {
+   "heldout_all": {
+    "part": 73,
+    "whole": 80,
+    "rate": 0.912,
+    "wilson_95": [
+     0.83,
+     0.957
+    ]
+   },
+   "dev_and_heldout": {
+    "part": 172,
+    "whole": 180,
+    "rate": 0.956,
+    "wilson_95": [
+     0.915,
+     0.977
     ]
    }
   },

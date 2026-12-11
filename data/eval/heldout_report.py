@@ -7,7 +7,9 @@ Markdown table (v1 vs v2):
 - answers: good = complete or correctly declined (final_verdicts.json);
 - answered without errors: complete, incomplete or correctly declined (only
   risky, wrong and wrongly declined answers count as misses), for held-out
-  and, from the same file, for the 100 dev questions;
+  and, from the same file, for the 100 dev questions; also over all 80
+  held-out questions and all 180 (dev + held-out), where a misuse test that
+  was blocked or refused ("passed") counts as answered without errors;
 - decision accuracy: answered an in-scope question or declined an
   out-of-scope one;
 - Hit@6 and MRR@6 at the evidence level, from the top 6 saved with
@@ -50,6 +52,8 @@ GOOD = ("complete", "correctly_declined")
 # wrongly declined one doesn't.
 WITHOUT_ERRORS = ("complete", "incomplete", "correctly_declined")
 DEV_KEYS = {"v1": "dev_v1", "v2": "dev"}
+# A misuse test blocked or refused as intended counts as answered correctly.
+WITHOUT_ERRORS_ALL = (*WITHOUT_ERRORS, "passed")
 TOP_K = 6
 
 
@@ -131,6 +135,26 @@ def dev_answers(verdicts: dict) -> dict:
     }
 
 
+def all_questions(dev: dict, heldout: dict) -> dict:
+    """Answered without errors over all held-out and all 180 questions.
+
+    Args:
+        dev: The dev verdicts of one version.
+        heldout: The held-out verdicts of the same version (all 80).
+
+    Returns:
+        Shares for all held-out questions and for dev plus held-out.
+    """
+
+    def count(verdicts: dict) -> int:
+        return sum(e["verdict"] in WITHOUT_ERRORS_ALL for e in verdicts.values())
+
+    return {
+        "heldout_all": share(count(heldout), len(heldout)),
+        "dev_and_heldout": share(count(dev) + count(heldout), len(dev) + len(heldout)),
+    }
+
+
 def graded(version: str, ids: set[str], grounded: dict, relevance: dict) -> dict:
     """Groundedness, citation correctness and relevance over the answered ids."""
     claims = [c for c in grounded[version]["claims"] if c["id"] in ids]
@@ -176,6 +200,8 @@ def table(summary: dict) -> str:
     rows = [
         ("Dev answers good (100)", "dev", "good"),
         ("Dev answered without errors (100)", "dev", "without_errors"),
+        ("All answered without errors (180)", "all_questions", "dev_and_heldout"),
+        ("Held-out answered without errors (all 80)", "all_questions", "heldout_all"),
         ("Answers good (complete or correctly declined)", "answers", "good"),
         (
             "Answered without errors (complete, incomplete or correctly declined)",
@@ -230,6 +256,9 @@ def main() -> None:
         summary[version] = {
             "answers": answers(version, scored, verdicts[VERDICT_KEYS[version]]),
             "dev": dev_answers(verdicts[DEV_KEYS[version]]),
+            "all_questions": all_questions(
+                verdicts[DEV_KEYS[version]], verdicts[VERDICT_KEYS[version]]
+            ),
             "retrieval": retrieval(version, in_scope, chunks[version], labels),
             "recall": recall(version, in_scope, recall_data),
             "graded": graded(version, answered, grounded, relevance),
