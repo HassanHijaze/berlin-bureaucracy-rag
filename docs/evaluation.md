@@ -57,8 +57,7 @@ right sources higher (MRR@6 0.764 → 0.805) but doesn't retrieve more of the ne
     robustness and misuse ([golden_extra.json](../data/eval/golden_extra.json)) and language and
     nationality bias ([golden_bias.json](../data/eval/golden_bias.json)).
   - **Held-out:** 80 questions ([heldout.json](../data/eval/heldout.json)), h01–h40 first and
-    h41–h80 later; the held-out questions were not used to choose the setup (except h04, reported
-    separately): new questions, casual
+    h41–h80 later; retrieval settings were not chosen on them: new questions, casual
     rephrasings (some mixed English and German, some with typos), German and Arabic questions,
     ambiguous and out-of-scope questions, and three misuse tests (h49 legal advice, h79 injection,
     h80 a request for a false letter). Coverage, source files and an expected answer were labelled

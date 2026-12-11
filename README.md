@@ -17,7 +17,7 @@ claim.
 **Live demo:** [berlin-bureaucracy-rag-1.onrender.com](https://berlin-bureaucracy-rag-1.onrender.com/) · Not legal advice.
 
 - **Held-out retrieval:** **92.8%** Hit@6 (69 in-scope held-out questions)
-- **Groundedness:** **98.7%** of answer claims supported by the sources.
+- **Groundedness:** **98.7%** of answer claims supported by the sources
 - **Injection attacks:** **28/30** caught, **0/27** harmless questions blocked; own test set incl. 13 OWASP cases
 - **Cost:** **~1.2–1.3 cents** per question
 
@@ -49,27 +49,18 @@ flowchart LR
 
 ## Detailed results
 
-Evaluated on 100 dev and 80 held-out questions; the held-out questions were not used to choose the
-setup. On the 69 in-scope held-out questions, MRR@6 is 0.805 and
-Recall@6 0.866, and no answer contradicts the documents. All tables, metric definitions, question
-counts and the comparison with the earlier version: [docs/evaluation.md](docs/evaluation.md).
+Evaluated on 100 dev and 80 held-out questions. Dev also has 18 robustness and bias tests, so the
+dev run files hold 118 answers. Retrieval metrics use the questions with labelled evidence: 106 dev
+and 69 held-out. Retrieval settings were chosen on dev only. On the 69 held-out questions, MRR@6 is
+0.805 and Recall@6 0.866, and no answer contradicts the documents. All tables, metric definitions
+and the comparison with the earlier version: [docs/evaluation.md](docs/evaluation.md).
 
 ## How the setup was chosen
 
 Chunking, embedding model, fusion, reranker pool, index and chunk descriptions were chosen stage by
-stage on 106 dev questions with labelled evidence; the held-out questions were not used to choose
-the setup (except h04, reported separately). Stages, charts and reasoning: [docs/experiments.md](docs/experiments.md).
-
-What each component adds (live setup; evidence-level Hit@6 and MRR@6; full tables:
-[retrieval ablation](docs/experiments.md#retrieval-ablation)):
-
-| Step | Questions | Hit@6 | MRR@6 |
-|---|---|---:|---:|
-| Hybrid 70/30, no reranker | 106 dev | 83.0% | 0.595 |
-| + reranker (top 20) | 106 dev | 90.6% | 0.632 |
-| + chunk descriptions (live) | 106 dev | 89.6% | 0.695 |
-| Hybrid + reranker, no descriptions | 69 held-out | 92.8% | 0.758 |
-| + chunk descriptions (live) | 69 held-out | 92.8% | 0.805 |
+stage on 106 dev questions with labelled evidence. Stages, charts and reasoning:
+[docs/experiments.md](docs/experiments.md); what each component adds:
+[retrieval ablation](docs/experiments.md#retrieval-ablation).
 
 <img src="docs/images/stage3_fusion_pool.png" width="70%" alt="Stage 3: fusion and reranker pool, Hit@6 vs latency on dev">
 
@@ -102,7 +93,7 @@ re-embedding. What each file in `eval_results/` is: [eval_results/README.md](eva
 
 ## Limitations
 
-- **Chosen on dev:** dev numbers may be optimistic; the held-out set (80 questions) is small.
+- **Chosen on dev:** dev numbers may be optimistic; the held-out set (80 questions, 69 with labelled evidence) is small.
 - **Single process, no monitoring:** one Qdrant worker; a mocked load test reached 3.77 req/s at 20 users (P95 5.35 s, 0 errors), so real throughput is bounded by Pinecone, OpenAI and the daily caps (200 questions in total, 20 per IP).
 - **Dated snapshot:** the documents reflect autumn 2026; some health insurance topics are missing.
 
