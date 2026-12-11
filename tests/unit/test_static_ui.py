@@ -115,3 +115,11 @@ def test_reply_without_sources_gets_no_source_count_tag(page):
     body = function_body(page, "renderAnswer")
 
     assert ": data.sources.length" in body
+
+
+def test_limit_errors_show_the_servers_message_escaped(page):
+    body = function_body(page, "renderError")
+
+    # The server says which daily limit was hit (the demo's or the visitor's).
+    assert "message = detail ||" in body
+    assert "escapeHtml(message)" in body

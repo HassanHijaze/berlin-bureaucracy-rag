@@ -303,7 +303,9 @@ no paid calls. Answer cache off, daily limit lifted, 3 requests per user, 0 erro
 - The single Qdrant process is not a bottleneck at this level.
 - The real limits are external: Pinecone's free plan (60 requests per minute, exceeded above
   ~1 request/s sustained, and 500 requests per month; beyond either, answers use the 70/30 fused
-  order), OpenAI's rate limits, and the app's daily cap of 200 requests.
+  order), OpenAI's rate limits, and the app's daily caps: 200 requests in total and 20 per client IP
+  (taken from the first `X-Forwarded-For` value, which a client can fake, so the global cap is the
+  real bound). The load test lifts both.
 - Not measured: the local CPU reranker (`--reranker local`), which does real work on every
   question and would lower these numbers.
 

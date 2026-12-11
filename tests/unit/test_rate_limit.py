@@ -1,10 +1,17 @@
 import re
 import threading
 import time
+from types import SimpleNamespace
 
 import pytest
 
-from berlin_rag.api.rate_limit import DailyRequestLimiter, utc_today
+from berlin_rag.api.rate_limit import (
+    CLIENT_LIMIT,
+    GLOBAL_LIMIT,
+    DailyRequestLimiter,
+    client_ip,
+    utc_today,
+)
 
 
 @pytest.fixture
@@ -77,3 +84,80 @@ def test_concurrent_acquires_never_exceed_the_limit():
 
     assert results.count(True) == limit
     assert limiter.requests_today == limit
+
+
+def test_per_client_limit_blocks_one_client_but_not_others(calendar):
+    limiter = DailyRequestLimiter(
+        limit=10, today=lambda: calendar["today"], per_client_limit=2
+    )
+
+    assert limiter.acquire("1.2.3.4") is None
+    assert limiter.acquire("1.2.3.4") is None
+    assert limiter.acquire("1.2.3.4") == CLIENT_LIMIT
+    assert limiter.acquire("5.6.7.8") is None
+    # A refused request is not counted.
+    assert limiter.requests_today == 3
+
+
+def test_global_limit_is_checked_before_the_client_limit(calendar):
+    limiter = DailyRequestLimiter(
+        limit=2, today=lambda: calendar["today"], per_client_limit=5
+    )
+    limiter.acquire("a")
+    limiter.acquire("b")
+
+    assert limiter.acquire("c") == GLOBAL_LIMIT
+    assert limiter.try_acquire("c") is False
+
+
+def test_per_client_counts_reset_on_a_new_day(calendar):
+    limiter = DailyRequestLimiter(
+        limit=10, today=lambda: calendar["today"], per_client_limit=1
+    )
+    limiter.acquire("1.2.3.4")
+    assert limiter.acquire("1.2.3.4") == CLIENT_LIMIT
+
+    calendar["today"] = "2026-11-03"
+
+    assert limiter.acquire("1.2.3.4") is None
+
+
+def test_concurrent_acquires_never_exceed_the_per_client_limit():
+    per_client, threads = 3, 64
+    limiter = DailyRequestLimiter(
+        limit=1000, today=slow_today, per_client_limit=per_client
+    )
+    start = threading.Barrier(threads)
+    results = []
+
+    def acquire():
+        start.wait()
+        results.append(limiter.acquire("1.2.3.4"))
+
+    workers = [threading.Thread(target=acquire) for _ in range(threads)]
+    for worker in workers:
+        worker.start()
+    for worker in workers:
+        worker.join()
+
+    assert results.count(None) == per_client
+    assert results.count(CLIENT_LIMIT) == threads - per_client
+    assert limiter.requests_today == per_client
+
+
+@pytest.mark.parametrize(
+    ("headers", "host", "expected"),
+    [
+        ({"x-forwarded-for": "203.0.113.7, 10.0.0.1"}, "10.0.0.2", "203.0.113.7"),
+        ({"x-forwarded-for": " 198.51.100.4 "}, "10.0.0.2", "198.51.100.4"),
+        ({}, "192.0.2.9", "192.0.2.9"),
+        ({"x-forwarded-for": ""}, "192.0.2.9", "192.0.2.9"),
+        ({}, None, "unknown"),
+    ],
+)
+def test_client_ip_prefers_the_first_forwarded_address(headers, host, expected):
+    request = SimpleNamespace(
+        headers=headers, client=SimpleNamespace(host=host) if host else None
+    )
+
+    assert client_ip(request) == expected

@@ -17,7 +17,7 @@ from ..citations import readable, strip_citations
 from ..config import INDEX_HTML, TOP_K
 from ..generation.answer import AnswerGenerator
 from ..generation.prompts import REFUSAL_TEXT
-from .rate_limit import DailyRequestLimiter
+from .rate_limit import CLIENT_LIMIT, DailyRequestLimiter, client_ip
 from .schemas import Answer, Health, Question, Source
 
 logger = logging.getLogger(__name__)
@@ -71,12 +71,16 @@ def build_sources(citations: list[str], refused: bool) -> list[Source]:
 
 @router.post("/ask", response_model=Answer)
 def ask(
-    body: Question, answer_generator: AnswerGeneratorDep, limiter: LimiterDep
+    body: Question,
+    request: Request,
+    answer_generator: AnswerGeneratorDep,
+    limiter: LimiterDep,
 ) -> Answer:
     """Answer one question from the corpus.
 
     Args:
         body: The request body containing the question.
+        request: The incoming request, for the client IP of the per-IP limit.
         answer_generator: The shared answer generator.
         limiter: The shared daily request limiter.
 
@@ -85,18 +89,37 @@ def ask(
         and which reranker ordered the sources.
 
     Raises:
-        HTTPException: 400 for an empty question, 429 when today's request
-            limit is reached, and 502 if the language model call fails.
+        HTTPException: 400 for an empty question, 429 when today's global or
+            per-IP request limit is reached, and 502 if the language model
+            call fails.
     """
     question = body.question.strip()
     if not question:
         raise HTTPException(status_code=400, detail="The question is empty.")
 
-    # Check and count in one locked step, so concurrent requests can't
-    # overshoot the limit.
-    if not limiter.try_acquire():
+    # Check and count both limits in one locked step, so concurrent requests
+    # can't overshoot either.
+    # TEMP: log the raw header once to check Render's X-Forwarded-For format;
+    # remove after the deploy check (it logs client IPs).
+    logger.info(  # TEMP
+        "X-Forwarded-For: %r", request.headers.get("x-forwarded-for")  # TEMP
+    )  # TEMP
+    refused_by = limiter.acquire(client_ip(request))
+    if refused_by == CLIENT_LIMIT:
         raise HTTPException(
-            status_code=429, detail="Daily request limit reached. Try again tomorrow."
+            status_code=429,
+            detail=(
+                f"You have reached the limit of {limiter.per_client_limit} questions"
+                " per day. Please try again tomorrow."
+            ),
+        )
+    if refused_by is not None:
+        raise HTTPException(
+            status_code=429,
+            detail=(
+                "The daily question limit for this demo has been reached. "
+                "Please try again tomorrow."
+            ),
         )
 
     started = time.time()

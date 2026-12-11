@@ -114,6 +114,40 @@ def test_daily_limit_blocks_requests(client, model_reply, limiter):
     assert health["requests_served"] == DAILY_REQUEST_LIMIT
 
 
+def test_per_ip_limit_blocks_one_visitor_with_a_clear_message(client, model_reply):
+    original_limiter = client.app.state.limiter
+    client.app.state.limiter = DailyRequestLimiter(per_client_limit=2)
+    first_visitor = {"X-Forwarded-For": "203.0.113.7, 10.0.0.1"}
+    try:
+        codes = [
+            client.post("/ask", json={"question": "How long?"}, headers=first_visitor)
+            for _ in range(3)
+        ]
+        other = client.post(
+            "/ask",
+            json={"question": "How long?"},
+            headers={"X-Forwarded-For": "198.51.100.4"},
+        )
+    finally:
+        client.app.state.limiter = original_limiter
+
+    assert [r.status_code for r in codes] == [200, 200, 429]
+    assert codes[2].json() == {
+        "detail": "You have reached the limit of 2 questions per day. "
+        "Please try again tomorrow."
+    }
+    assert other.status_code == 200
+
+
+def test_global_limit_message(client, model_reply, limiter):
+    for _ in range(DAILY_REQUEST_LIMIT):
+        limiter.record()
+
+    blocked = client.post("/ask", json={"question": "One more?"})
+
+    assert blocked.json()["detail"].startswith("The daily question limit for this demo")
+
+
 def test_concurrent_requests_respect_the_daily_limit(client, monkeypatch):
     limit, requests = 5, 30
     original_limiter = client.app.state.limiter
