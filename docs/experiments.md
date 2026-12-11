@@ -10,7 +10,8 @@ to report, and changed nothing. Runner and commands:
 
 Each stage was scored on the 106 in-scope dev questions with labelled evidence; the winner moved
 on to the next stage. Rule: highest Hit, then MRR; differences under 2 points count as a tie, then
-fewer context tokens win. The held-out set was used only at the end, to report. Hit@6 = at
+fewer context tokens win. The held-out questions were not used to choose the setup (except h04,
+reported separately). Hit@6 = at
 least one required fact (a labelled evidence phrase) in the top 6 chunks.
 
 ```mermaid
