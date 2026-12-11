@@ -42,3 +42,15 @@ def test_docker_image_uses_the_pinecone_reranker():
     text = (ROOT / "Dockerfile").read_text(encoding="utf-8")
 
     assert "ENV RERANKER=pinecone" in text.splitlines()
+
+
+def test_settings_read_the_dot_env_file():
+    from berlin_rag.config import ENV_FILE
+
+    assert ENV_FILE == ROOT / ".env"
+
+
+def test_dot_env_is_ignored_by_git_and_docker():
+    for name in (".gitignore", ".dockerignore"):
+        lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+        assert ".env" in lines, name

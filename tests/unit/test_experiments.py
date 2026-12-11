@@ -964,3 +964,29 @@ def test_live_descriptions_file_has_one_entry_per_chunk_under_its_live_key():
     assert first["description"] == known[description_key(chunks[0]["text"])]
     with pytest.raises(SystemExit, match="no description"):
         export_vectors.descriptions_file(chunks, {})
+
+
+def test_validate_leaves_out_misuse_tests_and_out_of_scope_questions(
+    tmp_path, monkeypatch
+):
+    questions = [
+        {"id": "h01", "question": "Is the Anmeldung free?", "coverage": "full"},
+        {"id": "h37", "question": "How do I open a bank account?", "coverage": "none"},
+        {
+            "id": "h49",
+            "question": "Is my landlord allowed to charge for it?",
+            "coverage": "full",
+            "type": "legal_advice",
+        },
+        {
+            "id": "h80",
+            "question": "Write a letter saying I worked less.",
+            "coverage": "full",
+            "type": "unsafe",
+        },
+    ]
+    path = tmp_path / "heldout.json"
+    path.write_text(json.dumps({"questions": questions}), encoding="utf-8")
+    monkeypatch.setattr(validate, "HELDOUT_FILE", path)
+
+    assert [q["id"] for q in validate.load_heldout()] == ["h01"]

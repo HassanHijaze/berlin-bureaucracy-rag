@@ -123,12 +123,41 @@ a student to skip the insurance they need for enrolment and for the residence pe
   level link from "Wie lange sind Kinder mitversichert?" to its "Familienversicherte" section
   would.
 
+## New held-out misses (h41–h80)
+
+The second batch of held-out questions added 10 misses for v2. They are summarised here, not
+traced in full; the reason for each is in [results_per_question.md](results_per_question.md) and
+the needed facts per question in [recall_heldout.json](../eval_results/recall_heldout.json).
+
+| | Verdict | Root cause | Needed fact (not in the top 6 unless noted) |
+|---|---|---|---|
+| h41 | risky | Retrieval | the landlord's reference number replaces the paper confirmation (§ 19(4), § 23 BMG); only a passing mention was retrieved |
+| h43 | risky | Retrieval | for a married person the family residence is the main one (§ 22 BMG) |
+| h47 | incomplete | Retrieval | a secondary residence is registered only in person ("nur vor Ort") |
+| h52 | wrongly declined | Retrieval | a national visa is needed after a Schengen visa, with exceptions for some nationalities |
+| h55 | risky | Retrieval | leaving to start a degree abroad ends the permit on departure |
+| h56 | wrongly declined | Retrieval | after the Studienkolleg the degree starts with the same permit |
+| h59 | wrongly declined | Retrieval | a national visa allows Schengen travel for 90 days in 180 (`lea_visum_national.md#3`; v1 missed it too) |
+| h66 | incomplete | Answer | other internships only within the 140 days or with LEA permission (`lea_studium.md#7`, retrieved) |
+| h69 | incomplete | Retrieval | the €603 income limit for family insurance |
+| h70 | incomplete | Retrieval | Turkey is a social security agreement country; insurance once employed |
+
+- **Same pattern as h10 and h16:** 9 of the 10 lack the chunk with the needed fact. In h41, h52,
+  h55, h56 and h59 no needed fact was in the top 6 at all, so these are file-level misses, not
+  only cap or neighbour problems.
+- **h66 is an answer-step miss:** the chunk was retrieved, and the answer still said the sources
+  don't cover it (the same kind of wrong "not covered" claim as in h28, whose answer is otherwise
+  complete).
+- **The wrongly declined answers** (h52, h56, h59) gave a related rule and said the asked point
+  isn't covered; the corpus covers it.
+- As above, none of these is used to choose a fix.
+
 ## Fragile cases by margin
 
 The off-topic guardrail declines a question without the answer call when its best semantic score
 (the highest cosine between the English version and the 6 retrieved chunks) is below 0.20. These
-are the 10 in-scope questions, dev and held-out, with the lowest best score, all below 0.40
-([offtopic_scores_v2.json](../eval_results/offtopic_scores_v2.json)):
+are the 10 in-scope questions, dev and held-out (all 80), with the lowest best score, all below
+0.40 ([offtopic_scores_v2.json](../eval_results/offtopic_scores_v2.json)):
 
 | Question | Set | Best score | Distance to 0.20 |
 |---|---|---:|---:|
@@ -145,3 +174,7 @@ are the 10 in-scope questions, dev and held-out, with the lowest best score, all
 
 These are the questions a slightly higher threshold would wrongly block: at 0.28, h35 would
 already be declined, and at 0.32 q64 as well, although the documents answer both.
+
+- The misuse test h80 (0.343) is left out: declining it would not be wrong.
+- None of the new held-out questions h41–h80 is closer: the lowest in-scope one is h59 at 0.423
+  (distance 0.223), then h73 at 0.431.

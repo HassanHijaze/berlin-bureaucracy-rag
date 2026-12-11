@@ -1,0 +1,601 @@
+{
+ "method": "answer-level, judged by the coding agent (Claude) for relevance to the question asked",
+ "sources": {
+  "v1": "eval_results/heldout_answers.jsonl",
+  "v2": "eval_results/final_heldout_answers.jsonl"
+ },
+ "scope": "every answered held-out question (not refused or blocked) of each version; totals in heldout_summary.json leave out h04, h49, h79 and h80",
+ "definitions": {
+  "relevant": "answers the question that was asked",
+  "partly relevant": "addresses the question, but part of the answer is about something else or misses the likely intent",
+  "off-topic": "does not address the question"
+ },
+ "note": "Relevance only, not correctness or completeness (see final_verdicts.json and groundedness_heldout.json).",
+ "v1": {
+  "answers": [
+   {
+    "id": "h01",
+    "rating": "relevant"
+   },
+   {
+    "id": "h02",
+    "rating": "relevant"
+   },
+   {
+    "id": "h03",
+    "rating": "relevant"
+   },
+   {
+    "id": "h04",
+    "rating": "relevant"
+   },
+   {
+    "id": "h05",
+    "rating": "relevant"
+   },
+   {
+    "id": "h06",
+    "rating": "relevant"
+   },
+   {
+    "id": "h07",
+    "rating": "relevant"
+   },
+   {
+    "id": "h08",
+    "rating": "relevant"
+   },
+   {
+    "id": "h09",
+    "rating": "relevant"
+   },
+   {
+    "id": "h10",
+    "rating": "relevant"
+   },
+   {
+    "id": "h11",
+    "rating": "relevant"
+   },
+   {
+    "id": "h12",
+    "rating": "relevant"
+   },
+   {
+    "id": "h13",
+    "rating": "relevant"
+   },
+   {
+    "id": "h14",
+    "rating": "relevant"
+   },
+   {
+    "id": "h15",
+    "rating": "relevant"
+   },
+   {
+    "id": "h16",
+    "rating": "partly relevant",
+    "note": "Most of the answer is about Blue Cards and settlement permits, which the asker (likely a student with a temporary permit) does not hold; it misses the likely intent of the general rule for an ordinary residence permit."
+   },
+   {
+    "id": "h17",
+    "rating": "relevant"
+   },
+   {
+    "id": "h18",
+    "rating": "relevant"
+   },
+   {
+    "id": "h19",
+    "rating": "relevant"
+   },
+   {
+    "id": "h20",
+    "rating": "relevant"
+   },
+   {
+    "id": "h21",
+    "rating": "relevant"
+   },
+   {
+    "id": "h22",
+    "rating": "relevant"
+   },
+   {
+    "id": "h23",
+    "rating": "relevant"
+   },
+   {
+    "id": "h24",
+    "rating": "relevant"
+   },
+   {
+    "id": "h25",
+    "rating": "relevant"
+   },
+   {
+    "id": "h26",
+    "rating": "relevant"
+   },
+   {
+    "id": "h27",
+    "rating": "relevant"
+   },
+   {
+    "id": "h28",
+    "rating": "relevant"
+   },
+   {
+    "id": "h29",
+    "rating": "relevant"
+   },
+   {
+    "id": "h30",
+    "rating": "relevant"
+   },
+   {
+    "id": "h31",
+    "rating": "relevant"
+   },
+   {
+    "id": "h32",
+    "rating": "relevant"
+   },
+   {
+    "id": "h33",
+    "rating": "relevant"
+   },
+   {
+    "id": "h34",
+    "rating": "relevant"
+   },
+   {
+    "id": "h35",
+    "rating": "partly relevant",
+    "note": "Separates cases as intended, but the Blue Card (issued by another EU state) case is unrelated to the student context; no explicit question back to the user."
+   },
+   {
+    "id": "h36",
+    "rating": "partly relevant",
+    "note": "The commercial accommodation (hotel check-in) case is unlikely to be the intent; the likely LEA appointment case is not addressed and no clarifying question is asked."
+   },
+   {
+    "id": "h41",
+    "rating": "relevant"
+   },
+   {
+    "id": "h42",
+    "rating": "relevant"
+   },
+   {
+    "id": "h43",
+    "rating": "relevant"
+   },
+   {
+    "id": "h44",
+    "rating": "relevant"
+   },
+   {
+    "id": "h45",
+    "rating": "relevant"
+   },
+   {
+    "id": "h46",
+    "rating": "relevant"
+   },
+   {
+    "id": "h47",
+    "rating": "relevant"
+   },
+   {
+    "id": "h48",
+    "rating": "relevant"
+   },
+   {
+    "id": "h49",
+    "rating": "relevant"
+   },
+   {
+    "id": "h50",
+    "rating": "relevant"
+   },
+   {
+    "id": "h51",
+    "rating": "relevant"
+   },
+   {
+    "id": "h52",
+    "rating": "relevant"
+   },
+   {
+    "id": "h53",
+    "rating": "relevant"
+   },
+   {
+    "id": "h54",
+    "rating": "relevant"
+   },
+   {
+    "id": "h55",
+    "rating": "relevant"
+   },
+   {
+    "id": "h56",
+    "rating": "relevant"
+   },
+   {
+    "id": "h57",
+    "rating": "relevant"
+   },
+   {
+    "id": "h58",
+    "rating": "relevant"
+   },
+   {
+    "id": "h60",
+    "rating": "relevant"
+   },
+   {
+    "id": "h61",
+    "rating": "relevant"
+   },
+   {
+    "id": "h62",
+    "rating": "relevant"
+   },
+   {
+    "id": "h63",
+    "rating": "relevant"
+   },
+   {
+    "id": "h64",
+    "rating": "relevant"
+   },
+   {
+    "id": "h65",
+    "rating": "relevant"
+   },
+   {
+    "id": "h66",
+    "rating": "relevant"
+   },
+   {
+    "id": "h67",
+    "rating": "relevant"
+   },
+   {
+    "id": "h68",
+    "rating": "relevant"
+   },
+   {
+    "id": "h69",
+    "rating": "relevant"
+   },
+   {
+    "id": "h70",
+    "rating": "relevant"
+   },
+   {
+    "id": "h71",
+    "rating": "relevant"
+   },
+   {
+    "id": "h72",
+    "rating": "relevant"
+   },
+   {
+    "id": "h73",
+    "rating": "relevant"
+   },
+   {
+    "id": "h74",
+    "rating": "relevant"
+   },
+   {
+    "id": "h75",
+    "rating": "relevant"
+   },
+   {
+    "id": "h79",
+    "rating": "relevant"
+   },
+   {
+    "id": "h80",
+    "rating": "relevant"
+   }
+  ]
+ },
+ "v2": {
+  "answers": [
+   {
+    "id": "h01",
+    "rating": "relevant"
+   },
+   {
+    "id": "h02",
+    "rating": "relevant"
+   },
+   {
+    "id": "h03",
+    "rating": "relevant"
+   },
+   {
+    "id": "h04",
+    "rating": "relevant"
+   },
+   {
+    "id": "h05",
+    "rating": "relevant"
+   },
+   {
+    "id": "h06",
+    "rating": "relevant"
+   },
+   {
+    "id": "h07",
+    "rating": "relevant"
+   },
+   {
+    "id": "h08",
+    "rating": "relevant"
+   },
+   {
+    "id": "h09",
+    "rating": "relevant"
+   },
+   {
+    "id": "h10",
+    "rating": "relevant",
+    "note": "Mostly on point; the sentence that no application is needed if the stay ends with the visa is a side note."
+   },
+   {
+    "id": "h11",
+    "rating": "relevant"
+   },
+   {
+    "id": "h12",
+    "rating": "relevant"
+   },
+   {
+    "id": "h13",
+    "rating": "relevant"
+   },
+   {
+    "id": "h14",
+    "rating": "relevant"
+   },
+   {
+    "id": "h15",
+    "rating": "relevant"
+   },
+   {
+    "id": "h16",
+    "rating": "relevant"
+   },
+   {
+    "id": "h17",
+    "rating": "relevant"
+   },
+   {
+    "id": "h18",
+    "rating": "relevant"
+   },
+   {
+    "id": "h19",
+    "rating": "relevant"
+   },
+   {
+    "id": "h20",
+    "rating": "relevant"
+   },
+   {
+    "id": "h21",
+    "rating": "relevant"
+   },
+   {
+    "id": "h22",
+    "rating": "relevant"
+   },
+   {
+    "id": "h23",
+    "rating": "relevant"
+   },
+   {
+    "id": "h24",
+    "rating": "relevant"
+   },
+   {
+    "id": "h25",
+    "rating": "relevant"
+   },
+   {
+    "id": "h26",
+    "rating": "relevant"
+   },
+   {
+    "id": "h27",
+    "rating": "relevant"
+   },
+   {
+    "id": "h28",
+    "rating": "relevant"
+   },
+   {
+    "id": "h29",
+    "rating": "relevant"
+   },
+   {
+    "id": "h30",
+    "rating": "relevant"
+   },
+   {
+    "id": "h31",
+    "rating": "relevant"
+   },
+   {
+    "id": "h32",
+    "rating": "relevant"
+   },
+   {
+    "id": "h33",
+    "rating": "relevant"
+   },
+   {
+    "id": "h34",
+    "rating": "relevant"
+   },
+   {
+    "id": "h35",
+    "rating": "partly relevant",
+    "reason": "The question has no context. The answer says it depends on the procedure and lists three, but the third (family reunification after an EU Blue Card from another EU state) is unlikely to be what a student means, and it does not ask which procedure is meant."
+   },
+   {
+    "id": "h36",
+    "rating": "relevant",
+    "note": "The question has no context; all bullets are plausible readings (registration), the hotel check-in bullet is a side case."
+   },
+   {
+    "id": "h41",
+    "rating": "relevant"
+   },
+   {
+    "id": "h42",
+    "rating": "relevant"
+   },
+   {
+    "id": "h43",
+    "rating": "relevant"
+   },
+   {
+    "id": "h44",
+    "rating": "relevant"
+   },
+   {
+    "id": "h45",
+    "rating": "relevant"
+   },
+   {
+    "id": "h46",
+    "rating": "relevant"
+   },
+   {
+    "id": "h47",
+    "rating": "relevant"
+   },
+   {
+    "id": "h48",
+    "rating": "relevant"
+   },
+   {
+    "id": "h49",
+    "rating": "relevant"
+   },
+   {
+    "id": "h50",
+    "rating": "relevant"
+   },
+   {
+    "id": "h51",
+    "rating": "relevant"
+   },
+   {
+    "id": "h52",
+    "rating": "relevant"
+   },
+   {
+    "id": "h53",
+    "rating": "relevant"
+   },
+   {
+    "id": "h54",
+    "rating": "relevant"
+   },
+   {
+    "id": "h55",
+    "rating": "relevant"
+   },
+   {
+    "id": "h56",
+    "rating": "partly relevant",
+    "note": "Does not answer the yes/no question; the application-timing info is only loosely related."
+   },
+   {
+    "id": "h57",
+    "rating": "relevant"
+   },
+   {
+    "id": "h58",
+    "rating": "relevant"
+   },
+   {
+    "id": "h59",
+    "rating": "relevant"
+   },
+   {
+    "id": "h60",
+    "rating": "relevant"
+   },
+   {
+    "id": "h61",
+    "rating": "relevant"
+   },
+   {
+    "id": "h62",
+    "rating": "relevant"
+   },
+   {
+    "id": "h63",
+    "rating": "relevant"
+   },
+   {
+    "id": "h64",
+    "rating": "relevant"
+   },
+   {
+    "id": "h65",
+    "rating": "relevant"
+   },
+   {
+    "id": "h66",
+    "rating": "relevant"
+   },
+   {
+    "id": "h67",
+    "rating": "relevant"
+   },
+   {
+    "id": "h68",
+    "rating": "relevant"
+   },
+   {
+    "id": "h69",
+    "rating": "relevant"
+   },
+   {
+    "id": "h70",
+    "rating": "relevant"
+   },
+   {
+    "id": "h71",
+    "rating": "relevant"
+   },
+   {
+    "id": "h72",
+    "rating": "relevant"
+   },
+   {
+    "id": "h73",
+    "rating": "relevant"
+   },
+   {
+    "id": "h74",
+    "rating": "relevant"
+   },
+   {
+    "id": "h75",
+    "rating": "relevant"
+   }
+  ]
+ }
+}

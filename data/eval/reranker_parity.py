@@ -198,7 +198,7 @@ def main(argv: list[str]) -> int:
         f"the local model {RERANK_MODEL} is loaded."
     )
     if to_request and key is None:
-        sys.exit("PINECONE_API_KEY is not set (API.env or environment).")
+        sys.exit("PINECONE_API_KEY is not set (.env or environment).")
     if not yes:
         print("Dry run: rerun with --yes to rerank.")
         return 0

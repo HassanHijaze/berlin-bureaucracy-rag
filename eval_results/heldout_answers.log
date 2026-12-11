@@ -1,0 +1,448 @@
+2026-12-11 12:16:14,919 INFO berlin_rag.retrieval.embeddings: Using cached vectors: C:\Users\Hassan\Desktop\berlin-bureaucracy-rag\data\cache\vectors_7e8826f98a4c4f7f.npy
+2026-12-11 12:16:14,921 INFO berlin_rag.generation.answer: Active reranker: local (bge-reranker-v2-m3 loads on the first question, ~2.3 GB of memory)
+2026-12-11 12:16:16,788 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:16,798 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 232 input + 64 output tokens, cost $0.000195
+2026-12-11 12:16:16,798 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.836 s
+2026-12-11 12:16:16,984 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:16:16,987 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 37 input + 0 output tokens, cost $0.000001
+2026-12-11 12:16:16,987 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.190 s
+2026-12-11 12:16:16,991 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.007 s
+2026-12-11 12:16:24,260 INFO sentence_transformers.base.model: No device provided, using cuda:0
+2026-12-11 12:16:24,457 INFO httpx2: HTTP Request: HEAD https://huggingface.co/BAAI/bge-reranker-v2-m3/resolve/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e/modules.json "HTTP/1.1 404 Not Found"
+2026-12-11 12:16:24,457 INFO sentence_transformers.base.model: No modules.json found for BAAI/bge-reranker-v2-m3, initializing a new CrossEncoder model.
+2026-12-11 12:16:27,303 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/tree/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-11 12:16:27,438 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/tree/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-11 12:16:29,305 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3 "HTTP/1.1 200 OK"
+2026-12-11 12:16:32,572 INFO berlin_rag.retrieval.rerank: Timing reranker: 15.575 s
+2026-12-11 12:16:36,254 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:36,254 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1935 input + 299 output tokens, cost $0.013720
+2026-12-11 12:16:36,254 INFO berlin_rag.generation.answer: Timing answer: 3.690 s
+2026-12-11 12:16:37,405 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:37,421 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 213 input + 45 output tokens, cost $0.000157
+2026-12-11 12:16:37,421 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.098 s
+2026-12-11 12:16:37,604 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:16:37,605 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 17 input + 0 output tokens, cost $0.000000
+2026-12-11 12:16:37,605 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.182 s
+2026-12-11 12:16:37,605 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:16:39,911 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.298 s
+2026-12-11 12:16:44,281 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:44,281 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1822 input + 308 output tokens, cost $0.013448
+2026-12-11 12:16:44,281 INFO berlin_rag.generation.answer: Timing answer: 4.378 s
+2026-12-11 12:16:45,666 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:45,666 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 221 input + 50 output tokens, cost $0.000168
+2026-12-11 12:16:45,666 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.379 s
+2026-12-11 12:16:45,811 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:16:45,811 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 28 input + 0 output tokens, cost $0.000001
+2026-12-11 12:16:45,811 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.146 s
+2026-12-11 12:16:45,825 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:16:48,168 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.343 s
+2026-12-11 12:16:50,576 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:50,576 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1815 input + 140 output tokens, cost $0.010060
+2026-12-11 12:16:50,576 INFO berlin_rag.generation.answer: Timing answer: 2.416 s
+2026-12-11 12:16:51,760 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:51,760 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 232 input + 55 output tokens, cost $0.000181
+2026-12-11 12:16:51,776 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.190 s
+2026-12-11 12:16:51,925 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:16:51,925 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 35 input + 0 output tokens, cost $0.000001
+2026-12-11 12:16:51,925 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.152 s
+2026-12-11 12:16:51,938 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:16:54,458 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.527 s
+2026-12-11 12:16:55,930 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:55,930 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1983 input + 80 output tokens, cost $0.009532
+2026-12-11 12:16:55,930 INFO berlin_rag.generation.answer: Timing answer: 1.479 s
+2026-12-11 12:16:57,013 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:16:57,013 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 219 input + 44 output tokens, cost $0.000158
+2026-12-11 12:16:57,013 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.069 s
+2026-12-11 12:16:57,197 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:16:57,197 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 24 input + 0 output tokens, cost $0.000000
+2026-12-11 12:16:57,197 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.186 s
+2026-12-11 12:16:57,197 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:16:59,481 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.282 s
+2026-12-11 12:17:01,735 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:01,735 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1954 input + 138 output tokens, cost $0.010576
+2026-12-11 12:17:01,735 INFO berlin_rag.generation.answer: Timing answer: 2.253 s
+2026-12-11 12:17:02,887 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:02,903 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 215 input + 40 output tokens, cost $0.000150
+2026-12-11 12:17:02,903 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.158 s
+2026-12-11 12:17:03,049 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:03,049 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 19 input + 0 output tokens, cost $0.000000
+2026-12-11 12:17:03,049 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.150 s
+2026-12-11 12:17:03,065 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:17:05,423 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.359 s
+2026-12-11 12:17:06,823 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:06,823 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1933 input + 63 output tokens, cost $0.008992
+2026-12-11 12:17:06,823 INFO berlin_rag.generation.answer: Timing answer: 1.400 s
+2026-12-11 12:17:08,072 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:08,089 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 229 input + 53 output tokens, cost $0.000176
+2026-12-11 12:17:08,089 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.266 s
+2026-12-11 12:17:08,234 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:08,234 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 34 input + 0 output tokens, cost $0.000001
+2026-12-11 12:17:08,234 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.147 s
+2026-12-11 12:17:08,248 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:17:10,771 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.534 s
+2026-12-11 12:17:14,794 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:14,794 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1811 input + 232 output tokens, cost $0.011884
+2026-12-11 12:17:14,794 INFO berlin_rag.generation.answer: Timing answer: 4.023 s
+2026-12-11 12:17:16,026 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:16,026 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 220 input + 51 output tokens, cost $0.000170
+2026-12-11 12:17:16,026 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.225 s
+2026-12-11 12:17:16,171 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:16,171 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 28 input + 0 output tokens, cost $0.000001
+2026-12-11 12:17:16,171 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.149 s
+2026-12-11 12:17:16,194 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.006 s
+2026-12-11 12:17:18,533 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.354 s
+2026-12-11 12:17:20,147 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:20,147 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1838 input + 81 output tokens, cost $0.008972
+2026-12-11 12:17:20,147 INFO berlin_rag.generation.answer: Timing answer: 1.601 s
+2026-12-11 12:17:21,379 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:21,379 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 220 input + 55 output tokens, cost $0.000176
+2026-12-11 12:17:21,379 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.234 s
+2026-12-11 12:17:21,508 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:21,508 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 25 input + 0 output tokens, cost $0.000000
+2026-12-11 12:17:21,508 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.135 s
+2026-12-11 12:17:21,524 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:17:23,963 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.451 s
+2026-12-11 12:17:26,502 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:26,502 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2082 input + 195 output tokens, cost $0.012228
+2026-12-11 12:17:26,502 INFO berlin_rag.generation.answer: Timing answer: 2.537 s
+2026-12-11 12:17:27,537 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:27,537 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 217 input + 44 output tokens, cost $0.000157
+2026-12-11 12:17:27,537 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.025 s
+2026-12-11 12:17:27,685 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:27,685 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 21 input + 0 output tokens, cost $0.000000
+2026-12-11 12:17:27,685 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.149 s
+2026-12-11 12:17:27,696 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:17:30,135 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.438 s
+2026-12-11 12:17:31,622 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:31,622 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1793 input + 48 output tokens, cost $0.008132
+2026-12-11 12:17:31,622 INFO berlin_rag.generation.answer: Timing answer: 1.492 s
+2026-12-11 12:17:33,030 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:33,030 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 225 input + 57 output tokens, cost $0.000181
+2026-12-11 12:17:33,030 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.412 s
+2026-12-11 12:17:33,368 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:33,368 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 31 input + 0 output tokens, cost $0.000001
+2026-12-11 12:17:33,368 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.337 s
+2026-12-11 12:17:33,389 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.007 s
+2026-12-11 12:17:35,879 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.490 s
+2026-12-11 12:17:39,302 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:39,302 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1922 input + 127 output tokens, cost $0.010228
+2026-12-11 12:17:39,302 INFO berlin_rag.generation.answer: Timing answer: 3.427 s
+2026-12-11 12:17:40,775 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:40,775 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 222 input + 54 output tokens, cost $0.000175
+2026-12-11 12:17:40,775 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.480 s
+2026-12-11 12:17:40,920 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:40,920 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 28 input + 0 output tokens, cost $0.000001
+2026-12-11 12:17:40,920 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.140 s
+2026-12-11 12:17:40,935 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:17:43,429 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.492 s
+2026-12-11 12:17:46,389 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:46,389 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1876 input + 218 output tokens, cost $0.011864
+2026-12-11 12:17:46,389 INFO berlin_rag.generation.answer: Timing answer: 2.966 s
+2026-12-11 12:17:47,505 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:47,505 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 208 input + 39 output tokens, cost $0.000146
+2026-12-11 12:17:47,505 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.112 s
+2026-12-11 12:17:47,651 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:47,651 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 12 input + 0 output tokens, cost $0.000000
+2026-12-11 12:17:47,651 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.152 s
+2026-12-11 12:17:47,667 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-11 12:17:49,972 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.311 s
+2026-12-11 12:17:51,879 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:51,879 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1776 input + 94 output tokens, cost $0.008984
+2026-12-11 12:17:51,879 INFO berlin_rag.generation.answer: Timing answer: 1.904 s
+2026-12-11 12:17:52,827 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:52,827 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 210 input + 36 output tokens, cost $0.000142
+2026-12-11 12:17:52,827 INFO berlin_rag.retrieval.expansion: Timing expansion: 0.953 s
+2026-12-11 12:17:52,989 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:52,989 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 16 input + 0 output tokens, cost $0.000000
+2026-12-11 12:17:52,989 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.159 s
+2026-12-11 12:17:53,004 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-11 12:17:55,357 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.356 s
+2026-12-11 12:17:56,783 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:56,783 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2145 input + 34 output tokens, cost $0.009260
+2026-12-11 12:17:56,783 INFO berlin_rag.generation.answer: Timing answer: 1.428 s
+2026-12-11 12:17:58,190 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:17:58,190 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 224 input + 60 output tokens, cost $0.000186
+2026-12-11 12:17:58,190 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.405 s
+2026-12-11 12:17:58,386 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:17:58,386 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 28 input + 0 output tokens, cost $0.000001
+2026-12-11 12:17:58,386 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.195 s
+2026-12-11 12:17:58,395 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:18:00,928 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.539 s
+2026-12-11 12:18:02,450 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:02,450 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1951 input + 53 output tokens, cost $0.008864
+2026-12-11 12:18:02,450 INFO berlin_rag.generation.answer: Timing answer: 1.516 s
+2026-12-11 12:18:03,834 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:03,842 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 221 input + 59 output tokens, cost $0.000183
+2026-12-11 12:18:03,843 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.385 s
+2026-12-11 12:18:03,981 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:03,982 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 27 input + 0 output tokens, cost $0.000001
+2026-12-11 12:18:03,982 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.140 s
+2026-12-11 12:18:03,994 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.006 s
+2026-12-11 12:18:06,429 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.440 s
+2026-12-11 12:18:09,297 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:09,298 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2062 input + 150 output tokens, cost $0.011248
+2026-12-11 12:18:09,298 INFO berlin_rag.generation.answer: Timing answer: 2.865 s
+2026-12-11 12:18:10,418 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:10,418 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 211 input + 31 output tokens, cost $0.000134
+2026-12-11 12:18:10,418 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.124 s
+2026-12-11 12:18:10,667 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:10,667 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 13 input + 0 output tokens, cost $0.000000
+2026-12-11 12:18:10,667 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.245 s
+2026-12-11 12:18:10,667 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:18:12,952 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.290 s
+2026-12-11 12:18:14,425 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:14,425 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1815 input + 67 output tokens, cost $0.008600
+2026-12-11 12:18:14,425 INFO berlin_rag.generation.answer: Timing answer: 1.463 s
+2026-12-11 12:18:15,508 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:15,524 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 221 input + 45 output tokens, cost $0.000160
+2026-12-11 12:18:15,524 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.098 s
+2026-12-11 12:18:15,686 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:15,686 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 18 input + 0 output tokens, cost $0.000000
+2026-12-11 12:18:15,686 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.172 s
+2026-12-11 12:18:15,710 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:18:18,072 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.362 s
+2026-12-11 12:18:19,649 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:19,649 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1906 input + 75 output tokens, cost $0.009124
+2026-12-11 12:18:19,649 INFO berlin_rag.generation.answer: Timing answer: 1.583 s
+2026-12-11 12:18:21,010 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:21,010 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 216 input + 52 output tokens, cost $0.000170
+2026-12-11 12:18:21,010 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.362 s
+2026-12-11 12:18:21,140 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:21,140 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 20 input + 0 output tokens, cost $0.000000
+2026-12-11 12:18:21,140 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.128 s
+2026-12-11 12:18:21,158 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.006 s
+2026-12-11 12:18:23,576 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.425 s
+2026-12-11 12:18:26,865 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:26,865 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1817 input + 61 output tokens, cost $0.008488
+2026-12-11 12:18:26,865 INFO berlin_rag.generation.answer: Timing answer: 3.284 s
+2026-12-11 12:18:27,928 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:27,928 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 213 input + 41 output tokens, cost $0.000151
+2026-12-11 12:18:27,930 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.061 s
+2026-12-11 12:18:28,070 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:28,070 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 16 input + 0 output tokens, cost $0.000000
+2026-12-11 12:18:28,070 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.146 s
+2026-12-11 12:18:28,083 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:18:30,430 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.351 s
+2026-12-11 12:18:35,975 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:35,975 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1920 input + 507 output tokens, cost $0.017820
+2026-12-11 12:18:35,975 INFO berlin_rag.generation.answer: Timing answer: 5.548 s
+2026-12-11 12:18:37,190 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:37,206 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 224 input + 52 output tokens, cost $0.000173
+2026-12-11 12:18:37,206 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.222 s
+2026-12-11 12:18:37,336 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:37,336 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 28 input + 0 output tokens, cost $0.000001
+2026-12-11 12:18:37,336 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.137 s
+2026-12-11 12:18:37,351 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.006 s
+2026-12-11 12:18:39,753 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.399 s
+2026-12-11 12:18:42,792 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:42,792 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2102 input + 94 output tokens, cost $0.010288
+2026-12-11 12:18:42,792 INFO berlin_rag.generation.answer: Timing answer: 3.047 s
+2026-12-11 12:18:43,994 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:43,995 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 225 input + 62 output tokens, cost $0.000189
+2026-12-11 12:18:43,995 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.192 s
+2026-12-11 12:18:44,313 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:44,314 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 34 input + 0 output tokens, cost $0.000001
+2026-12-11 12:18:44,314 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.319 s
+2026-12-11 12:18:44,326 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.007 s
+2026-12-11 12:18:46,709 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.383 s
+2026-12-11 12:18:49,032 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:49,033 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1959 input + 90 output tokens, cost $0.009636
+2026-12-11 12:18:49,033 INFO berlin_rag.generation.answer: Timing answer: 2.324 s
+2026-12-11 12:18:50,284 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:50,292 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 222 input + 54 output tokens, cost $0.000175
+2026-12-11 12:18:50,293 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.258 s
+2026-12-11 12:18:50,465 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:50,466 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 26 input + 0 output tokens, cost $0.000001
+2026-12-11 12:18:50,466 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.173 s
+2026-12-11 12:18:50,475 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:18:52,923 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.459 s
+2026-12-11 12:18:54,547 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:54,547 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1952 input + 80 output tokens, cost $0.009408
+2026-12-11 12:18:54,547 INFO berlin_rag.generation.answer: Timing answer: 1.621 s
+2026-12-11 12:18:55,725 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:18:55,725 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 222 input + 52 output tokens, cost $0.000172
+2026-12-11 12:18:55,725 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.173 s
+2026-12-11 12:18:55,937 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:18:55,937 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 28 input + 0 output tokens, cost $0.000001
+2026-12-11 12:18:55,937 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.210 s
+2026-12-11 12:18:55,950 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.007 s
+2026-12-11 12:18:58,443 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.491 s
+2026-12-11 12:19:00,146 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:00,146 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2060 input + 52 output tokens, cost $0.009280
+2026-12-11 12:19:00,146 INFO berlin_rag.generation.answer: Timing answer: 1.714 s
+2026-12-11 12:19:01,168 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:01,168 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 215 input + 41 output tokens, cost $0.000152
+2026-12-11 12:19:01,168 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.014 s
+2026-12-11 12:19:01,330 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:01,330 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 19 input + 0 output tokens, cost $0.000000
+2026-12-11 12:19:01,330 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.159 s
+2026-12-11 12:19:01,330 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:19:03,724 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.395 s
+2026-12-11 12:19:06,582 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:06,582 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1945 input + 154 output tokens, cost $0.010860
+2026-12-11 12:19:06,582 INFO berlin_rag.generation.answer: Timing answer: 2.857 s
+2026-12-11 12:19:07,747 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:07,747 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 219 input + 55 output tokens, cost $0.000176
+2026-12-11 12:19:07,747 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.164 s
+2026-12-11 12:19:07,909 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:07,909 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 24 input + 0 output tokens, cost $0.000000
+2026-12-11 12:19:07,909 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.151 s
+2026-12-11 12:19:07,919 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:19:10,332 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.422 s
+2026-12-11 12:19:14,409 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:14,409 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1910 input + 329 output tokens, cost $0.014220
+2026-12-11 12:19:14,409 INFO berlin_rag.generation.answer: Timing answer: 4.069 s
+2026-12-11 12:19:15,640 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:15,640 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 226 input + 55 output tokens, cost $0.000178
+2026-12-11 12:19:15,640 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.238 s
+2026-12-11 12:19:15,814 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:15,814 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 28 input + 0 output tokens, cost $0.000001
+2026-12-11 12:19:15,814 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.176 s
+2026-12-11 12:19:15,838 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.006 s
+2026-12-11 12:19:18,246 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.421 s
+2026-12-11 12:19:19,895 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:19,895 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1924 input + 102 output tokens, cost $0.009736
+2026-12-11 12:19:19,895 INFO berlin_rag.generation.answer: Timing answer: 1.640 s
+2026-12-11 12:19:21,038 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:21,038 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 220 input + 50 output tokens, cost $0.000168
+2026-12-11 12:19:21,038 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.142 s
+2026-12-11 12:19:21,165 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:21,165 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 24 input + 0 output tokens, cost $0.000000
+2026-12-11 12:19:21,165 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.134 s
+2026-12-11 12:19:21,185 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:19:23,465 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.292 s
+2026-12-11 12:19:26,659 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:26,659 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1996 input + 218 output tokens, cost $0.012344
+2026-12-11 12:19:26,659 INFO berlin_rag.generation.answer: Timing answer: 3.192 s
+2026-12-11 12:19:27,861 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:27,861 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 219 input + 49 output tokens, cost $0.000166
+2026-12-11 12:19:27,861 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.197 s
+2026-12-11 12:19:28,004 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:28,004 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 23 input + 0 output tokens, cost $0.000000
+2026-12-11 12:19:28,004 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.149 s
+2026-12-11 12:19:28,019 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:19:30,348 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.322 s
+2026-12-11 12:19:34,437 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:34,437 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1958 input + 361 output tokens, cost $0.015052
+2026-12-11 12:19:34,437 INFO berlin_rag.generation.answer: Timing answer: 4.088 s
+2026-12-11 12:19:35,674 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:35,674 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 224 input + 51 output tokens, cost $0.000171
+2026-12-11 12:19:35,674 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.252 s
+2026-12-11 12:19:35,817 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:35,817 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 29 input + 0 output tokens, cost $0.000001
+2026-12-11 12:19:35,817 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.136 s
+2026-12-11 12:19:35,833 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:19:38,380 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.556 s
+2026-12-11 12:19:43,062 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:43,062 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1978 input + 369 output tokens, cost $0.015292
+2026-12-11 12:19:43,062 INFO berlin_rag.generation.answer: Timing answer: 4.684 s
+2026-12-11 12:19:44,056 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:44,076 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 213 input + 36 output tokens, cost $0.000143
+2026-12-11 12:19:44,076 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.002 s
+2026-12-11 12:19:44,218 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:44,218 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 17 input + 0 output tokens, cost $0.000000
+2026-12-11 12:19:44,218 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.151 s
+2026-12-11 12:19:44,234 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-11 12:19:46,625 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.389 s
+2026-12-11 12:19:49,543 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:49,543 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1978 input + 164 output tokens, cost $0.011192
+2026-12-11 12:19:49,559 INFO berlin_rag.generation.answer: Timing answer: 2.933 s
+2026-12-11 12:19:50,641 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:50,641 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 220 input + 41 output tokens, cost $0.000154
+2026-12-11 12:19:50,641 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.093 s
+2026-12-11 12:19:50,846 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:50,846 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 21 input + 0 output tokens, cost $0.000000
+2026-12-11 12:19:50,846 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.200 s
+2026-12-11 12:19:50,855 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:19:53,120 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.266 s
+2026-12-11 12:19:54,986 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:54,986 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1997 input + 72 output tokens, cost $0.009428
+2026-12-11 12:19:54,986 INFO berlin_rag.generation.answer: Timing answer: 1.873 s
+2026-12-11 12:19:56,170 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:19:56,170 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 219 input + 43 output tokens, cost $0.000156
+2026-12-11 12:19:56,170 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.181 s
+2026-12-11 12:19:56,376 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:19:56,376 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 22 input + 0 output tokens, cost $0.000000
+2026-12-11 12:19:56,376 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.200 s
+2026-12-11 12:19:56,392 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:19:58,585 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.197 s
+2026-12-11 12:20:00,207 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:00,207 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2031 input + 83 output tokens, cost $0.009784
+2026-12-11 12:20:00,207 INFO berlin_rag.generation.answer: Timing answer: 1.623 s
+2026-12-11 12:20:02,379 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:02,395 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 217 input + 51 output tokens, cost $0.000168
+2026-12-11 12:20:02,395 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.278 s
+2026-12-11 12:20:02,537 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:20:02,537 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 21 input + 0 output tokens, cost $0.000000
+2026-12-11 12:20:02,537 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.145 s
+2026-12-11 12:20:02,537 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:20:04,857 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.307 s
+2026-12-11 12:20:06,243 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:06,243 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2010 input + 40 output tokens, cost $0.008840
+2026-12-11 12:20:06,243 INFO berlin_rag.generation.answer: Timing answer: 1.386 s
+2026-12-11 12:20:07,393 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:07,393 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 226 input + 62 output tokens, cost $0.000190
+2026-12-11 12:20:07,393 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.151 s
+2026-12-11 12:20:07,517 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:20:07,519 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 31 input + 0 output tokens, cost $0.000001
+2026-12-11 12:20:07,519 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.122 s
+2026-12-11 12:20:07,519 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:20:09,857 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.328 s
+2026-12-11 12:20:11,777 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:11,777 INFO berlin_rag.usage: Usage answer (gpt-5.6): 2019 input + 86 output tokens, cost $0.009796
+2026-12-11 12:20:11,777 INFO berlin_rag.generation.answer: Timing answer: 1.930 s
+2026-12-11 12:20:13,435 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:13,435 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 209 input + 39 output tokens, cost $0.000146
+2026-12-11 12:20:13,435 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.180 s
+2026-12-11 12:20:13,593 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:20:13,593 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 13 input + 0 output tokens, cost $0.000000
+2026-12-11 12:20:13,593 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.159 s
+2026-12-11 12:20:13,609 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:20:15,961 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.352 s
+2026-12-11 12:20:17,417 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:17,432 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1847 input + 12 output tokens, cost $0.007628
+2026-12-11 12:20:17,432 INFO berlin_rag.generation.answer: Timing answer: 1.470 s
+2026-12-11 12:20:18,648 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:18,664 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 208 input + 38 output tokens, cost $0.000144
+2026-12-11 12:20:18,664 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.232 s
+2026-12-11 12:20:18,807 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:20:18,823 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 12 input + 0 output tokens, cost $0.000000
+2026-12-11 12:20:18,823 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.158 s
+2026-12-11 12:20:18,831 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.003 s
+2026-12-11 12:20:21,097 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.266 s
+2026-12-11 12:20:22,017 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:22,017 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1852 input + 12 output tokens, cost $0.007648
+2026-12-11 12:20:22,017 INFO berlin_rag.generation.answer: Timing answer: 0.920 s
+2026-12-11 12:20:23,220 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:23,222 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 212 input + 43 output tokens, cost $0.000154
+2026-12-11 12:20:23,222 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.203 s
+2026-12-11 12:20:23,376 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:20:23,376 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 22 input + 0 output tokens, cost $0.000000
+2026-12-11 12:20:23,376 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.164 s
+2026-12-11 12:20:23,392 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.004 s
+2026-12-11 12:20:25,779 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.384 s
+2026-12-11 12:20:26,799 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:26,799 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1851 input + 12 output tokens, cost $0.007644
+2026-12-11 12:20:26,799 INFO berlin_rag.generation.answer: Timing answer: 1.021 s
+2026-12-11 12:20:27,799 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:27,799 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 226 input + 39 output tokens, cost $0.000153
+2026-12-11 12:20:27,799 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.001 s
+2026-12-11 12:20:27,933 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:20:27,935 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 15 input + 0 output tokens, cost $0.000000
+2026-12-11 12:20:27,935 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.133 s
+2026-12-11 12:20:27,943 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.005 s
+2026-12-11 12:20:30,415 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.478 s
+2026-12-11 12:20:34,950 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:34,950 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1886 input + 290 output tokens, cost $0.013344
+2026-12-11 12:20:34,950 INFO berlin_rag.generation.answer: Timing answer: 4.540 s
+2026-12-11 12:20:36,193 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:36,209 INFO berlin_rag.usage: Usage expansion (gpt-4.1-mini): 227 input + 62 output tokens, cost $0.000190
+2026-12-11 12:20:36,209 INFO berlin_rag.retrieval.expansion: Timing expansion: 1.246 s
+2026-12-11 12:20:36,368 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-11 12:20:36,368 INFO berlin_rag.usage: Usage embedding (text-embedding-3-small): 36 input + 0 output tokens, cost $0.000001
+2026-12-11 12:20:36,368 INFO berlin_rag.retrieval.hybrid: Timing embedding: 0.158 s
+2026-12-11 12:20:36,380 INFO berlin_rag.retrieval.hybrid: Timing first-stage search: 0.006 s
+2026-12-11 12:20:38,797 INFO berlin_rag.retrieval.rerank: Timing reranker: 2.419 s
+2026-12-11 12:20:43,498 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 12:20:43,498 INFO berlin_rag.usage: Usage answer (gpt-5.6): 1935 input + 377 output tokens, cost $0.015280
+2026-12-11 12:20:43,498 INFO berlin_rag.generation.answer: Timing answer: 4.702 s

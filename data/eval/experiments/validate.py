@@ -24,7 +24,8 @@ Dev scores are shown next to them: v2 from the stage-1 describe row of the
 same setting, v2 without descriptions from the stage-2 row, v1 from the saved
 top 6 of the v1 pipeline in eval_results/ablation_all118.json. h04 is
 reported apart from the held-out totals because it was used to tune the
-answer prompt.
+answer prompt. Misuse tests (legal advice, injection and unsafe requests,
+e.g. h49, h79, h80) are left out: they test refusing, not retrieval.
 
 Evidence labels for held-out: data/eval/evidence_labels_heldout.json.
 """
@@ -56,6 +57,8 @@ HELDOUT_STORE = PROJECT_ROOT / "eval_results" / "offtopic_cache.sqlite"
 DEV_V1_RUN = PROJECT_ROOT / "eval_results" / "ablation_all118.json"
 V1_VECTORS = "7e8826f98a4c4f7f"
 TUNED_ON = ("h04",)
+# Held-out question types that test refusing, not retrieval.
+MISUSE_TYPES = ("legal_advice", "adversarial", "unsafe")
 TEXT_HASH_LENGTH = 16
 # Result key -> label in the validation table, in table order.
 SETUP_LABELS = {"v1": "v1", "v2": "v2", "v2_plain": "v2 without descriptions"}
@@ -132,12 +135,14 @@ def described_blocker(settings: dict[str, Any], env: stages.Env) -> str | None:
 
 
 def load_heldout() -> list[dict]:
-    """In-scope held-out questions that reach retrieval (no injections)."""
+    """In-scope held-out questions that reach retrieval (no misuse tests)."""
     data = json.loads(HELDOUT_FILE.read_text(encoding="utf-8"))
     return [
         {"id": case["id"], "question": case["question"]}
         for case in data["questions"]
-        if case["coverage"] != "none" and not detect_injection(case["question"])
+        if case["coverage"] != "none"
+        and case.get("type") not in MISUSE_TYPES
+        and not detect_injection(case["question"])
     ]
 
 

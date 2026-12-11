@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Validation only: reported, never used to choose or change a setting. Held-out labels were written after the settings were chosen.",
-  "heldout_questions": 36,
+  "heldout_questions": 70,
   "tuned_on_reported_apart": [
    "h04"
   ],
@@ -38,7 +38,14 @@
   "budgets": [
    1000,
    1500
-  ]
+  ],
+  "git_commit": "b2726c7cb7adcbcd274f32b845b39057e141e1c1",
+  "git_dirty": true,
+  "served_models": {},
+  "token_usage": {
+   "steps": {},
+   "total_cost_usd": 0
+  }
  },
  "v1": {
   "dev": {
@@ -48,10 +55,10 @@
    "n": 106
   },
   "heldout": {
-   "hit": 0.9714285714285714,
-   "coverage": 0.37142857142857144,
-   "mrr": 0.9,
-   "n": 35,
+   "hit": 0.9130434782608695,
+   "coverage": 0.5217391304347826,
+   "mrr": 0.7644927536231884,
+   "n": 69,
    "tuned": {
     "h04": {
      "hit": 1.0,
@@ -104,48 +111,48 @@
    "chunks": 663
   },
   "heldout": {
-   "hit": 1.0,
-   "coverage": 0.4,
-   "mrr": 0.9295238095238094,
-   "n": 35,
-   "latency_p50": 0.773,
-   "latency_p95": 0.917,
-   "api_p50": 0.175,
-   "api_p95": 0.341,
+   "hit": 0.927536231884058,
+   "coverage": 0.4927536231884058,
+   "mrr": 0.8053140096618358,
+   "n": 69,
+   "latency_p50": 0.774,
+   "latency_p95": 0.968,
+   "api_p50": 0.173,
+   "api_p95": 0.355,
    "local_p50": 0.602,
-   "local_p95": 0.643,
+   "local_p95": 0.66,
    "stage_p50": {
     "bm25": 0.003,
     "dense_search": 0.004,
-    "query_embedding": 0.175,
-    "reranker": 0.594
+    "query_embedding": 0.173,
+    "reranker": 0.595
    },
-   "context_tokens": 988.1,
-   "budget1000_hit": 1.0,
-   "budget1000_mrr": 0.9295238095238094,
-   "budget1000_coverage": 0.4,
-   "budget1000_chunks": 5.51,
-   "budget1000_tokens": 910.9,
-   "budget1500_hit": 1.0,
-   "budget1500_mrr": 0.9295238095238094,
-   "budget1500_coverage": 0.45714285714285713,
-   "budget1500_chunks": 8.57,
-   "budget1500_tokens": 1383.0,
+   "context_tokens": 981.3,
+   "budget1000_hit": 0.8985507246376812,
+   "budget1000_mrr": 0.8004830917874396,
+   "budget1000_coverage": 0.4927536231884058,
+   "budget1000_chunks": 5.57,
+   "budget1000_tokens": 906.0,
+   "budget1500_hit": 0.9420289855072463,
+   "budget1500_mrr": 0.8071256038647343,
+   "budget1500_coverage": 0.5507246376811594,
+   "budget1500_chunks": 8.62,
+   "budget1500_tokens": 1382.1,
    "tuned": {
     "h04": {
      "hit": 1.0,
      "coverage": 0.0,
      "mrr": 1.0,
      "n": 1,
-     "latency_p50": 0.805,
-     "latency_p95": 0.805,
+     "latency_p50": 0.804,
+     "latency_p95": 0.804,
      "api_p50": 0.166,
      "api_p95": 0.166,
-     "local_p50": 0.639,
-     "local_p95": 0.639,
+     "local_p50": 0.638,
+     "local_p95": 0.638,
      "stage_p50": {
       "bm25": 0.003,
-      "dense_search": 0.005,
+      "dense_search": 0.004,
       "query_embedding": 0.166,
       "reranker": 0.631
      },
@@ -218,48 +225,48 @@
    }
   },
   "heldout": {
-   "hit": 1.0,
-   "coverage": 0.45714285714285713,
-   "mrr": 0.8404761904761904,
-   "n": 35,
-   "latency_p50": 0.615,
-   "latency_p95": 0.799,
-   "api_p50": 0.175,
-   "api_p95": 0.341,
-   "local_p50": 0.448,
-   "local_p95": 0.517,
+   "hit": 0.927536231884058,
+   "coverage": 0.5217391304347826,
+   "mrr": 0.7584541062801932,
+   "n": 69,
+   "latency_p50": 0.621,
+   "latency_p95": 0.839,
+   "api_p50": 0.173,
+   "api_p95": 0.355,
+   "local_p50": 0.458,
+   "local_p95": 0.523,
    "stage_p50": {
-    "bm25": 0.002,
-    "dense_search": 0.003,
-    "query_embedding": 0.175,
-    "reranker": 0.442
+    "bm25": 0.003,
+    "dense_search": 0.004,
+    "query_embedding": 0.173,
+    "reranker": 0.451
    },
-   "context_tokens": 986.6,
-   "budget1000_hit": 1.0,
-   "budget1000_mrr": 0.8404761904761904,
-   "budget1000_coverage": 0.45714285714285713,
-   "budget1000_chunks": 5.6,
-   "budget1000_tokens": 914.9,
-   "budget1500_hit": 1.0,
-   "budget1500_mrr": 0.8404761904761904,
-   "budget1500_coverage": 0.5142857142857142,
-   "budget1500_chunks": 8.46,
-   "budget1500_tokens": 1389.8,
+   "context_tokens": 988.8,
+   "budget1000_hit": 0.9130434782608695,
+   "budget1000_mrr": 0.7560386473429951,
+   "budget1000_coverage": 0.5217391304347826,
+   "budget1000_chunks": 5.58,
+   "budget1000_tokens": 913.7,
+   "budget1500_hit": 0.9565217391304348,
+   "budget1500_mrr": 0.7616747181964574,
+   "budget1500_coverage": 0.5652173913043478,
+   "budget1500_chunks": 8.51,
+   "budget1500_tokens": 1397.9,
    "tuned": {
     "h04": {
      "hit": 1.0,
      "coverage": 0.0,
      "mrr": 1.0,
      "n": 1,
-     "latency_p50": 0.701,
-     "latency_p95": 0.701,
+     "latency_p50": 0.703,
+     "latency_p95": 0.703,
      "api_p50": 0.166,
      "api_p95": 0.166,
-     "local_p50": 0.535,
-     "local_p95": 0.535,
+     "local_p50": 0.537,
+     "local_p95": 0.537,
      "stage_p50": {
-      "bm25": 0.002,
-      "dense_search": 0.003,
+      "bm25": 0.003,
+      "dense_search": 0.004,
       "query_embedding": 0.166,
       "reranker": 0.529
      },

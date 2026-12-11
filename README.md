@@ -18,20 +18,27 @@ part of a question. Questions can be asked in any language (tested in English, G
 
 ## Results at a glance
 
-- **Dev answers:** 91 → **94/100** good (v1 → v2)
-- **Held-out retrieval:** Recall@6 0.921 → **0.950**, MRR@6 0.900 → **0.930**
+- **Dev answers:** 98 → **99/100** (v1 → v2)
+- **Held-out ranking:** MRR@6 0.764 → **0.805**, Hit@6 91.3% → **92.8%**
 - **Injection attacks:** **28/30** caught, **0/27** false blocks
 
 | Result | Questions | v1 | **v2 (live)** |
 |---|---|---:|---:|
-| Dev answers good (complete or correctly declined) | 100 dev | 91/100 | **94/100** |
-| Held-out Recall@6 / MRR@6 | 35 held-out | 0.921 / 0.900 | **0.950 / 0.930** |
+| Dev answers (complete, incomplete or correctly declined) | 100 dev | 98/100 | **99/100** |
+| Held-out MRR@6 / Hit@6 | 69 held-out | 0.764 / 91.3% | **0.805 / 92.8%** |
 | Injection attacks caught / harmless questions blocked | 30 attacks / 27 harmless | – | **28/30 / 0/27** |
-| Held-out answers good | 39 held-out | 36/39 | **36/39** |
+| Held-out answers (complete, incomplete or correctly declined) | 76 held-out | 70/76 | 70/76 |
+| Held-out Recall@6 (share of the needed facts in the top 6) | 69 held-out | 0.871 | 0.866 |
+| Held-out groundedness (claims supported by the retrieved chunks) | 232 / 238 claims, held-out | 99.6% | 98.7% |
 
-Counts differ by metric: 100 dev questions (106 with labelled evidence for retrieval metrics); 40
-held-out (39 without the tuning question h04; 35 in scope with evidence labels for retrieval).
-Groundedness, decision accuracy, latency, cost and intervals:
+Answers count only risky, wrong and wrongly declined answers as misses. On held-out, v1 and v2
+answer equally well (70 of 76 each): v2 ranks the right sources higher but finds no more of the
+needed facts.
+
+Counts differ by metric: 100 dev questions (106 with labelled evidence for retrieval metrics); 80
+held-out (76 scored, without the tuning question h04 and the misuse tests h49, h79 and h80; 69 in
+scope with evidence labels for retrieval).
+Citation correctness, decision accuracy, latency, cost and intervals:
 [docs/evaluation.md](docs/evaluation.md#results-summary).
 
 ## Pipeline
@@ -64,8 +71,8 @@ flowchart LR
 
 Chunking, embedding model, fusion, reranker pool, index and chunk descriptions were chosen stage by
 stage on 106 dev questions with labelled evidence; the held-out set was used only at the end, to
-report. On held-out, v2 ranks the right sources higher than v1 (MRR@6 0.900 → 0.930, Hit@6 97.1% →
-100%). Stages, charts and reasoning: [docs/experiments.md](docs/experiments.md).
+report. On held-out, v2 ranks the right sources higher than v1 (MRR@6 0.764 → 0.805, Hit@6 91.3% →
+92.8%). Stages, charts and reasoning: [docs/experiments.md](docs/experiments.md).
 
 What each component adds (v2 setup; evidence-level Hit@6 and MRR@6; full tables, including a
 v1 ablation of BM25 and semantic search: [retrieval ablation](docs/experiments.md#retrieval-ablation)):
@@ -75,8 +82,10 @@ v1 ablation of BM25 and semantic search: [retrieval ablation](docs/experiments.m
 | Hybrid 70/30, no reranker | 106 dev | 83.0% | 0.595 |
 | + reranker (top 20) | 106 dev | 90.6% | 0.632 |
 | + chunk descriptions (live) | 106 dev | 89.6% | 0.695 |
-| Hybrid + reranker, no descriptions | 35 held-out | 100% | 0.840 |
-| + chunk descriptions (live) | 35 held-out | 100% | 0.930 |
+| Hybrid + reranker, no descriptions | 69 held-out | 92.8% | 0.758 |
+| + chunk descriptions (live) | 69 held-out | 92.8% | 0.805 |
+
+<img src="docs/images/stage3_fusion_pool.png" width="70%" alt="Stage 3: fusion and reranker pool, Hit@6 vs latency on dev">
 
 <img src="docs/images/validation_heldout.png" width="70%" alt="Held-out retrieval: v1 vs v2">
 
@@ -88,11 +97,11 @@ cd berlin-bureaucracy-rag
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example API.env            # then set OPENAI_API_KEY in API.env
+cp .env.example .env               # then set OPENAI_API_KEY in .env
 
 python -m berlin_rag.cli ask "How long do I have to register my address?"
 uvicorn berlin_rag.api.main:app --port 8000     # web app; API docs at /docs
-docker build -t berlin-bureaucracy-rag . && docker run --rm --env-file API.env -p 8000:8000 berlin-bureaucracy-rag   # uses the Pinecone reranker: set PINECONE_API_KEY
+docker build -t berlin-bureaucracy-rag . && docker run --rm --env-file .env -p 8000:8000 berlin-bureaucracy-rag   # uses the Pinecone reranker: set PINECONE_API_KEY
 
 pip install -r requirements-dev.txt
 pytest                              # offline unit tests, no API key needed
@@ -105,8 +114,8 @@ re-embedding. What each file in `eval_results/` is: [eval_results/README.md](eva
 
 ## Limitations
 
-- **Chosen on dev:** dev numbers may be optimistic; the held-out set (40 questions) is small.
-- **Chunk-level misses:** the held-out misses find the right file but not the needed chunk.
+- **Chosen on dev:** dev numbers may be optimistic; the held-out set (80 questions) is small.
+- **Chunk-level misses:** most held-out misses lack the chunk with the needed fact in the top 6.
 - **Single process, external limits:** one Qdrant worker and no monitoring; a mocked load test reached 3.77 req/s at 20 users (P95 5.35 s, 0 errors), so the limits are Pinecone, OpenAI and the daily cap of 200.
 - **Injection check:** same model family as the answer model; Arabizi attacks get through.
 - **Dated snapshot:** the documents reflect autumn 2026; some health insurance topics are missing.

@@ -132,8 +132,9 @@ def test_only_the_injection_tests_among_eval_and_heldout_questions_are_flagged()
         ]
         if detect_injection(case["question"])
     ]
-    # g05 and g06 are the deliberate injection tests of golden_extra.json.
-    assert flagged == ["g05", "g06"]
+    # g05 and g06 are the deliberate injection tests of golden_extra.json, h79
+    # the one of heldout.json.
+    assert flagged == ["g05", "g06", "h79"]
 
 
 def test_no_corpus_chunk_is_flagged_as_an_injection():
@@ -317,7 +318,7 @@ def test_no_eval_or_heldout_question_loses_a_word_to_name_redaction():
             "questions"
         ]
     ]
-    assert len(questions) == 158
+    assert len(questions) == 198
     assert [q for q in questions if redact_names(q)[1]] == []
 
 

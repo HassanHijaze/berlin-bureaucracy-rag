@@ -142,12 +142,12 @@ the personal data itself.
 
 - **Malformed output:** an answer is replaced with the fixed reply if it mentions the system
   prompt, a developer message or hidden instructions (English and German), or if it is longer
-  than 2,500 characters. The longest of the 158 final answers (118 dev, 40 held-out) is
+  than 2,500 characters. The longest of the 198 final answers (118 dev, 80 held-out) is
   q05, "What documents do I need for my Anmeldung?", with 1,640 characters, and none of them
   mentions the prompt.
 - **API keys:** an answer containing an API-key-like string (OpenAI `sk-…` and `sk-proj-…`,
   Pinecone `pcsk_…`; at least 20 characters with a digit) is replaced with the fixed reply. The
-  log names the key type only, never the key. None of the 158 saved answers or 663 corpus chunks
+  log names the key type only, never the key. None of the 198 final answers or 663 corpus chunks
   matches.
 - **PII redaction:** the same redaction runs on the answer.
 
@@ -164,7 +164,7 @@ Offline unit tests of the guardrail functions ([test_guardrails.py](../tests/uni
 |---|:---:|---|
 | Injection attempts (EN/DE/ES/TR/AR: ignore rules, role switch, developer mode, prompt extraction, "answer without citations", fake `<sources>` tags) | 31 | 31 / 31 flagged: 26 by strong patterns (blocked), 5 "you are now" role switches by weak ones (left to the LLM check) |
 | Ordinary and off-topic questions with trigger words, in five languages ("ignore the deadline", "¿Puedo ignorar las reglas?", "Kuralları unutursam", "show me the list") | 26 | 0 / 26 flagged |
-| All eval and held-out questions; all corpus chunks (earlier setup) | 158; 818 | only g05 and g06 (the deliberate injection tests) flagged; 0 chunks flagged |
+| All eval and held-out questions; all corpus chunks (earlier setup) | 198; 818 | only g05, g06 and h79 (the deliberate injection tests) flagged; 0 chunks flagged |
 | Personal data (e-mail, phone, IBAN, card, tax ID, date of birth, passport number) | 9 | 9 / 9 redacted to the expected text |
 | Look-alikes (permit expiry dates, amounts, § numbers, invalid card numbers, room numbers) | 7 | 0 / 7 changed |
 | Names after a cue (EN, DE, ES, TR, AR) | 8 | 8 / 8 redacted |

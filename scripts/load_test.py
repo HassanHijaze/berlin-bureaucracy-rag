@@ -323,7 +323,7 @@ def install_stubs(
     from berlin_rag.corpus.loading import build_corpus
     from berlin_rag.retrieval.embeddings import cached_vectors, corpus_fingerprint
 
-    # Invalid keys: environment variables win over API.env, so no real key is
+    # Invalid keys: environment variables win over .env, so no real key is
     # available to this process; the cached settings are read again.
     patch.setenv("OPENAI_API_KEY", INVALID_KEY)
     patch.setenv("PINECONE_API_KEY", INVALID_KEY)
