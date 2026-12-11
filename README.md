@@ -16,7 +16,8 @@ claim.
 
 **Live demo:** [berlin-bureaucracy-rag-1.onrender.com](https://berlin-bureaucracy-rag-1.onrender.com/) · Not legal advice.
 
-- **Answers:** **172/180** answered without errors (100 dev + 80 held-out)
+- **Held-out retrieval:** **92.8%** Hit@6
+- **Groundedness:** **98.7%** of answer claims supported by the sources
 - **Injection attacks:** **28/30** caught, **0/27** harmless questions blocked
 - **Cost:** **~1.2–1.3 cents** per question
 
@@ -48,31 +49,16 @@ flowchart LR
 
 ## Detailed results
 
-| Result | Questions | Live setup |
-|---|---|---:|
-| Dev answers (complete, incomplete or correctly declined) | 100 dev | **99/100** |
-| Held-out MRR@6 / Hit@6 | 69 held-out | **0.805 / 92.8%** |
-| Injection attacks caught / harmless questions blocked | 30 attacks / 27 harmless | **28/30 / 0/27** |
-| Held-out answers (complete, incomplete or correctly declined; misuse tests blocked or refused) | 80 held-out | **73/80** (70/76 without h04, h49, h79, h80) |
-| Held-out Recall@6 (share of the needed facts in the top 6) | 69 held-out | **0.866** |
-| Held-out groundedness (claims supported by the retrieved chunks) | 238 claims, held-out | **98.7%** |
-
-Answers count as answered without errors when complete, incomplete or correctly declined; misuse
-tests (h49, h79, h80) count as correct when blocked or refused. Only risky, wrong and wrongly
-declined answers are misses. Together: 172/180 (95.6%, 95% interval 91.5%–97.7%).
-
-Counts differ by metric: 100 dev questions (106 with labelled evidence for retrieval metrics); 80
-held-out (76 scored, without the tuning question h04 and the misuse tests h49, h79 and h80; 69 in
-scope with evidence labels for retrieval).
-Citation correctness, decision accuracy, latency, cost and intervals:
-[docs/evaluation.md](docs/evaluation.md#results-summary).
-Comparison with the earlier version: [docs/evaluation.md](docs/evaluation.md#results-summary).
+Evaluated on 100 dev and 80 held-out questions; the held-out questions were not used to choose the
+setup (except h04, reported separately). On held-out, MRR@6 is 0.805 and Recall@6 0.866, and no
+answer contradicts the documents. All tables, metric definitions, question counts and the
+comparison with the earlier version: [docs/evaluation.md](docs/evaluation.md).
 
 ## How the setup was chosen
 
 Chunking, embedding model, fusion, reranker pool, index and chunk descriptions were chosen stage by
-stage on 106 dev questions with labelled evidence; the held-out set was used only at the end, to
-report. Stages, charts and reasoning: [docs/experiments.md](docs/experiments.md).
+stage on 106 dev questions with labelled evidence; the held-out questions were not used to choose
+the setup (except h04, reported separately). Stages, charts and reasoning: [docs/experiments.md](docs/experiments.md).
 
 What each component adds (live setup; evidence-level Hit@6 and MRR@6; full tables:
 [retrieval ablation](docs/experiments.md#retrieval-ablation)):

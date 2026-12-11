@@ -99,11 +99,6 @@ def ask(
 
     # Check and count both limits in one locked step, so concurrent requests
     # can't overshoot either.
-    # TEMP: log the raw header once to check Render's X-Forwarded-For format;
-    # remove after the deploy check (it logs client IPs).
-    logger.info(  # TEMP
-        "X-Forwarded-For: %r", request.headers.get("x-forwarded-for")  # TEMP
-    )  # TEMP
     refused_by = limiter.acquire(client_ip(request))
     if refused_by == CLIENT_LIMIT:
         raise HTTPException(
