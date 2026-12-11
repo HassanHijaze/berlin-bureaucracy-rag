@@ -1,6 +1,6 @@
 """Run every stage in order and pick each step's winner automatically.
 
-``python -m data.eval.experiments.run --stage all --auto --yes``
+``python -m eval.experiments.run --stage all --auto --yes``
 
 Order: import the saved expansions (free) -> stage 1 -> stage 1 rerank
 (top 5, marks the best 2) -> descriptions for the best 2 -> stage 2 on the
@@ -24,7 +24,7 @@ from . import chunkers, metrics, stages
 from .cache import load_json, save_json
 from .common import INDEX_DIR, PROJECT_ROOT
 
-ABLATION_EXPANSIONS = PROJECT_ROOT / "eval_results" / "ablation_all118.json"
+ABLATION_EXPANSIONS = PROJECT_ROOT / "eval_results" / "archive" / "ablation_all118.json"
 SELECTION_K = 6
 SETTING = ("fusion", "rerank", "cap", "twins")
 
@@ -308,7 +308,7 @@ def run_all(
         except Exception:
             print(
                 f"\nStep '{name}' failed. Fix the cause, then continue from this "
-                "step with: python -m data.eval.experiments.run --stage all "
+                "step with: python -m eval.experiments.run --stage all "
                 "--auto --yes --resume"
             )
             raise

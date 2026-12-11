@@ -5,7 +5,7 @@ Generated from [final_verdicts.json](../eval_results/final_verdicts.json); the a
 
 - Chunk IDs are `file#index` (the index of the chunk within its file).
 - Three misses are analysed in detail, and the h41–h80 misses summarised, in [failure_analysis.md](failure_analysis.md).
-- Rebuild (no API calls): `python data/eval/build_per_question.py`. The reasons are kept in that script.
+- Rebuild (no API calls): `python eval/build_per_question.py`. The reasons are kept in that script.
 
 ## Dev: 100 main questions
 

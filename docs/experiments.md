@@ -3,7 +3,7 @@
 All settings were chosen on the **dev questions** only: the in-scope questions of the main
 evaluation pool that have evidence labels (n = 106). The held-out set was used once at the end,
 to report, and changed nothing. Runner and commands:
-[data/eval/experiments/README.md](../data/eval/experiments/README.md). Raw results:
+[eval/experiments/README.md](../eval/experiments/README.md). Raw results:
 [eval_results/experiments/](../eval_results/experiments/).
 
 ## Summary
@@ -66,8 +66,8 @@ misuse tests h49 and h80); same setup and metrics.
 | + chunk descriptions (live v2) | 92.8% | **0.805** | validate.json, `v2` |
 
 **v1, dev:** v1 setup rows: the saved top 6 of each ranking in
-[ablation_all118.json](../eval_results/ablation_all118.json), re-scored at the evidence level
-on the same 106 dev questions ([v1_ablation.py](../data/eval/experiments/v1_ablation.py), saved
+[ablation_all118.json](../eval_results/archive/ablation_all118.json), re-scored at the evidence level
+on the same 106 dev questions ([v1_ablation.py](../eval/experiments/v1_ablation.py), saved
 files only, no API calls; result: [v1_ablation.json](../eval_results/experiments/v1_ablation.json)).
 Setup: v1 (section-first 750 characters with 150 overlap, chunk descriptions,
 text-embedding-3-small, top 6, at most 2 per file). Same metric and questions as the v2 dev
@@ -305,7 +305,7 @@ facts in the top 6 is the same ([evaluation.md](evaluation.md#retrieval-metrics-
 
 The guardrail declines a question without the answer call when the best cosine score of its 6
 chunks is below a threshold. Calibrated with the live retriever
-([offtopic_threshold_live.py](../data/eval/offtopic_threshold_live.py),
+([offtopic_threshold_live.py](../eval/offtopic_threshold_live.py),
 [offtopic_scores_v2.json](../eval_results/offtopic_scores_v2.json)):
 
 ![Off-topic threshold](images/offtopic_threshold.png)
@@ -323,7 +323,7 @@ chunks is below a threshold. Calibrated with the live retriever
 
 The app can rerank with Pinecone's hosted bge-reranker-v2-m3 instead of the local model
 (`RERANKER=pinecone`). Both reranked the same 20 candidates with the same text on 40 in-scope dev
-questions ([reranker_parity.py](../data/eval/reranker_parity.py),
+questions ([reranker_parity.py](../eval/reranker_parity.py),
 [reranker_parity.json](../eval_results/reranker_parity.json)): 39/40 have the same top 6 (q71
 differs), 36/40 the same order, and 40/40 the same top-1; mean overlap 0.996, Spearman of the 20
 scores 0.999 (min 0.977). No pair exceeded the local 512-token limit, and no off-topic decision
@@ -339,6 +339,6 @@ local model doesn't fit a 512 MB instance: measured with stubbed APIs
 ([measure_memory.py](../scripts/measure_memory.py)), the app peaks at ~181 MB with Pinecone and at
 ~3.4 GB once the local model loads (Windows RSS). The free Starter plan allows 500 rerank requests per
 month; beyond that, answers use the fused order (`"reranker": "fallback"`). Parity check against
-the local model (40 dev questions): `python data/eval/reranker_parity.py --yes`. Pinecone's
+the local model (40 dev questions): `python eval/reranker_parity.py --yes`. Pinecone's
 hosted bge-reranker-v2-m3 matches the local model on 39 of 40 dev questions (same top 6; same
 top-1 on all 40).

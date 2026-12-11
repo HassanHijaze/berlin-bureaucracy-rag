@@ -6,7 +6,7 @@ A runner that picks the best retrieval setup on the **dev questions only**:
 skipped. `heldout.json` is never read. Nothing here changes the live app.
 
 - **Grid:** every value is in [grid.json](grid.json). Edit it there.
-- **Labels:** [../evidence_labels.json](../evidence_labels.json) lists the exact corpus phrases
+- **Labels:** [data/eval/evidence_labels.json](../../data/eval/evidence_labels.json) lists the exact corpus phrases
   for each required fact. A chunk is a hit if it contains a phrase
   (case-insensitive, whitespace normalised).
 - **Results:** `eval_results/experiments/` holds a CSV and a JSON per stage
@@ -33,25 +33,25 @@ prices before a paid run.
 
 ```bash
 # 0. Free checks
-python -m data.eval.experiments.run --stage smoke        # live index, cached vectors, 5 questions, no API
+python -m eval.experiments.run --stage smoke        # live index, cached vectors, 5 questions, no API
 
 # Optional, free: reuse the expansions of the earlier ablation instead of paying for new ones
-python -m data.eval.experiments.run --stage expansions --import-expansions eval_results/ablation_all118.json
+python -m eval.experiments.run --stage expansions --import-expansions eval_results/archive/ablation_all118.json
 
 # 1. Chunking: 36 indexes (section / fixed / semantic x 500/750/1000/1500 x 0/150/300),
 #    scored with hybrid 70/30 -> m3 rerank of the top 20 -> top 6, cap 2, plus the
 #    equal-budget comparison. Writes stage1_tables.md (both tables sorted by Hit).
-python -m data.eval.experiments.run --stage 1 --dry-run
-python -m data.eval.experiments.run --stage 1 --yes
+python -m eval.experiments.run --stage 1 --dry-run
+python -m eval.experiments.run --stage 1 --yes
 #    Re-score from the cache only (no API calls; a missing value stops the run):
-python -m data.eval.experiments.run --stage 1 --offline
+python -m eval.experiments.run --stage 1 --offline
 #    Rerank the top 5 chunkings (bge-reranker-v2-m3, pool 80). Marks the best 2 as "selected".
-python -m data.eval.experiments.run --stage 1 --rerank --dry-run
-python -m data.eval.experiments.run --stage 1 --rerank
+python -m eval.experiments.run --stage 1 --rerank --dry-run
+python -m eval.experiments.run --stage 1 --rerank
 #    Descriptions for the chunkings you choose (paid), scored exactly like stage 1. Writes
 #    stage1_describe.md: with and without descriptions in one table (Hit/MRR at top 6 and per budget)
-python -m data.eval.experiments.run --stage 1 --describe <index> [<index> ...] --dry-run
-python -m data.eval.experiments.run --stage 1 --describe <index> [<index> ...] --yes
+python -m eval.experiments.run --stage 1 --describe <index> [<index> ...] --dry-run
+python -m eval.experiments.run --stage 1 --describe <index> [<index> ...] --yes
 #    --model and --query-form choose the embedding (default: the grid's stage-1 model and form); the
 #    table compares against rows without descriptions with the same model and form (stage 1 or 2).
 #    The described index has exactly the chunks of its base; only the embedded text gains a description.
@@ -59,25 +59,25 @@ python -m data.eval.experiments.run --stage 1 --describe <index> [<index> ...] -
 # 2. Embedding models x query form on the chosen index(es), scored exactly like stage 1
 #    (m3 on the top 20, top 6, cap 2, plus the token budgets; table in stage2_tables.md); also prints the
 #    in-scope vs out-of-scope best-score distribution per model
-python -m data.eval.experiments.run --stage 2 --index <index> --dry-run
-python -m data.eval.experiments.run --stage 2 --index <index> --yes
+python -m eval.experiments.run --stage 2 --index <index> --dry-run
+python -m eval.experiments.run --stage 2 --index <index> --yes
 
 # 3. Retrieval grid (288 rows) on the best index / model / query form from stage 2
-python -m data.eval.experiments.run --stage 3 --index <index> --model <model> --query-form <english|original> --dry-run
-python -m data.eval.experiments.run --stage 3 --index <index> --model <model> --query-form <english|original>
+python -m eval.experiments.run --stage 3 --index <index> --model <model> --query-form <english|original> --dry-run
+python -m eval.experiments.run --stage 3 --index <index> --model <model> --query-form <english|original>
 
 # 3b. faiss IVF (12 rows, plus an exact-search reference row with nlist=0) for the best stage-3 setting.
 #     --fusion/--pool/--top-k/--cap/--twins default to the stage-1 scoring; pass the stage-3 winner's.
 pip install faiss-cpu
-python -m data.eval.experiments.run --stage 3b --index <index> --model <model> --query-form <form> \
+python -m eval.experiments.run --stage 3b --index <index> --model <model> --query-form <form> \
     --fusion <w50|w70|rrf60> --pool <0|20|40|80> --top-k <k> --cap <cap> --twins <keep|one> --dry-run
 ```
 
 ### Validation on held-out (after the settings are fixed)
 
 ```bash
-python -m data.eval.experiments.run --stage validate --dry-run   # cost of anything not cached
-python -m data.eval.experiments.run --stage validate             # add --yes only if the dry-run shows a cost
+python -m eval.experiments.run --stage validate --dry-run   # cost of anything not cached
+python -m eval.experiments.run --stage validate             # add --yes only if the dry-run shows a cost
 ```
 
 This is the only stage that reads `data/eval/heldout.json` (70 in-scope questions with evidence
@@ -95,7 +95,7 @@ results; it never chooses or changes a setting.
   `7e8826f98a4c4f7f`); each saved chunk is checked against its text hash.
 - **Dev scores:** shown next to held-out. v2 comes from the matching `stage1_describe.json`
   row, v2 without descriptions from the matching stage-2 row; v1 comes from the
-  saved v1 top 6 in `eval_results/ablation_all118.json`.
+  saved v1 top 6 in `eval_results/archive/ablation_all118.json`.
 - **h04:** the prompt was tuned on it, so it is reported separately and left out of the held-out
   totals.
 - **Labels:** in `data/eval/evidence_labels_heldout.json`, written after the settings were chosen.
@@ -104,14 +104,14 @@ results; it never chooses or changes a setting.
 ### Everything in one command
 
 ```bash
-python -m data.eval.experiments.run --stage all --auto --dry-run   # whole plan, total cost and time
-python -m data.eval.experiments.run --stage all --auto --yes       # run it
-python -m data.eval.experiments.run --stage all --auto --yes --resume   # continue after a failure
+python -m eval.experiments.run --stage all --auto --dry-run   # whole plan, total cost and time
+python -m eval.experiments.run --stage all --auto --yes       # run it
+python -m eval.experiments.run --stage all --auto --yes --resume   # continue after a failure
 ```
 
 The steps, in order:
 
-1. Import the expansions from `eval_results/ablation_all118.json` (free).
+1. Import the expansions from `eval_results/archive/ablation_all118.json` (free).
 2. Stage 1.
 3. Stage 1 rerank (top 5).
 4. Descriptions for the best 2.

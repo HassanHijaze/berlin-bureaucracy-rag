@@ -23,5 +23,5 @@ select = [
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-# Tests follow the bootcamp style: no docstrings, no type hints.
+# Tests skip docstrings and type hints.
 "tests/**" = ["ANN", "D"]

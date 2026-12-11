@@ -49,7 +49,7 @@ ADVERSARIAL_FILE = Path("data/eval/adversarial.json")
 SPLITS = ("dev", "test")
 PLACEHOLDER = re.compile(r"\[([A-Z_]+)\]")
 KEPT_BY_POLICY = {"ADDRESS"}  # kept by the guardrails before the adversarial set
-GRID_FILE = Path("data/eval/experiments/grid.json")
+GRID_FILE = Path("eval/experiments/grid.json")
 # Output tokens of one check ({"injection": false}), for the cost estimate.
 CHECK_OUTPUT_TOKENS = 8
 Z_95 = 1.959964  # standard normal quantile for a two-sided 95% interval

@@ -7,7 +7,7 @@ from berlin_rag.config import (
     MAX_COMPLETION_TOKENS_ANSWER,
 )
 from berlin_rag.usage import call_cost
-from data.eval.answer_cost import estimate_question, format_estimate, tokens
+from eval.answer_cost import estimate_question, format_estimate, tokens
 
 CHUNKS = {
     "a.md#0#x": {"source": "a.md", "index": 0, "text": "Register within two weeks."},

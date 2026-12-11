@@ -1,6 +1,6 @@
 {
  "meta": {
-  "source": "eval_results\\ablation_all118.json",
+  "source": "eval_results\\archive\\ablation_all118.json",
   "questions": "the in-scope dev questions with evidence labels",
   "scoring": "evidence level, as validate.v1_dev_scores",
   "setup": {

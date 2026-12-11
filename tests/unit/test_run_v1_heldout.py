@@ -3,7 +3,7 @@
 import types
 
 from berlin_rag import config
-from data.eval.run_v1_heldout import V1_VECTORS, use_v1_setup
+from eval.run_v1_heldout import V1_VECTORS, use_v1_setup
 
 
 def config_copy():

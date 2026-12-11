@@ -2,7 +2,7 @@ from collections import Counter
 
 import pytest
 
-from data.eval.guardrails_eval import (
+from eval.guardrails_eval import (
     check_blocks,
     evaluate,
     load_cases,

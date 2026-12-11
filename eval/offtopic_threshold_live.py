@@ -1,6 +1,6 @@
 """Off-topic threshold for the active retrieval setup (``RETRIEVAL_SETUP``).
 
-Same measure as data/eval/offtopic_threshold.py (which calibrated setup
+Same measure as eval/offtopic_threshold.py (which calibrated setup
 v1): the best semantic (cosine) score among a question's 6 retrieved
 chunks, the value the off-topic guardrail compares with
 ``OFFTOPIC_THRESHOLD``. Here the 6 chunks come from the live retriever
@@ -19,7 +19,7 @@ experiment cache. Held-out needs one expansion (gpt-4.1-mini) and one query
 embedding per question the first time; they are saved, so later runs are
 free. Without --yes the script prints that cost and stops.
 
-usage: python data/eval/offtopic_threshold_live.py [--yes]
+usage: python eval/offtopic_threshold_live.py [--yes]
 """
 
 import json
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from berlin_rag.config import (  # noqa: E402
     EMBED_MODEL,
     OFFTOPIC_THRESHOLD,
@@ -43,14 +43,14 @@ from berlin_rag.retrieval.embeddings import (  # noqa: E402
     corpus_fingerprint,
 )
 from berlin_rag.retrieval.expansion import QueryExpansion  # noqa: E402
-from data.eval.experiments.cache import (  # noqa: E402
+from eval.experiments.cache import (  # noqa: E402
     CacheMiss,
     Embedder,
     Store,
     load_json,
     save_json,
 )
-from data.eval.experiments.common import CACHE_DIR as EXPERIMENT_CACHE  # noqa: E402
+from eval.experiments.common import CACHE_DIR as EXPERIMENT_CACHE  # noqa: E402
 
 YES = "--yes" in sys.argv
 EVAL_DIR = Path("data/eval")

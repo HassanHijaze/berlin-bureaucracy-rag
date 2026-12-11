@@ -1,7 +1,7 @@
 {
  "method": "fact-level, judged by the coding agent (Claude) against the retrieved chunks",
  "sources": {
-  "v1": "eval_results/heldout_answers.jsonl (top 6 saved with each answer; v1 corpus rebuilt offline)",
+  "v1": "eval_results/archive/heldout_answers.jsonl (top 6 saved with each answer; v1 corpus rebuilt offline)",
   "v2": "eval_results/final_heldout_answers.jsonl (top 6 saved with each answer; v2 corpus rebuilt offline)",
   "facts": "data/eval/evidence_labels_heldout.json, read with the expected answers in data/eval/heldout.json"
  },

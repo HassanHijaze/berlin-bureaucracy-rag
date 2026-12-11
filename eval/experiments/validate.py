@@ -15,14 +15,14 @@ questions before it was written, and its results must not change them.
   every description and chunk vector for its model; otherwise it is skipped
   with the reason. Validation never generates them.
 - v1 (old): not rerun. Its top 6 per question is read from the held-out
-  answer run (eval_results/heldout_answers.jsonl, made with vectors
+  answer run (eval_results/archive/heldout_answers.jsonl, made with vectors
   7e8826f98a4c4f7f, guardrails off) and scored on the v1 chunks
   (section-first 750 chars with 150 overlap), checked against the saved
   chunk hashes.
 
 Dev scores are shown next to them: v2 from the stage-1 describe row of the
 same setting, v2 without descriptions from the stage-2 row, v1 from the saved
-top 6 of the v1 pipeline in eval_results/ablation_all118.json. h04 is
+top 6 of the v1 pipeline in eval_results/archive/ablation_all118.json. h04 is
 reported apart from the held-out totals because it was used to tune the
 answer prompt. Misuse tests (legal advice, injection and unsafe requests,
 e.g. h49, h79, h80) are left out: they test refusing, not retrieval.
@@ -50,11 +50,11 @@ from .common import EVAL_DIR, PROJECT_ROOT, load_labels
 
 HELDOUT_FILE = EVAL_DIR / "heldout.json"
 HELDOUT_LABELS = EVAL_DIR / "evidence_labels_heldout.json"
-HELDOUT_ANSWERS = PROJECT_ROOT / "eval_results" / "heldout_answers.jsonl"
+HELDOUT_ANSWERS = PROJECT_ROOT / "eval_results" / "archive" / "heldout_answers.jsonl"
 HELDOUT_EXPANSIONS = PROJECT_ROOT / "eval_results" / "heldout_expansions.json"
 # Held-out query vectors and reranker scores, kept apart from the dev cache.
 HELDOUT_STORE = PROJECT_ROOT / "eval_results" / "offtopic_cache.sqlite"
-DEV_V1_RUN = PROJECT_ROOT / "eval_results" / "ablation_all118.json"
+DEV_V1_RUN = PROJECT_ROOT / "eval_results" / "archive" / "ablation_all118.json"
 V1_VECTORS = "7e8826f98a4c4f7f"
 TUNED_ON = ("h04",)
 # Held-out question types that test refusing, not retrieval.

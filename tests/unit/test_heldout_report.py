@@ -1,6 +1,6 @@
 """Answer metrics of the held-out report: strict good vs answered without errors."""
 
-from data.eval.heldout_report import all_questions, answers, dev_answers
+from eval.heldout_report import all_questions, answers, dev_answers
 
 VERDICTS = {
     "a": "complete",

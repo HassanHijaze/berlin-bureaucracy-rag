@@ -17,8 +17,8 @@ claim.
 **Live demo:** [berlin-bureaucracy-rag-1.onrender.com](https://berlin-bureaucracy-rag-1.onrender.com/) · Not legal advice.
 
 - **Held-out retrieval:** **92.8%** Hit@6 (69 in-scope held-out questions)
-- **Groundedness:** **98.7%** of answer claims supported by the sources (238 claims on held-out, LLM-judged)
-- **Injection attacks:** **28/30** caught, **0/27** harmless questions blocked
+- **Groundedness:** **98.7%** of answer claims supported by the sources.
+- **Injection attacks:** **28/30** caught, **0/27** harmless questions blocked; own test set incl. 13 OWASP cases
 - **Cost:** **~1.2–1.3 cents** per question
 
 ## Pipeline
@@ -79,18 +79,22 @@ What each component adds (live setup; evidence-level Hit@6 and MRR@6; full table
 git clone https://github.com/HassanHijaze/berlin-bureaucracy-rag.git
 cd berlin-bureaucracy-rag
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate                 # Windows: .venv\Scripts\activate
+pip install -r requirements-torch-cpu.txt # CPU-only torch, avoids the multi-GB CUDA build
 pip install -r requirements.txt
-cp .env.example .env               # then set OPENAI_API_KEY in .env
+cp .env.example .env                      # set OPENAI_API_KEY; RERANKER=pinecone + PINECONE_API_KEY
+                                          # skips the 2.3 GB local reranker model
 
 python -m berlin_rag.cli ask "How long do I have to register my address?"
-uvicorn berlin_rag.api.main:app --port 8000     # web app; API docs at /docs
-docker build -t berlin-bureaucracy-rag . && docker run --rm --env-file .env -p 8000:8000 berlin-bureaucracy-rag   # uses the Pinecone reranker: set PINECONE_API_KEY
+uvicorn berlin_rag.api.main:app --port 8000   # web app; API docs at /docs
+
+docker build -t berlin-bureaucracy-rag .      # uses the Pinecone reranker: set PINECONE_API_KEY
+docker run --rm --env-file .env -p 8000:8000 berlin-bureaucracy-rag
 
 pip install -r requirements-dev.txt
-pytest                              # offline unit tests, no API key needed
-pytest -m live                      # integration tests against the OpenAI API (costs money)
-python data/eval/make_charts.py     # rebuild docs/images/ from eval_results/ (no API calls)
+pytest                         # offline unit tests, no API key needed
+pytest -m live                 # integration tests against the OpenAI API (costs money)
+python eval/make_charts.py     # rebuild docs/images/ from eval_results/ (no API calls)
 ```
 
 `data/cache/` holds the cached chunk vectors and descriptions, so the app runs without paid
@@ -99,9 +103,7 @@ re-embedding. What each file in `eval_results/` is: [eval_results/README.md](eva
 ## Limitations
 
 - **Chosen on dev:** dev numbers may be optimistic; the held-out set (80 questions) is small.
-- **Chunk-level misses:** most held-out misses lack the chunk with the needed fact in the top 6.
-- **Single process, external limits:** one Qdrant worker and no monitoring; a mocked load test reached 3.77 req/s at 20 users (P95 5.35 s, 0 errors), so the limits are Pinecone, OpenAI and the daily caps (200 questions in total, 20 per IP; the IP is the rightmost public `X-Forwarded-For` address, which the proxy adds, so a client can't fake it by sending its own header).
-- **Injection check:** same model family as the answer model; Arabizi attacks get through.
+- **Single process, no monitoring:** one Qdrant worker; a mocked load test reached 3.77 req/s at 20 users (P95 5.35 s, 0 errors), so real throughput is bounded by Pinecone, OpenAI and the daily caps (200 questions in total, 20 per IP).
 - **Dated snapshot:** the documents reflect autumn 2026; some health insurance topics are missing.
 
 ## Documentation

@@ -1,8 +1,8 @@
 import json
 
-from data.eval.experiments.common import load_labels
-from data.eval.experiments.v1_ablation import METHODS, ablation_table
-from data.eval.experiments.validate import DEV_V1_RUN
+from eval.experiments.common import load_labels
+from eval.experiments.v1_ablation import METHODS, ablation_table
+from eval.experiments.validate import DEV_V1_RUN
 
 
 def test_table_has_one_row_per_method_in_order():

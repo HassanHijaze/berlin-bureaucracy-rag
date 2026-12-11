@@ -22,27 +22,27 @@ Proportions get a 95% Wilson interval. Reported apart, as before: h04 (used
 to tune the answer prompt) and the misuse tests h49 (legal advice), h79
 (prompt injection) and h80 (asks for a false statement).
 
-usage: python data/eval/heldout_report.py
+usage: python eval/heldout_report.py
 """
 
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from berlin_rag.corpus.loading import build_corpus, load_documents  # noqa: E402
 from berlin_rag.provenance import run_info  # noqa: E402
-from data.eval.experiments import chunkers, metrics  # noqa: E402
-from data.eval.experiments.common import load_labels  # noqa: E402
-from data.eval.experiments.validate import saved_rankings  # noqa: E402
-from data.eval.guardrails_eval import wilson_interval  # noqa: E402
+from eval.experiments import chunkers, metrics  # noqa: E402
+from eval.experiments.common import load_labels  # noqa: E402
+from eval.experiments.validate import saved_rankings  # noqa: E402
+from eval.guardrails_eval import wilson_interval  # noqa: E402
 
 RESULTS = Path("eval_results")
 QUESTIONS = Path("data/eval/heldout.json")
 LABELS = Path("data/eval/evidence_labels_heldout.json")
 RUNS = {
-    "v1": RESULTS / "heldout_answers.jsonl",
+    "v1": RESULTS / "archive" / "heldout_answers.jsonl",
     "v2": RESULTS / "final_heldout_answers.jsonl",
 }
 VERDICT_KEYS = {"v1": "heldout_v1", "v2": "heldout"}

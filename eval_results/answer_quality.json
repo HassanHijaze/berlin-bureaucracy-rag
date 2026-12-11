@@ -8,8 +8,8 @@
       "verdicts_dev_v1_earlier": "eval_results/v2_verdicts/verdicts_all100.json",
       "dev_v2": "eval_results/final_dev_answers.jsonl",
       "heldout_v2": "eval_results/final_heldout_answers.jsonl",
-      "heldout_v1": "eval_results/heldout_answers.jsonl",
-      "dev_v1": "eval_results/v2_all_answers.jsonl"
+      "heldout_v1": "eval_results/archive/heldout_answers.jsonl",
+      "dev_v1": "eval_results/archive/v2_all_answers.jsonl"
     },
     "without_errors": "Answered without errors = complete, incomplete or correctly declined; only risky, wrong and wrongly declined answers count as misses. Same verdicts as good, which also counts incomplete answers as misses."
   },

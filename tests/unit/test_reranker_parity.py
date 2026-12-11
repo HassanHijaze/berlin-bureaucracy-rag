@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from data.eval.reranker_parity import (
+from eval.reranker_parity import (
     QUESTION_IDS,
     compare,
     request_hash,

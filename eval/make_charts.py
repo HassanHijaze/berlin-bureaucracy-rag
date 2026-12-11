@@ -5,7 +5,7 @@ validate.json, eval_results/offtopic_scores_v2.json and
 eval_results/answer_quality.json, and writes PNGs to docs/images/. Every
 number shown comes from those files.
 
-usage: python data/eval/make_charts.py
+usage: python eval/make_charts.py
 """
 
 import json
@@ -16,7 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTS = ROOT / "eval_results" / "experiments"
 OFFTOPIC = ROOT / "eval_results" / "offtopic_scores_v2.json"
 ANSWERS = ROOT / "eval_results" / "answer_quality.json"

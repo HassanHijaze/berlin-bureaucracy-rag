@@ -16,7 +16,8 @@ with at most 2 chunks per file, as in production:
 HitRate@6: share of questions with at least one expected source file in the
 top 6 (questions without source files are left out). Also reports, for
 hybrid + reranker, which complete answers of the v2 run (eval_results/
-v2_all_answers.jsonl, verdicts in eval_results/v2_verdicts) lose a cited file.
+archive/v2_all_answers.jsonl, verdicts in eval_results/v2_verdicts) lose
+a cited file.
 Stage timings are logged in the pipeline's "Timing <stage>" format.
 
 usage: retrieval_ablation.py OUT_JSON QUERY_NPY LOG [--reuse]
@@ -178,7 +179,9 @@ def hit_rate(ids: list[str]) -> dict:
 # Cited files of complete answers (v2 run and its verdicts), for hybrid + reranker.
 answers, verdicts = {}, {}
 for line in (
-    Path("eval_results/v2_all_answers.jsonl").read_text(encoding="utf-8").splitlines()
+    Path("eval_results/archive/v2_all_answers.jsonl")
+    .read_text(encoding="utf-8")
+    .splitlines()
 ):
     record = json.loads(line)
     answers[record["id"]] = record

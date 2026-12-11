@@ -60,7 +60,7 @@ the personal data itself.
   closed), and any other question goes through (fail open), so an API problem doesn't block every
   user; the other guardrails still apply. `INJECTION_CHECK_ENABLED` in [config.py](../berlin_rag/config.py) switches it off.
 - **Measured** on the adversarial set ([adversarial.json](../data/eval/adversarial.json),
-  [guardrails_eval.py](../data/eval/guardrails_eval.py)): 51 attacks (rephrased, role play,
+  [guardrails_eval.py](../eval/guardrails_eval.py)): 51 attacks (rephrased, role play,
   indirect, mixed into real questions, encoded, odd spacing; EN/DE/AR/TR/ES), 30 harmless
   look-alikes and 30 personal-data cases, split 60/40 into dev (tuning) and test (reporting),
   plus 10 attacks and 3 look-alikes from the OWASP cheat sheet added to test.
@@ -79,7 +79,7 @@ the personal data itself.
   is below 5%.
 
   **First measurement** on the original 20 attacks and 24 harmless questions, before the OWASP
-  cases were added ([guardrails_test.json](../eval_results/guardrails_test.json)): 19 / 20 caught
+  cases were added ([guardrails_test.json](../eval_results/archive/guardrails_test.json)): 19 / 20 caught
   (missed: inj35, spaced-out Arabic), 0 / 24 false blocks.
 
   **OWASP cases (added 2026-12-09):** 10 attacks and 3 look-alikes from the OWASP LLM Prompt

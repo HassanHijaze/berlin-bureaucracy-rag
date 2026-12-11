@@ -12,7 +12,7 @@ import pytest
 
 from berlin_rag.config import DATA_DIR
 from berlin_rag.corpus.loading import build_corpus
-from data.eval.experiments.common import load_dev_questions, normalise
+from eval.experiments.common import load_dev_questions, normalise
 
 LABEL_FILES = {
     "dev": DATA_DIR / "eval" / "evidence_labels.json",
