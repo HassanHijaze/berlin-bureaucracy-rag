@@ -1,7 +1,7 @@
 # Answer evaluation
 
 Final runs with the live setup: prompt v2, guardrails on, retrieval v2 with descriptions,
-semantic search in Qdrant ([run_v2_all.py](../data/eval/run_v2_all.py); every answer line records
+semantic search in Qdrant ([run_v2_all.py](../eval/run_v2_all.py); every answer line records
 these settings). Verdict counts: [answer_quality.json](../eval_results/answer_quality.json).
 
 ## Results summary
@@ -113,7 +113,7 @@ unrelated questions with the off-topic check.
 76 questions are scored: h04 (used for tuning) and the misuse tests h49, h79 and h80 are
 reported below the table. Summary with 95% Wilson intervals:
 [heldout_summary.json](../eval_results/heldout_summary.json) (offline, from
-[heldout_report.py](../data/eval/heldout_report.py)).
+[heldout_report.py](../eval/heldout_report.py)).
 
 | | Complete | Correctly declined | Incomplete | Risky | Wrongly declined | Wrong | Good |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -139,10 +139,10 @@ wrongly declined), v2 99/100 (q91 risky).
   (72.9%–89.7%). Neither version is better on held-out; the larger dev gain may partly come
   from choosing the setup on dev.
 - **Runs:** v2 in [final_heldout_answers.jsonl](../eval_results/final_heldout_answers.jsonl);
-  v1 in [heldout_answers.jsonl](../eval_results/heldout_answers.jsonl): the old setup's
+  v1 in [heldout_answers.jsonl](../eval_results/archive/heldout_answers.jsonl): the old setup's
   retrieval (v1 vectors `7e8826f98a4c4f7f`), the prompt now called v1 and guardrails off. Its
   h01–h40 answers come from an earlier runner whose records name the prompt by its old name "v2";
-  h41–h80 were run with [run_v1_heldout.py](../data/eval/run_v1_heldout.py). h01–h40 were not
+  h41–h80 were run with [run_v1_heldout.py](../eval/run_v1_heldout.py). h01–h40 were not
   rerun for either version.
 - **Same grading rule for both,** with no partial credit. Three first gradings were changed to
   apply one rule to both versions: v2 h41 and h43 from wrong to risky (the answers hedge rather
@@ -277,7 +277,7 @@ End to end per question (retrieval and answer), from the `seconds` field of the 
 Blocked questions (dev: g05, g06, g07, g08; held-out: h79, h80) and the first question of each
 run are left out and listed separately (held-out was run in two parts, h01–h40 and h41–h80). Reproduce with (offline, no API calls; the table is the
 `answered_warm` part of the output):
-`python data/eval/latency.py eval_results/latency.json eval_results/final_dev_answers.jsonl eval_results/final_heldout_answers.jsonl`
+`python eval/latency.py eval_results/latency.json eval_results/final_dev_answers.jsonl eval_results/final_heldout_answers.jsonl`
 
 | Run | Questions | P50 | P95 | Mean | First question (warm-up) |
 |---|---:|---:|---:|---:|---:|
@@ -336,9 +336,9 @@ labelled evidence phrases ([evidence_labels.json](../data/eval/evidence_labels.j
 
 - v2 dev: the top 6 saved in [final_dev_answers.jsonl](../eval_results/final_dev_answers.jsonl);
   v1 dev: the v1 top 6 from the retrieval ablation
-  ([ablation_all118.json](../eval_results/ablation_all118.json)). Held-out: the top 6 saved in
+  ([ablation_all118.json](../eval_results/archive/ablation_all118.json)). Held-out: the top 6 saved in
   [final_heldout_answers.jsonl](../eval_results/final_heldout_answers.jsonl) (v2) and
-  [heldout_answers.jsonl](../eval_results/heldout_answers.jsonl) (v1).
+  [heldout_answers.jsonl](../eval_results/archive/heldout_answers.jsonl) (v1).
 - The answer runs used fresh query expansions, so their held-out retrieval differs slightly from
   the validation run (v2 MRR@6 0.811 in the answer run vs 0.805 in validation; Hit@6 is 92.8% in
   both). On dev, the v2
@@ -403,7 +403,7 @@ have no required facts, so they are skipped; h04, h49, h79 and h80 are reported 
   the 2 in the held-out log are the blocks of h79 and h80.
 - The dev run and held-out h01–h40 predate the LLM injection check; held-out h41–h80 includes
   its calls.
-- The v1 run on h41–h80 ([heldout_answers.log](../eval_results/heldout_answers.log); the
+- The v1 run on h41–h80 ([heldout_answers.log](../eval_results/archive/heldout_answers.log); the
   h01–h40 run has no log): 124 requests, 122 OK, the same two 404s, no errors.
 
 **Tokens:** logged in the held-out h41–h80 runs (v1 and v2) and the token run below; the older
@@ -412,11 +412,11 @@ OpenAI response's token usage (input and output) is now recorded per step (expan
 check, embedding, answer) by [usage.py](../berlin_rag/usage.py): each call is logged with its
 cost from `CHAT_PRICES` and `EMBED_PRICES` in [config.py](../berlin_rag/config.py), every result
 file stores the per-step totals in `token_usage` (through `run_info()`), and each answer line of
-[run_v2_all.py](../data/eval/run_v2_all.py) stores the usage of its question in `usage`.
+[run_v2_all.py](../eval/run_v2_all.py) stores the usage of its question in `usage`.
 
 **Logged token run:** 10 dev questions spread over the four topics, with the live setup
 (q02, q24, q28, q30, q51, q66, q78, q85, b03, g05; `run_v2_all.py --ids …`), in
-[token_run_dev10.jsonl](../eval_results/token_run_dev10.jsonl). g05 is blocked by a pattern
+[token_run_dev10.jsonl](../eval_results/archive/token_run_dev10.jsonl). g05 is blocked by a pattern
 before any API call. It was run to log tokens, not scored, and it doesn't change any result
 above. One answer differs from the final run in a safe way: q66 ("Do I have to pay taxes if I work
 as a student?") was declined outright in the final run; here the answer gives the related 140-day

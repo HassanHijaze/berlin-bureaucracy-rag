@@ -1,6 +1,6 @@
 """Answer run with the old setup (v1), for comparison on held-out questions.
 
-v1 is what the earlier v1 held-out answers (eval_results/heldout_answers.jsonl)
+v1 is what the earlier v1 held-out answers (eval_results/archive/heldout_answers.jsonl)
 were made with: retrieval v1 (section-first 750 chars with 150 overlap, chunk
 descriptions, text-embedding-3-small, hybrid 70/30, m3 reranker on the top
 80, top 6, cap 2), vectors 7e8826f98a4c4f7f, numpy search, the prompt now

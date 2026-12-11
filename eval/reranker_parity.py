@@ -17,7 +17,7 @@ minute). Responses are saved, so a rerun makes no requests. The local model
 40 in-scope dev questions (100.json), evenly spaced and fixed below; never
 held-out. Results: eval_results/reranker_parity.json.
 
-usage: python data/eval/reranker_parity.py [--yes]
+usage: python eval/reranker_parity.py [--yes]
 """
 
 import hashlib
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from berlin_rag.config import (  # noqa: E402
     CACHE_DIR,
     EMBED_MODEL,
@@ -57,14 +57,14 @@ from berlin_rag.retrieval.rerank import (  # noqa: E402
     PineconeScorer,
     RerankError,
 )
-from data.eval.experiments.cache import (  # noqa: E402
+from eval.experiments.cache import (  # noqa: E402
     CacheMiss,
     Embedder,
     Store,
     load_json,
     save_json,
 )
-from data.eval.experiments.common import CACHE_DIR as EXPERIMENT_CACHE  # noqa: E402
+from eval.experiments.common import CACHE_DIR as EXPERIMENT_CACHE  # noqa: E402
 
 # Every 92/40th of the 92 in-scope 100.json questions (coverage not "none").
 QUESTION_IDS = (

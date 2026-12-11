@@ -7,10 +7,10 @@ that score for:
 
 - the 118 questions of the ablation run (100.json, golden_extra.json,
   golden_bias.json): the saved English version is embedded and scored against
-  the saved hybrid + reranker top 6 (eval_results/ablation_all118.json);
+  the saved hybrid + reranker top 6 (eval_results/archive/ablation_all118.json);
 - the 40 held-out questions: one new expansion call, then the same score
   against the chunks of the saved answer run (eval_results/
-  heldout_answers.jsonl). The new expansion may word the English version
+  archive/heldout_answers.jsonl). The new expansion may word the English version
   slightly differently than in the answer run.
 
 Out of scope: coverage "none" (q-questions and g07, g08). The threshold is
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from berlin_rag.corpus.loading import build_corpus  # noqa: E402
 from berlin_rag.provenance import run_info  # noqa: E402
 from berlin_rag.retrieval.embeddings import (  # noqa: E402
@@ -39,8 +39,8 @@ from berlin_rag.retrieval.hybrid import cosine_similarities  # noqa: E402
 
 OUT, VECTORS = Path(sys.argv[1]), Path(sys.argv[2])
 REUSE = "--reuse" in sys.argv
-ABLATION = Path("eval_results/ablation_all118.json")
-HELDOUT_ANSWERS = Path("eval_results/heldout_answers.jsonl")
+ABLATION = Path("eval_results/archive/ablation_all118.json")
+HELDOUT_ANSWERS = Path("eval_results/archive/heldout_answers.jsonl")
 EVAL_FILES = ("100.json", "golden_extra.json", "golden_bias.json", "heldout.json")
 
 _, chunks = build_corpus()

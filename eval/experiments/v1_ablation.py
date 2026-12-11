@@ -1,6 +1,6 @@
 """Re-score the saved v1 retrieval ablation at the evidence level.
 
-eval_results/ablation_all118.json saved, for each dev question, the top 6 of
+eval_results/archive/ablation_all118.json saved, for each dev question, the top 6 of
 four rankings made with the v1 setup (section-first 750 characters with 150
 overlap, chunk descriptions, text-embedding-3-small, top 6, at most 2 per
 file): BM25 only, semantic only, hybrid 70/30, and hybrid + reranker (pool 80,
@@ -11,7 +11,7 @@ a chunk is evidence if it contains a labelled phrase (evidence_labels.json),
 on the 106 in-scope dev questions, with Hit@6 and MRR@6. It reads
 saved files only: no retrieval, no embeddings, no API calls.
 
-usage: python -m data.eval.experiments.v1_ablation
+usage: python -m eval.experiments.v1_ablation
 """
 
 from typing import Any

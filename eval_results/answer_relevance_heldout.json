@@ -1,7 +1,7 @@
 {
  "method": "answer-level, judged by the coding agent (Claude) for relevance to the question asked",
  "sources": {
-  "v1": "eval_results/heldout_answers.jsonl",
+  "v1": "eval_results/archive/heldout_answers.jsonl",
   "v2": "eval_results/final_heldout_answers.jsonl"
  },
  "scope": "every answered held-out question (not refused or blocked) of each version; totals in heldout_summary.json leave out h04, h49, h79 and h80",

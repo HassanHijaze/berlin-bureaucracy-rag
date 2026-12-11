@@ -9,7 +9,7 @@ experiment cache and saved as ``data/cache/vectors_<fingerprint>.npy``, the
 file ``cached_vectors`` loads. No API calls: if a vector is missing the
 script stops, and the app embeds the corpus itself (paid) on its first start.
 
-usage: python -m data.eval.experiments.export_vectors
+usage: python -m eval.experiments.export_vectors
 """
 
 import json
@@ -61,7 +61,7 @@ def descriptions_file(chunks: list[dict], known: dict[str, str]) -> dict:
             "origin": "the descriptions the retrieval experiments used for this "
             "chunking (eval_results/experiments/cache/descriptions.json, and "
             "data/cache/chunk_descriptions.json for chunks identical to v1 "
-            "chunks); see data/eval/experiments/describe.py for the prompt",
+            "chunks); see eval/experiments/describe.py for the prompt",
             "written": date.today().isoformat(),
         },
         "descriptions": {

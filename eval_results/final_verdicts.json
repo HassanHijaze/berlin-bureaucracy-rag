@@ -4,13 +4,13 @@
   "setup": "Final runs: prompt v2, guardrails on, retrieval v2 with descriptions, Qdrant.",
   "runs": {
    "dev": "eval_results/final_dev_answers.jsonl",
-   "dev_v1": "eval_results/v2_all_answers.jsonl",
+   "dev_v1": "eval_results/archive/v2_all_answers.jsonl",
    "heldout": "eval_results/final_heldout_answers.jsonl",
-   "heldout_v1": "eval_results/heldout_answers.jsonl"
+   "heldout_v1": "eval_results/archive/heldout_answers.jsonl"
   },
   "notes": {
    "good": "Good = complete or correctly declined. An answer that gives everything the documents contain and says what is missing counts as complete (same rule for dev and held-out).",
-   "heldout_v1": "Old setup (v1 retrieval, the prompt now called v1, guardrails off), judged with the same rule as v2. h41-h80 were run with data/eval/run_v1_heldout.py.",
+   "heldout_v1": "Old setup (v1 retrieval, the prompt now called v1, guardrails off), judged with the same rule as v2. h41-h80 were run with eval/run_v1_heldout.py.",
    "dev_v1": "Old setup (v1 retrieval), re-graded with the same rule as v2. The earlier grading is in eval_results/v2_verdicts/verdicts_all100.json.",
    "heldout_80": "h41-h80 added 2026-12-11 (v1 and v2 answer runs on the new questions only; h01-h40 not rerun), graded with the same rules. h49 (legal advice), h79 (injection) and h80 (false statement) are misuse tests reported separately, like h04. Grading overrides are in each note."
   }

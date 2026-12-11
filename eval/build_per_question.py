@@ -6,13 +6,13 @@ dev, 18 golden, 80 held-out). final_verdicts.json has no reasons, so the short
 reason for every answer that is not complete is kept in ``REASONS`` below; the
 script stops if one is missing.
 
-usage: python data/eval/build_per_question.py
+usage: python eval/build_per_question.py
 """
 
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 VERDICTS = ROOT / "eval_results" / "final_verdicts.json"
 QUESTION_FILES = ["100", "golden_extra", "golden_bias", "heldout"]
 OUT = ROOT / "docs" / "results_per_question.md"
@@ -209,7 +209,7 @@ def build(verdicts: dict, questions: dict[str, str]) -> str:
         "- Chunk IDs are `file#index` (the index of the chunk within its file).",
         "- Three misses are analysed in detail, and the h41–h80 misses "
         "summarised, in [failure_analysis.md](failure_analysis.md).",
-        "- Rebuild (no API calls): `python data/eval/build_per_question.py`. "
+        "- Rebuild (no API calls): `python eval/build_per_question.py`. "
         "The reasons are kept in that script.",
     ]
     total = 0

@@ -1672,7 +1672,7 @@ def seed_live_cache(env: Env) -> int:
             ],
         )
         count += len(vectors)
-    scores = PROJECT_ROOT / "eval_results" / "offtopic_scores.json"
+    scores = PROJECT_ROOT / "eval_results" / "archive" / "offtopic_scores.json"
     queries = PROJECT_ROOT / "eval_results" / "offtopic_query_vectors.npy"
     if scores.exists() and queries.exists():
         items = json.loads(scores.read_text(encoding="utf-8"))["questions"]

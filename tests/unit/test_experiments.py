@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from data.eval.experiments import (
+from eval.experiments import (
     auto,
     export_vectors,
     metrics,
@@ -12,8 +12,8 @@ from data.eval.experiments import (
     stages,
     validate,
 )
-from data.eval.experiments.cache import Embedder, Reranker, Store, save_json
-from data.eval.experiments.retrieval import (
+from eval.experiments.cache import Embedder, Reranker, Store, save_json
+from eval.experiments.retrieval import (
     rrf_fusion,
     select,
     twin_key,
@@ -936,7 +936,7 @@ def test_validate_without_yes_stops_before_paid_steps(env, heldout_files):
 
 
 def test_described_index_bills_exactly_the_chunks_of_its_base(env, monkeypatch):
-    from data.eval.experiments import describe
+    from eval.experiments import describe
 
     known = {describe.description_key(CHUNKS[0]["text"]): "About X."}
     monkeypatch.setattr(describe, "known_descriptions", lambda: known)
@@ -952,7 +952,7 @@ def test_described_index_bills_exactly_the_chunks_of_its_base(env, monkeypatch):
 
 def test_live_descriptions_file_has_one_entry_per_chunk_under_its_live_key():
     from berlin_rag.corpus.descriptions import chunk_key
-    from data.eval.experiments.describe import description_key
+    from eval.experiments.describe import description_key
 
     chunks = [{**c, "index": i} for i, c in enumerate(CHUNKS)]
     known = {description_key(c["text"]): f"About {c['index']}." for c in chunks}

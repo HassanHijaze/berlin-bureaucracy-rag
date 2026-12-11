@@ -38,7 +38,7 @@ def parse(args: list[str]) -> argparse.Namespace:
     Returns:
         The parsed options.
     """
-    parser = argparse.ArgumentParser(prog="python -m data.eval.experiments.run")
+    parser = argparse.ArgumentParser(prog="python -m eval.experiments.run")
     parser.add_argument("--stage", required=True, choices=STAGES)
     parser.add_argument(
         "--dry-run", action="store_true", help="plan, cost, time; no calls"

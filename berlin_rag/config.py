@@ -64,7 +64,7 @@ RETRIEVAL_SETUPS = {
         "descriptions_file": "chunk_descriptions.json",
         "embed_model": "text-embedding-3-small",
         "rerank_candidates": 80,
-        # Picked from eval_results/offtopic_scores.json: unrelated questions
+        # Picked from eval_results/archive/offtopic_scores.json: unrelated questions
         # score up to 0.22, in-scope questions from 0.32.
         "offtopic_threshold": 0.25,
     },
@@ -75,7 +75,7 @@ RETRIEVAL_SETUPS = {
         "descriptions_file": "chunk_descriptions_v2.json",
         "embed_model": "text-embedding-3-large",
         "rerank_candidates": 20,
-        # Calibrated with data/eval/offtopic_threshold_live.py (live retriever
+        # Calibrated with eval/offtopic_threshold_live.py (live retriever
         # with descriptions, eval_results/offtopic_scores_v2.json): 0.20
         # wrongly blocks 0 of 116 dev and 0 of 79 held-out questions, and
         # blocks 2 of 10 out-of-scope dev questions (g08 0.143, g07 0.164).
@@ -200,7 +200,7 @@ FINGERPRINT_LENGTH = 16
 # logged cost of embedding calls.
 EMBED_PRICES = {"text-embedding-3-small": 0.02, "text-embedding-3-large": 0.13}
 # Dollars per million input / output tokens, for the logged cost of chat calls.
-# gpt-4.1-mini: as in data/eval/experiments/grid.json. gpt-5.6: confirmed by
+# gpt-4.1-mini: as in eval/experiments/grid.json. gpt-5.6: confirmed by
 # OpenAI billing. A model missing here is logged with cost None.
 CHAT_PRICES = {
     "gpt-4.1-mini": {"input": 0.40, "output": 1.60},
@@ -254,8 +254,8 @@ MAX_COMPLETION_TOKENS_INJECTION_CHECK = 20
 # depends on the embedding model, so it is set per retrieval setup (above).
 OFFTOPIC_THRESHOLD = _SETUP["offtopic_threshold"]
 # With guardrails on, a longer answer is treated as malformed and blocked. The
-# longest of 158 saved answers (eval_results/v2_all_answers.jsonl and
-# heldout_answers.jsonl) has 1,854 characters; P95 is 842.
+# longest of 158 saved answers (eval_results/archive/v2_all_answers.jsonl and
+# archive/heldout_answers.jsonl) has 1,854 characters; P95 is 842.
 MAX_ANSWER_CHARS = 2500
 
 
