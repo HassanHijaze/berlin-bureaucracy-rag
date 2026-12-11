@@ -91,7 +91,7 @@ def ask(
     Raises:
         HTTPException: 400 for an empty question, 429 when today's global or
             per-IP request limit is reached, and 502 if the language model
-            call fails.
+            call fails (the request is then given back to both limits).
     """
     question = body.question.strip()
     if not question:
@@ -99,7 +99,9 @@ def ask(
 
     # Check and count both limits in one locked step, so concurrent requests
     # can't overshoot either.
-    refused_by = limiter.acquire(client_ip(request))
+    client = client_ip(request)
+    day = limiter.day
+    refused_by = limiter.acquire(client)
     if refused_by == CLIENT_LIMIT:
         raise HTTPException(
             status_code=429,
@@ -122,6 +124,9 @@ def ask(
     try:
         result = answer_generator.generate(question)
     except Exception as exc:
+        # No answer was returned, so the request doesn't count against either
+        # limit. Blocked and refused questions return normally and still count.
+        limiter.release(client, day)
         # Log full details on the server; expose only the error type.
         logger.exception("Model call failed")
         raise HTTPException(

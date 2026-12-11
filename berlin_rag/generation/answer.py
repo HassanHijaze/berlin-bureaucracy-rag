@@ -301,27 +301,80 @@ class AnswerGenerator:
             StructuredOutputError: If a structured version gets no parsed
                 answer and no refusal.
         """
-        suspicious: list[str] = []
-        if self.guardrails:
-            strong, suspicious = split_injection(detect_injection(question))
-            if strong:
-                logger.warning("Blocked a prompt injection: %s", strong)
-                return GeneratedAnswer(
-                    BLOCKED_MESSAGE, [], True, [], blocked="prompt_injection"
-                )
-            question, redacted = redact_pii(question)
-            question, names = redact_names(question)
-            redacted += names
-            if redacted:
-                logger.info("Redacted personal data from the question: %s", redacted)
+        question, suspicious, blocked = self._screen_question(question)
+        if blocked is not None:
+            return blocked
 
         if self.cache is not None:
             cached = self.cache.get(question, k)
             if cached is not None:
                 return cached
 
-        # The injection check runs alongside retrieval (query expansion,
-        # embedding, search), so it adds no latency.
+        hits, reranker, blocked = self._retrieve_and_check(question, k, suspicious)
+        if blocked is not None:
+            return blocked
+
+        hits, blocked = self._screen_hits(hits, reranker)
+        if blocked is not None:
+            return blocked
+
+        result = self._answer(question, hits)
+        result.reranker = reranker
+        blocked = self._screen_answer(result, hits, reranker)
+        if blocked is not None:
+            return blocked
+
+        self._store(question, k, result, reranker)
+        return result
+
+    def _screen_question(
+        self, question: str
+    ) -> tuple[str, list[str], GeneratedAnswer | None]:
+        """Step 1: block strong injection patterns and redact personal data.
+
+        Args:
+            question: The user's question.
+
+        Returns:
+            The (redacted) question, the weak patterns found, and the blocked
+            reply if a strong pattern matched (else None). Without guardrails,
+            the question unchanged, no patterns and None.
+        """
+        if not self.guardrails:
+            return question, [], None
+        strong, suspicious = split_injection(detect_injection(question))
+        if strong:
+            logger.warning("Blocked a prompt injection: %s", strong)
+            blocked = GeneratedAnswer(
+                BLOCKED_MESSAGE, [], True, [], blocked="prompt_injection"
+            )
+            return question, suspicious, blocked
+        question, redacted = redact_pii(question)
+        question, names = redact_names(question)
+        redacted += names
+        if redacted:
+            logger.info("Redacted personal data from the question: %s", redacted)
+        return question, suspicious, None
+
+    def _retrieve_and_check(
+        self, question: str, k: int, suspicious: list[str]
+    ) -> tuple[list[Hit], str | None, GeneratedAnswer | None]:
+        """Step 2: retrieve the chunks while the LLM injection check runs.
+
+        The check runs alongside retrieval (query expansion, embedding,
+        search), so it adds no latency. If it fails, a question with weak
+        patterns is blocked (fail closed) and any other goes through (fail
+        open).
+
+        Args:
+            question: The (redacted) question.
+            k: Number of chunks to retrieve.
+            suspicious: Weak injection patterns found in step 1.
+
+        Returns:
+            The hits, the reranker used, and the blocked reply if the
+            question is treated as an injection (else None).
+        """
         with ThreadPoolExecutor(max_workers=1) as pool:
             check = (
                 pool.submit(check_injection, question)
@@ -348,7 +401,7 @@ class AnswerGenerator:
                 suspicious,
             )
         if injection or (failed and suspicious):
-            return GeneratedAnswer(
+            blocked = GeneratedAnswer(
                 BLOCKED_MESSAGE,
                 [],
                 True,
@@ -356,28 +409,58 @@ class AnswerGenerator:
                 blocked="prompt_injection",
                 reranker=reranker,
             )
+            return hits, reranker, blocked
         if suspicious:
             logger.info(
                 "Let a suspicious question through (weak patterns %s, check %s)",
                 suspicious,
                 "off" if check is None else "passed",
             )
+        return hits, reranker, None
 
-        if self.guardrails:
-            hits = self._drop_injected_chunks(hits)
-            best = max((semantic for _, _, semantic, _ in hits), default=0.0)
-            if best < OFFTOPIC_THRESHOLD:
-                logger.warning("Blocked an off-topic question: best score %.3f", best)
-                return GeneratedAnswer(
-                    BLOCKED_MESSAGE,
-                    hits,
-                    True,
-                    [],
-                    blocked="off_topic",
-                    reranker=reranker,
-                )
+    def _screen_hits(
+        self, hits: list[Hit], reranker: str | None
+    ) -> tuple[list[Hit], GeneratedAnswer | None]:
+        """Step 3: drop injected chunks and block off-topic questions.
+
+        Args:
+            hits: The retrieved chunks.
+            reranker: The reranker that ordered them.
+
+        Returns:
+            The hits to answer from, and the blocked reply if the best
+            semantic score is below ``OFFTOPIC_THRESHOLD`` (else None).
+            Without guardrails, the hits unchanged and None.
+        """
+        if not self.guardrails:
+            return hits, None
+        hits = self._drop_injected_chunks(hits)
+        best = max((semantic for _, _, semantic, _ in hits), default=0.0)
+        if best < OFFTOPIC_THRESHOLD:
+            logger.warning("Blocked an off-topic question: best score %.3f", best)
+            blocked = GeneratedAnswer(
+                BLOCKED_MESSAGE,
+                hits,
+                True,
+                [],
+                blocked="off_topic",
+                reranker=reranker,
+            )
+            return hits, blocked
+        return hits, None
+
+    def _answer(self, question: str, hits: list[Hit]) -> GeneratedAnswer:
+        """Step 4: build the prompt and make the answer call.
+
+        Args:
+            question: The (redacted) question.
+            hits: The chunks to answer from.
+
+        Returns:
+            The answer (structured or free text); a cut-off answer is
+            replaced by the truncation reply.
+        """
         messages = self.prompt.messages(build_context(hits), question)
-
         start = time.perf_counter()
         if self.prompt.structured:
             result = self._generate_structured(messages, hits)
@@ -394,26 +477,56 @@ class AnswerGenerator:
             else:
                 result = free_text_answer(response.choices[0].message.content, hits)
         logger.info(TIMING_MESSAGE, "answer", time.perf_counter() - start)
-        result.reranker = reranker
+        return result
 
-        if self.guardrails and result.text:
-            problem = malformed_reason(result.text)
-            if problem:
-                logger.warning("Blocked a malformed answer: %s", problem)
-                return GeneratedAnswer(
-                    BLOCKED_MESSAGE,
-                    hits,
-                    True,
-                    [],
-                    blocked="malformed_output",
-                    reranker=reranker,
-                )
-            result.text, redacted = redact_pii(result.text)
-            if redacted:
-                logger.warning("Redacted personal data from the answer: %s", redacted)
+    def _screen_answer(
+        self, result: GeneratedAnswer, hits: list[Hit], reranker: str | None
+    ) -> GeneratedAnswer | None:
+        """Step 5: block malformed answers and redact personal data in them.
 
-        # Empty and cut-off answers and answers from a failed reranker (fused
-        # order) are not stored, so the next ask tries again.
+        Personal data in ``result.text`` is replaced in place.
+
+        Args:
+            result: The answer from step 4.
+            hits: The chunks it was given.
+            reranker: The reranker that ordered them.
+
+        Returns:
+            The blocked reply if the answer mentions the system prompt,
+            contains an API key or is too long (it is not cached); else None.
+        """
+        if not (self.guardrails and result.text):
+            return None
+        problem = malformed_reason(result.text)
+        if problem:
+            logger.warning("Blocked a malformed answer: %s", problem)
+            return GeneratedAnswer(
+                BLOCKED_MESSAGE,
+                hits,
+                True,
+                [],
+                blocked="malformed_output",
+                reranker=reranker,
+            )
+        result.text, redacted = redact_pii(result.text)
+        if redacted:
+            logger.warning("Redacted personal data from the answer: %s", redacted)
+        return None
+
+    def _store(
+        self, question: str, k: int, result: GeneratedAnswer, reranker: str | None
+    ) -> None:
+        """Step 6: cache the answer for repeated questions.
+
+        Empty and cut-off answers and answers from a failed reranker (fused
+        order) are not stored, so the next ask tries again.
+
+        Args:
+            question: The (redacted) question.
+            k: Number of chunks.
+            result: The final answer.
+            reranker: The reranker that ordered the hits.
+        """
         if (
             self.cache is not None
             and result.text
@@ -422,8 +535,6 @@ class AnswerGenerator:
             and reranker != FALLBACK
         ):
             self.cache.put(question, k, result)
-
-        return result
 
     def _retrieve(self, question: str, k: int) -> tuple[list[Hit], str | None]:
         """Search the corpus, and say which reranker ordered the hits.

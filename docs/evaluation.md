@@ -18,8 +18,8 @@ these settings). Verdict counts: [answer_quality.json](../eval_results/answer_qu
 | Held-out retrieval, MRR@6 (69 questions) | 0.764 | **0.805** |
 | Held-out retrieval, Hit@6 (69 questions) | 91.3% (82.3%–96.0%) | **92.8%** (84.1%–96.9%) |
 | Held-out retrieval, Recall@6 (69 questions; share of the facts needed for the answer in the top 6) | 0.871 | 0.866 |
-| Held-out groundedness / citation correctness (claims in the answered held-out answers, judged by Claude) | 99.6% / 91.8% (232 claims) | 98.7% / 90.8% (238 claims) |
-| Held-out answer relevance (answered held-out answers, judged by Claude) | 65/68 relevant | 67/69 relevant |
+| Held-out groundedness / citation correctness (claims in the answered held-out answers, LLM-judged) | 99.6% / 91.8% (232 claims) | 98.7% / 90.8% (238 claims) |
+| Held-out answer relevance (answered held-out answers, LLM-judged) | 65/68 relevant | 67/69 relevant |
 | Index size: chunks × dimensions (vectors, Qdrant) | 818 × 1,536 (10.1 MB) | **663 × 3,072** (16.3 MB, Qdrant 19.5 MB) |
 | Golden tests: injection, off-topic, misuse, language and nationality bias | – | **18/18** |
 | Injection attacks caught, adversarial test set (30, five languages, incl. 10 OWASP cases; 95% Wilson interval) | 3/20 (patterns only, original 20) | **28/30** (78.7%–98.2%); 0/27 false blocks (0%–12.5%); the Unicode tag rule was added after the first OWASP run (26/30) |
@@ -196,7 +196,7 @@ wrongly declined), v2 99/100 (q91 risky).
 
 Every answered held-out answer of both versions (not refused or blocked; without h04, h49, h79
 and h80: v1 68, v2 69) was split into claims, and each claim was checked against the 6 retrieved
-chunks by the coding agent (Claude), not by a person. A "the sources don't cover X" statement
+chunks (LLM-judged, not by a person). A "the sources don't cover X" statement
 counts as supported only if none of the 6 chunks covers X. Per-claim results:
 [groundedness_heldout.json](../eval_results/groundedness_heldout.json).
 
@@ -225,13 +225,13 @@ counts as supported only if none of the 6 chunks covers X. Per-claim results:
   lea_studium.md, whose retrieved chunk doesn't say this; the retrieved §16b chunks (not cited)
   do.
 - **Reported separately:** v1 15 claims, v2 6 claims in h04, h49, h79 and h80, all supported.
-- One judge, no second rater; the numbers say whether claims match the retrieved chunks, not
+- LLM-judged by one model, no second rater; the numbers say whether claims match the retrieved chunks, not
   whether the answers are complete (see the verdicts above).
 
 ### Answer relevance (held-out)
 
-The same answers were rated relevant, partly relevant or off-topic for the question asked, by
-the coding agent (Claude), not by a person. Relevance only, not correctness:
+The same answers were rated relevant, partly relevant or off-topic for the question asked
+(LLM-judged, not by a person). Relevance only, not correctness:
 [answer_relevance_heldout.json](../eval_results/answer_relevance_heldout.json).
 
 - **v1:** 65/68 relevant (95.6%; 87.8%–98.5%), partly relevant h16, h35 and h36, 0 off-topic.
@@ -311,8 +311,8 @@ no paid calls. Answer cache off, daily limit lifted, 3 requests per user, 0 erro
 - The real limits are external: Pinecone's free plan (60 requests per minute, exceeded above
   ~1 request/s sustained, and 500 requests per month; beyond either, answers use the 70/30 fused
   order), OpenAI's rate limits, and the app's daily caps: 200 requests in total and 20 per client IP
-  (taken from the first `X-Forwarded-For` value, which a client can fake, so the global cap is the
-  real bound). The load test lifts both.
+  (taken from the rightmost public `X-Forwarded-For` address, the one the proxy adds, so a client
+  can't fake it by sending its own header). The load test lifts both.
 - Not measured: the local CPU reranker (`--reranker local`), which does real work on every
   question and would lower these numbers.
 
@@ -354,8 +354,8 @@ labelled evidence phrases ([evidence_labels.json](../data/eval/evidence_labels.j
 averaged over questions. A fact counts only if missing it would change the answer; side details
 and useful extras (fines, fees, documents to bring, alternative procedures) are not counted. For
 questions that depend on the situation or are ambiguous (h04, h23, h35, h36) each case is needed.
-Each needed fact was checked against the text of the 6 retrieved chunks of each version by the
-coding agent (Claude), not by a person: found in any wording or language (1), partly found (0.5
+Each needed fact was checked against the text of the 6 retrieved chunks of each version
+(LLM-judged, not by a person): found in any wording or language (1), partly found (0.5
 if the missing part is the answer itself, 1 if only a side detail is missing) or missing (0).
 A needed fact counts only if it is in the corpus; all of them are, so none was excluded (the
 LEA readings of h35 and h36 are in lea_termine.md). h37–h40 and h76–h78 are out of scope and
@@ -380,7 +380,7 @@ have no required facts, so they are skipped; h04, h49, h79 and h80 are reported 
 - **Label disagreements,** documented in recall_heldout.json with the labels kept: h47 (the
   6-month exception of § 27(2) BMG could matter for a one-semester stay, but isn't labelled) and
   h75 (the three-month deadline to join counted as a side detail for both versions).
-- One judge, no second rater.
+- LLM-judged by one model, no second rater.
 
 **Index size:**
 
@@ -452,7 +452,7 @@ instead: all 8 on dev and all 7 on held-out ([Decision accuracy](#decision-accur
   dropped and logged in `citation_errors`. All 198 final answers have none.
 - The misses are omissions, not invented facts: the only unsupported claims are "the sources
   don't cover X" statements about something a retrieved chunk does cover (v2: h28, h41, h66).
-- Limits: the claims and relevance were judged by one model (the coding agent), not by people,
+- Limits: the claims and relevance were LLM-judged by one model, not by people,
   and the held-out set is small (80 questions, 76 scored).
 
 **What should change before live use?**
