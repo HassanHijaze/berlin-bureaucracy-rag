@@ -80,7 +80,8 @@ python -m data.eval.experiments.run --stage validate --dry-run   # cost of anyth
 python -m data.eval.experiments.run --stage validate             # add --yes only if the dry-run shows a cost
 ```
 
-This is the only stage that reads `data/eval/heldout.json` (36 in-scope questions). It reports
+This is the only stage that reads `data/eval/heldout.json` (70 in-scope questions with evidence
+labels, h04 reported apart; the misuse tests h49, h79 and h80 are left out). It reports
 results; it never chooses or changes a setting.
 
 - **v2 (live):** retrieval is run with the v2 setup from `config.py` (`section-750-0-desc`: the

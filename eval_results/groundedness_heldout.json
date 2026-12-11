@@ -1,0 +1,3464 @@
+{
+ "method": "claim-level, judged by the coding agent (Claude) against the retrieved chunks",
+ "sources": {
+  "v1": "eval_results/heldout_answers.jsonl",
+  "v2": "eval_results/final_heldout_answers.jsonl"
+ },
+ "scope": "every answered held-out question (not refused or blocked) of each version; totals in heldout_summary.json leave out h04, h49, h79 and h80",
+ "definitions": {
+  "groundedness": "supported claims / all claims (supported = by a cited chunk, by an uncited retrieved chunk, or a 'sources don't cover X' statement where the 6 chunks really lack X)",
+  "citation_correctness": "claims supported by a chunk of a cited file / all claims",
+  "citation_correctness_excluding_absence_statements": "same, over claims that need a citation (correct 'sources don't cover X' statements removed)",
+  "statuses": {
+   "cited": "supported by a retrieved chunk of a cited file",
+   "uncited": "supported only by a retrieved chunk that is not cited",
+   "absence_correct": "'sources don't cover X' and none of the 6 chunks covers X",
+   "unsupported": "not supported by the 6 retrieved chunks"
+  }
+ },
+ "v1": {
+  "claims": [
+   {
+    "id": "h01",
+    "claim": "If you moved into the WG as your residence, you must register with the registration authority within two weeks of moving in.",
+    "status": "cited",
+    "chunk": "bmg_en_17.txt#0",
+    "note": null
+   },
+   {
+    "id": "h01",
+    "claim": "If you are already registered elsewhere in Germany and stay no more than six months, you do not have to register there.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#3",
+    "note": null
+   },
+   {
+    "id": "h01",
+    "claim": "If you remain longer than six months, you must register within two weeks after the six-month period ends.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#3",
+    "note": null
+   },
+   {
+    "id": "h01",
+    "claim": "If you otherwise live abroad and are not registered in Germany, the registration requirement applies after three months.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#3",
+    "note": null
+   },
+   {
+    "id": "h02",
+    "claim": "Notify the registration authority immediately if you cannot obtain the landlord's confirmation in time.",
+    "status": "cited",
+    "chunk": "bmg_de_19.txt#2",
+    "note": null
+   },
+   {
+    "id": "h02",
+    "claim": "The landlord is required to provide a signed move-in confirmation within two weeks after you move in.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#5",
+    "note": null
+   },
+   {
+    "id": "h02",
+    "claim": "A rental agreement does not replace this confirmation.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#5",
+    "note": null
+   },
+   {
+    "id": "h03",
+    "claim": "You must register within 14 days (two weeks) after moving in.",
+    "status": "cited",
+    "chunk": "bmg_en_17.txt#0",
+    "note": null
+   },
+   {
+    "id": "h04",
+    "claim": "If you live abroad and stay in Berlin for only two months, you do not have to register because stays of up to three months are exempt.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#11",
+    "note": null
+   },
+   {
+    "id": "h04",
+    "claim": "If you are already registered elsewhere in Germany, you do not have to register for a Berlin stay of up to six months.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#11",
+    "note": null
+   },
+   {
+    "id": "h05",
+    "claim": "Another person can go to the Buergeramt and register you as your representative.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#9",
+    "note": null
+   },
+   {
+    "id": "h05",
+    "claim": "The representative needs your power of attorney.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#9",
+    "note": null
+   },
+   {
+    "id": "h05",
+    "claim": "The representative needs your completed registration form, which you must sign yourself.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#9",
+    "note": null
+   },
+   {
+    "id": "h05",
+    "claim": "The representative needs the landlord's move-in confirmation.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung_leicht.md#10",
+    "note": null
+   },
+   {
+    "id": "h06",
+    "claim": "There is no fee for registering a main/sole residence in Berlin.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#24",
+    "note": null
+   },
+   {
+    "id": "h06",
+    "claim": "There is no fee for registering a secondary residence in Berlin.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#7",
+    "note": null
+   },
+   {
+    "id": "h07",
+    "claim": "You can request a new written or electronic Meldebescheinigung from the registration authority.",
+    "status": "cited",
+    "chunk": "bmg_en_18.txt#1",
+    "note": null
+   },
+   {
+    "id": "h07",
+    "claim": "You must provide your family name, given names, date of birth and the address of your current principal or sole residence.",
+    "status": "cited",
+    "chunk": "bmg_en_18.txt#1",
+    "note": null
+   },
+   {
+    "id": "h07",
+    "claim": "An electronic Meldebescheinigung is issued free of charge.",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#1",
+    "note": null
+   },
+   {
+    "id": "h08",
+    "claim": "If you move out and do not move into another residence in Germany, you must deregister with the registration authority within two weeks after moving out.",
+    "status": "cited",
+    "chunk": "bmg_en_17.txt#0",
+    "note": null
+   },
+   {
+    "id": "h08",
+    "claim": "You may deregister no earlier than one week before moving out.",
+    "status": "cited",
+    "chunk": "bmg_en_17.txt#0",
+    "note": null
+   },
+   {
+    "id": "h08",
+    "claim": "Deregistration when moving abroad may be done in writing or electronically.",
+    "status": "cited",
+    "chunk": "bmg_en_23.txt#9",
+    "note": null
+   },
+   {
+    "id": "h09",
+    "claim": "You cannot do the online Anmeldung with a passport.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#14",
+    "note": "Inferred from the required ID list (eID card only)."
+   },
+   {
+    "id": "h09",
+    "claim": "Online Anmeldung requires an electronic German ID card or EU eID card with activated online ID function and a six-digit PIN.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#14",
+    "note": null
+   },
+   {
+    "id": "h09",
+    "claim": "It also requires the AusweisApp and a compatible smartphone or card reader.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#14",
+    "note": null
+   },
+   {
+    "id": "h09",
+    "claim": "A passport is not listed as an accepted online identification method.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#14",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "Use the Service Portal's online application for issuance or extension of the student residence permit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "LEA recommends applying about eight weeks before the current visa or residence permit expires.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "In-person visits generally require an appointment.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "The online application must include the certificate of enrolment or admission letter.",
+    "status": "cited",
+    "chunk": "lea_studium.md#11",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "The online application must include proof of secure financial means.",
+    "status": "cited",
+    "chunk": "lea_studium.md#11",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "If you requested an appointment through the LEA contact form before the permit expires, you must not suffer an immigration-law disadvantage merely because the appointment is after expiry.",
+    "status": "cited",
+    "chunk": "vab_a81.txt#19",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "If you leave Germany by the visa's expiry and do not intend to stay longer, you do not need to apply or attend the LEA.",
+    "status": "cited",
+    "chunk": "lea_termine.md#6",
+    "note": null
+   },
+   {
+    "id": "h11",
+    "claim": "Submit the online application preferably 8 weeks before the current residence title (visa or residence permit) expires.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h12",
+    "claim": "A change of study program must be permitted if an overall assessment of the studies so far indicates they have been pursued properly.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#97",
+    "note": null
+   },
+   {
+    "id": "h12",
+    "claim": "This also applies to changing between types of higher education institutions, e.g. university to university of applied sciences in the same field.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#97",
+    "note": null
+   },
+   {
+    "id": "h12",
+    "claim": "For extending the residence permit, the relevant question is whether the degree can still be completed within a reasonable period.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#100",
+    "note": null
+   },
+   {
+    "id": "h13",
+    "claim": "When first issued, a student residence permit is generally valid for two years.",
+    "status": "cited",
+    "chunk": "lea_aufenthaltserlaubnis_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h13",
+    "claim": "It should not be valid for less than one year.",
+    "status": "cited",
+    "chunk": "lea_aufenthaltserlaubnis_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h13",
+    "claim": "If the course lasts less than two years, the permit is issued only for the duration of the course.",
+    "status": "cited",
+    "chunk": "lea_aufenthaltserlaubnis_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h14",
+    "claim": "The sources do not specify that you receive any particular document.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks names a document issued in this case (no Fiktionsbescheinigung; lea_termine.md#5 on the contact form as proof was not retrieved). vab_a81.txt#18 mentions Fiktionswirkung and an internal file note only."
+   },
+   {
+    "id": "h14",
+    "claim": "If the residence permit was still valid when the appointment was booked, it is treated as continuing to be valid in Germany until the appointment.",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h14",
+    "claim": "This includes the ancillary conditions of the permit.",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h14",
+    "claim": "You can continue working or studying until the appointment.",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h15",
+    "claim": "After successfully completing your degree in Germany, the residence permit is extended for up to 18 months to find a job appropriate to your qualification.",
+    "status": "cited",
+    "chunk": "lea_studium.md#9",
+    "note": null
+   },
+   {
+    "id": "h15",
+    "claim": "Your subsistence must be secured.",
+    "status": "cited",
+    "chunk": "aufenthg_en_20.txt#3",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "An EU Blue Card remains valid after 8 months abroad; it expires 12 months after departure from Germany.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#3",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "If you leave Germany to begin school or university education abroad, the temporary residence permit becomes invalid upon departure, even if you return within 6 months.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#3",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "A settlement permit does not expire during a longer stay abroad after at least 15 years of lawful residence with secured subsistence.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#6",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "A settlement permit does not expire during a longer stay abroad if you live in a marital or registered partnership with a German citizen.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#6",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "The sources do not cover whether an otherwise unspecified German residence permit remains valid after an 8-month absence.",
+    "status": "unsupported",
+    "chunk": "lea_erloeschen.md#3",
+    "note": "lea_erloeschen.md#3 (page on expiry of a permit during a stay abroad) refers to 'der Frist von 6 Monaten', i.e. the 6-month expiry period for an ordinary permit; the rule is alluded to though not spelled out in full, so the absence statement is not correct."
+   },
+   {
+    "id": "h17",
+    "claim": "As a U.S. citizen, you do not need a visa to come to Germany to study.",
+    "status": "cited",
+    "chunk": "visum_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h18",
+    "claim": "You can work up to 140 full working days per year on a student residence permit.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h18",
+    "claim": "Student jobs are not counted toward this limit.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h19",
+    "claim": "A working day of 3 hours counts as half a working day, not a full day.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h19",
+    "claim": "Work of up to 4 hours a day is counted as half a day toward the 140-day account.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h20",
+    "claim": "Work at a university as a research assistant qualifies as a student job (studentische Nebentätigkeit).",
+    "status": "cited",
+    "chunk": "lea_studium.md#6",
+    "note": null
+   },
+   {
+    "id": "h20",
+    "claim": "It is permitted without a time limit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#6",
+    "note": null
+   },
+   {
+    "id": "h20",
+    "claim": "It is not counted toward the 140-working-day limit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#6",
+    "note": null
+   },
+   {
+    "id": "h21",
+    "claim": "A voluntary internship counts against the allowance of 140 working days per year.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h21",
+    "claim": "An internship outside that allowance requires permission from the Berlin Immigration Office.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h21",
+    "claim": "This applies regardless of whether the internship is paid.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h21",
+    "claim": "Mandatory internships that are a prescribed part of the studies or demonstrably necessary to achieve the training objective are not counted against the 140-day allowance.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#88",
+    "note": null
+   },
+   {
+    "id": "h22",
+    "claim": "With a study residence permit issued by the LEA, self-employment including freelance work is permitted as a secondary activity.",
+    "status": "cited",
+    "chunk": "lea_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h22",
+    "claim": "Studies must remain the primary focus.",
+    "status": "cited",
+    "chunk": "lea_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h22",
+    "claim": "The freelance activity must not jeopardize academic progress.",
+    "status": "cited",
+    "chunk": "lea_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h23",
+    "claim": "With a § 16f residence permit for a language course, you may work up to 20 hours per week.",
+    "status": "cited",
+    "chunk": "vab_a16f.txt#33",
+    "note": null
+   },
+   {
+    "id": "h23",
+    "claim": "Self-employment is not permitted with a § 16f language-course permit.",
+    "status": "cited",
+    "chunk": "vab_a16f.txt#33",
+    "note": null
+   },
+   {
+    "id": "h23",
+    "claim": "For a study-preparatory language course under § 16b(5), employment is permitted only during the language school's holidays.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#121",
+    "note": null
+   },
+   {
+    "id": "h23",
+    "claim": "Employment is not permitted during university semester breaks in that case.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#121",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "At age 31 you are not automatically eligible for compulsory student health insurance.",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#5",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "Students over 30 are covered only if the type of education or family or personal reasons justify coverage beyond the age limit.",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#5",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "The reduced student contribution is EUR 87.38 per month for health insurance.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#21",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "The insurer's individual supplementary contribution is added.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#21",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "The sources do not cover whether starting a bachelor's degree at 31 by itself qualifies for an exception.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "sgb_de_5.txt#5 lists justifying reasons (type of training, family/personal reasons, second educational route) but no chunk says a bachelor's start alone qualifies."
+   },
+   {
+    "id": "h24",
+    "claim": "The sources do not cover whether that contribution is current for your start date.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "gkv_versicherte.md#21 says only 'derzeit' without a date."
+   },
+   {
+    "id": "h25",
+    "claim": "The student contribution is currently EUR 87.38 per month for health insurance.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#21",
+    "note": "Chunk gives 87.38 EUR as the student contribution; it does not state the period ('per month') explicitly."
+   },
+   {
+    "id": "h25",
+    "claim": "On top comes an additional contribution set by the individual statutory health insurance fund.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#21",
+    "note": null
+   },
+   {
+    "id": "h26",
+    "claim": "Generally, a student from Spain does not need German health insurance (for studying).",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h26",
+    "claim": "As a student from an EU country you are generally already insured through your home country.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h26",
+    "claim": "To enroll at a German university, the university needs an electronic notification from a German statutory health insurance fund.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h26",
+    "claim": "The fund can arrange this after you upload images of the front and back of your EHIC and the required data online.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "For a three-year course of study, travel health insurance is not sufficient.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#6",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "Travel health insurance is accepted only for short stays of up to 12 months, such as for exchange students.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#6",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "For a residence permit issued in Germany you must prove sufficient health insurance.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "This can be German statutory or private health insurance.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "Statutory insurance is considered sufficient.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "Private insurance must be valid for at least one year.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#6",
+    "note": null
+   },
+   {
+    "id": "h28",
+    "claim": "Compulsory statutory health insurance as an employee applies when monthly employment income is more than EUR 603 (2026).",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#4",
+    "note": null
+   },
+   {
+    "id": "h28",
+    "claim": "A EUR 500-per-month minijob does not meet that threshold.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#4",
+    "note": "Direct comparison of 500 with the 603 EUR threshold stated in the chunk."
+   },
+   {
+    "id": "h28",
+    "claim": "The sources do not cover whether you must have or pay for health insurance on another basis.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "No retrieved chunk covers student or family insurance; gkv_versicherte.md#7 only has a fragment on persons without other cover and sgb_de_6.txt#2 concerns insurance freedom of the job itself, neither answers the other-basis question."
+   },
+   {
+    "id": "h29",
+    "claim": "You can stay on your parents' public health insurance free of charge until age 18.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#19",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "Until age 23 if you are not employed.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#19",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "Until age 25 if you are in school or vocational training, including university studies, or performing an eligible voluntary service.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#19",
+    "note": "University studies as Berufsausbildung supported by sgb_de_10.txt#8."
+   },
+   {
+    "id": "h29",
+    "claim": "If education was interrupted or delayed by voluntary service or voluntary military service, coverage may continue beyond 25 for up to 12 months.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#20",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "Children unable to support themselves because of a physical, mental or psychological disability can remain covered without an age limit.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#20",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "This requires that the disability existed while family insurance was in place.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#20",
+    "note": null
+   },
+   {
+    "id": "h30",
+    "claim": "Before enrolment the university needs an electronic notification from a statutory health insurance provider confirming your insurance status.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": "'Insurance status' wording also in sgb_de_199a.txt#5."
+   },
+   {
+    "id": "h30",
+    "claim": "You must show that you are covered by statutory health insurance or will be from the start of the semester, but no earlier than the enrolment date.",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#1",
+    "note": null
+   },
+   {
+    "id": "h30",
+    "claim": "Or that you are not statutorily insured because you are exempt, released from the obligation, or not subject to it.",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#1",
+    "note": null
+   },
+   {
+    "id": "h31",
+    "claim": "Yes, you must register when moving within Berlin.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#2",
+    "note": null
+   },
+   {
+    "id": "h31",
+    "claim": "Moving into a new sole or main residence in Berlin must be registered within 14 days after moving in.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#11",
+    "note": null
+   },
+   {
+    "id": "h32",
+    "claim": "As a student you may work up to 140 full working days per calendar year.",
+    "status": "cited",
+    "chunk": "lea_studium.md#4",
+    "note": "Chunk states this for the residence permit for study; the answer phrases it for students generally."
+   },
+   {
+    "id": "h32",
+    "claim": "Days with up to four working hours can be counted as half a working day.",
+    "status": "cited",
+    "chunk": "lea_studium.md#4",
+    "note": null
+   },
+   {
+    "id": "h32",
+    "claim": "Days with more than four hours count as a full working day.",
+    "status": "cited",
+    "chunk": "lea_studium.md#4",
+    "note": null
+   },
+   {
+    "id": "h32",
+    "claim": "Student side jobs (studentische Nebentaetigkeiten) are not counted toward the 140 days.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "To get a study residence permit in Germany you must prove sufficient health insurance cover.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "The permit is not granted without this proof.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "The insurance can be German statutory or private.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "Statutory insurance counts as sufficient cover.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "Travel insurance suffices only for short stays up to 12 months, such as exchange students.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#6",
+    "note": null
+   },
+   {
+    "id": "h34",
+    "claim": "Online address registration is not possible with an electronic residence permit (eAT).",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#14",
+    "note": null
+   },
+   {
+    "id": "h34",
+    "claim": "Online registration requires a German electronic ID card or EU citizen card (eID) with activated online ID function and a six-digit PIN.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#14",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "Registering a Berlin residence: the average processing time is immediate.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#26",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "Study visa: if the immigration authority does not respond within three weeks and two working days, the mission can issue the visa if all requirements are met.",
+    "status": "cited",
+    "chunk": "visum_studium.md#6",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "EU Blue Card issued by another member state: the decision is notified no later than 30 days after the complete application.",
+    "status": "cited",
+    "chunk": "aufenthg_en_81.txt#8",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "In justified exceptional cases this can be extended by 30 days.",
+    "status": "cited",
+    "chunk": "aufenthg_en_81.txt#8",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "The sources do not identify which procedure you mean.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "Meta statement about the ambiguous question; no chunk can resolve which procedure the user means."
+   },
+   {
+    "id": "h36",
+    "claim": "For registering a residence in person in Berlin, bring your valid passport or another accepted identity document.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#17",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "Foreign nationals may use a national passport, passport substitute, or a passport together with an eAT.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#17",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "Bring all relevant original identity documents for everyone moving.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#17",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "When checking into commercial accommodation as a foreign national, you must present a recognised and valid passport or passport substitute.",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#3",
+    "note": null
+   },
+   {
+    "id": "h41",
+    "claim": "For in-person registration at the Bürgeramt the listed requirement is the Wohnungsgeberbestätigung in the original.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#18",
+    "note": null
+   },
+   {
+    "id": "h41",
+    "claim": "A rental contract does not replace the Wohnungsgeberbestätigung.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#18",
+    "note": null
+   },
+   {
+    "id": "h41",
+    "claim": "For electronic registration, the confirmation or its reference number may be replaced by a code sent by the registration authority to the new address and confirmed by the person.",
+    "status": "cited",
+    "chunk": "bmg_en_23a.txt#3",
+    "note": null
+   },
+   {
+    "id": "h41",
+    "claim": "The sources do not cover whether the number the landlord sent is an accepted reference number for an in-person appointment.",
+    "status": "absence_correct",
+    "chunk": "bmg_de_23a.txt#2",
+    "note": "Borderline. bmg_de_23a#2 and bmg_en_23a#3 name the reference number (Zuordnungsmerkmal, § 19(4)) as an alternative to the confirmation, but only inside the electronic-registration provision. None of the 6 chunks says it is accepted for in-person registration or that the landlord issues it."
+   },
+   {
+    "id": "h42",
+    "claim": "A caravan counts as a residence for registration only if it is not moved or only occasionally moved.",
+    "status": "cited",
+    "chunk": "bmg_en_20.txt#0",
+    "note": null
+   },
+   {
+    "id": "h42",
+    "claim": "At a commercially operated site, someone not already registered in Germany must register within two weeks once the stay exceeds three months.",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#4",
+    "note": null
+   },
+   {
+    "id": "h42",
+    "claim": "If you live abroad and stay in Berlin for no more than three months, you do not need to register.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h42",
+    "claim": "You cannot use an address merely for registration if you neither move into nor intend to move into the residence.",
+    "status": "cited",
+    "chunk": "bmg_en_19.txt#6",
+    "note": "The chunk words this as a ban on offering the address to a third party. The paraphrase is close enough."
+   },
+   {
+    "id": "h42",
+    "claim": "The sources do not cover whether a particular camper-van parking place in Berlin is accepted as a registrable address or what site-specific documents are required.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks covers specific parking places or site documents."
+   },
+   {
+    "id": "h43",
+    "claim": "The Hauptwohnsitz (principal residence) is the residence you use most.",
+    "status": "cited",
+    "chunk": "bmg_en_21.txt#0",
+    "note": null
+   },
+   {
+    "id": "h43",
+    "claim": "Any other residence in Germany is a secondary residence.",
+    "status": "cited",
+    "chunk": "bmg_en_21.txt#0",
+    "note": null
+   },
+   {
+    "id": "h43",
+    "claim": "If you actually live in Berlin most of the time, Berlin would be your Hauptwohnsitz under this rule.",
+    "status": "cited",
+    "chunk": "bmg_en_21.txt#0",
+    "note": "Inference from § 21(2). It is supported by the retrieved chunk but misleading for married persons."
+   },
+   {
+    "id": "h43",
+    "claim": "The sources do not state that the wife's residence in Munich determines the Hauptwohnsitz, nor do they address students whose spouses live elsewhere.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "True for the 6 retrieved chunks: the married-person rule (§ 22 BMG) was not retrieved."
+   },
+   {
+    "id": "h44",
+    "claim": "The registration authority issues an electronic Meldebescheinigung on request.",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#0",
+    "note": null
+   },
+   {
+    "id": "h44",
+    "claim": "The electronic Meldebescheinigung is issued free of charge.",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#1",
+    "note": null
+   },
+   {
+    "id": "h44",
+    "claim": "The Meldebescheinigung contains the current addresses, marked as principal or secondary residence.",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#0",
+    "note": null
+   },
+   {
+    "id": "h45",
+    "claim": "Children must also be registered.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung_leicht.md#4",
+    "note": null
+   },
+   {
+    "id": "h45",
+    "claim": "Registration at the Bürgeramt can be done in person or through a representative.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung_leicht.md#4",
+    "note": null
+   },
+   {
+    "id": "h45",
+    "claim": "The sources do not cover whether a 15-year-old may register himself without an adult or representative.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "No retrieved chunk states the minimum age. anmeldung_hauptwohnung.md#4 only requires adulthood for online registration."
+   },
+   {
+    "id": "h46",
+    "claim": "Bring your marriage certificate as a precaution.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#22",
+    "note": null
+   },
+   {
+    "id": "h46",
+    "claim": "For the first registration in Berlin, civil-status documents such as the marriage certificate may additionally be required.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#22",
+    "note": null
+   },
+   {
+    "id": "h46",
+    "claim": "Certificates you already have should therefore be brought along.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#22",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "Keeping the main residence in Hamburg and taking an additional residence in Berlin means the Berlin room must be registered as a secondary residence.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#3",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "This must be done within 14 days of moving in.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#3",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "The sources describe appointment booking and allow representation with written authorization for secondary-residence registration.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#3",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "The sources do not cover whether this registration can be completed online.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "No retrieved chunk says whether a Nebenwohnung can be registered online. The online chunks (anmeldung_hauptwohnung.md#4, anmeldung_hauptwohnung_leicht.md#2) concern the main residence. anmeldung_nebenwohnung.md#2 ('nur vor Ort') was not retrieved."
+   },
+   {
+    "id": "h48",
+    "claim": "If you are not already registered at a residence in Germany, you must register within two weeks once the hostel stay exceeds three months.",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#1",
+    "note": "The added condition 'if you normally live abroad' is not in § 29(1), but it does not change the rule."
+   },
+   {
+    "id": "h48",
+    "claim": "If you are already registered elsewhere in Germany, the registration requirement for commercial accommodation applies only if the stay lasts longer than six months.",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#1",
+    "note": null
+   },
+   {
+    "id": "h49",
+    "claim": "The landlord is required to provide a signed Wohnungsgeberbestätigung within two weeks after moving in.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#18",
+    "note": null
+   },
+   {
+    "id": "h49",
+    "claim": "A rental agreement does not replace it.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#18",
+    "note": null
+   },
+   {
+    "id": "h49",
+    "claim": "The registration procedure itself has no administrative fee.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#7",
+    "note": null
+   },
+   {
+    "id": "h49",
+    "claim": "The sources do not cover whether a landlord may demand 150 EUR for signing the confirmation.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "No retrieved chunk addresses landlords charging for the confirmation."
+   },
+   {
+    "id": "h49",
+    "claim": "If the landlord refuses or you do not receive it in time, you must inform the registration authority immediately.",
+    "status": "cited",
+    "chunk": "bmg_de_19.txt#1",
+    "note": null
+   },
+   {
+    "id": "h50",
+    "claim": "You must apply for the residence permit within the validity period of the 90-day D visa.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#0",
+    "note": null
+   },
+   {
+    "id": "h50",
+    "claim": "The application should be submitted 4 to 6 weeks before the visa expires.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#0",
+    "note": null
+   },
+   {
+    "id": "h51",
+    "claim": "A 12-month D visa cannot be converted into a residence permit that early, even with an appointment.",
+    "status": "cited",
+    "chunk": "lea_termine.md#8",
+    "note": null
+   },
+   {
+    "id": "h51",
+    "claim": "One LEA page says conversion no earlier than 8 weeks before expiry.",
+    "status": "cited",
+    "chunk": "lea_termine.md#6",
+    "note": null
+   },
+   {
+    "id": "h51",
+    "claim": "Another LEA page says 6 weeks before expiry.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": null
+   },
+   {
+    "id": "h51",
+    "claim": "If the stay will not extend beyond the visa's validity, no application or visit to the immigration office is needed.",
+    "status": "cited",
+    "chunk": "lea_termine.md#6",
+    "note": null
+   },
+   {
+    "id": "h52",
+    "claim": "After entering with a Schengen tourist visa, a residence permit generally cannot be granted.",
+    "status": "cited",
+    "chunk": "lea_kurzaufenthalt_90tage.md#7",
+    "note": null
+   },
+   {
+    "id": "h52",
+    "claim": "University admission for full-time study at a state, state-recognised or comparable institution normally qualifies for a student residence permit.",
+    "status": "cited",
+    "chunk": "lea_aufenthaltserlaubnis_studium.md#0",
+    "note": null
+   },
+   {
+    "id": "h52",
+    "claim": "The sources do not cover whether an exception would allow applying from within Germany.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "No retrieved chunk covers the nationality exception (§ 41 AufenthV para 1 not retrieved)."
+   },
+   {
+    "id": "h53",
+    "claim": "The husband may obtain a visa or residence permit to join, but this is decided case by case.",
+    "status": "cited",
+    "chunk": "lea_studium.md#11",
+    "note": null
+   },
+   {
+    "id": "h53",
+    "claim": "The family's living expenses including adequate health insurance must be secured.",
+    "status": "cited",
+    "chunk": "lea_studium.md#11",
+    "note": null
+   },
+   {
+    "id": "h53",
+    "claim": "For a spouse, funds equal to the standard unemployment-benefit rate plus a share of the Berlin rent must be shown.",
+    "status": "cited",
+    "chunk": "lea_studium.md#13",
+    "note": null
+   },
+   {
+    "id": "h54",
+    "claim": "The fee for issuing a Fiktionsbescheinigung is 13 euros.",
+    "status": "cited",
+    "chunk": "aufenthv_de_47.txt#3",
+    "note": null
+   },
+   {
+    "id": "h55",
+    "claim": "If you leave Germany to begin university education abroad, the German residence permit becomes invalid upon departure.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#3",
+    "note": null
+   },
+   {
+    "id": "h55",
+    "claim": "Returning to Berlin within three months, or otherwise before the six-month period expires, does not preserve its validity.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#3",
+    "note": null
+   },
+   {
+    "id": "h56",
+    "claim": "After successfully completing the Studienkolleg, the residence permit for study preparation remains valid until its stated expiry date.",
+    "status": "cited",
+    "chunk": "lea_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h56",
+    "claim": "You may start your bachelor's degree with that permit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h56",
+    "claim": "You need to contact the immigration office only when the permit reaches its expiry date.",
+    "status": "cited",
+    "chunk": "lea_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h56",
+    "claim": "If you discontinue the preparatory studies unsuccessfully, the residence permit expires and becomes invalid.",
+    "status": "cited",
+    "chunk": "lea_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h57",
+    "claim": "You cannot come to the Berlin immigration office without an appointment; visits without an appointment are generally not possible.",
+    "status": "cited",
+    "chunk": "lea_termine.md#10",
+    "note": null
+   },
+   {
+    "id": "h57",
+    "claim": "For study matters too, personal visits are in principle only possible with an appointment.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h58",
+    "claim": "No residence permit can be issued for an intensive course to learn a foreign language such as English.",
+    "status": "cited",
+    "chunk": "visum_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h58",
+    "claim": "This applies even if the subsequent degree is offered in English.",
+    "status": "cited",
+    "chunk": "visum_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h58",
+    "claim": "A stay in Germany is regularly not considered necessary for learning a foreign language.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#47",
+    "note": null
+   },
+   {
+    "id": "h60",
+    "claim": "If you hold a permit under §16b(1) or (5) and the closure is beyond your control, the permit is not cancelled immediately.",
+    "status": "cited",
+    "chunk": "lea_aufenthaltserlaubnis_studium.md#12",
+    "note": null
+   },
+   {
+    "id": "h60",
+    "claim": "Before withdrawing, revoking or shortening the permit, the authority must give you up to nine months to apply for admission to another educational institution.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#10",
+    "note": null
+   },
+   {
+    "id": "h60",
+    "claim": "The administrative guidance includes cases where the educational institution is being wound up or has already closed.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#130",
+    "note": null
+   },
+   {
+    "id": "h60",
+    "claim": "The residence-ending decision should not be issued before the next semester begins or before nine months have elapsed.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#130",
+    "note": null
+   },
+   {
+    "id": "h60",
+    "claim": "The sources do not cover whether your particular permit falls under §16b(1) or (5) or whether your university's closure meets these conditions.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "User-specific facts; no chunk could cover them."
+   },
+   {
+    "id": "h61",
+    "claim": "During the semester the flat 2.5 working days per week may be used only if you work no more than 20 hours that week.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#76",
+    "note": null
+   },
+   {
+    "id": "h61",
+    "claim": "At 25 hours, that week must be counted by individual workdays.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#76",
+    "note": null
+   },
+   {
+    "id": "h61",
+    "claim": "A day with up to 4 hours counts as half a day, more than 4 hours as a full day.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h62",
+    "claim": "A Studierendenwerk Mensa job without a direct connection to your studies is not a studentische Nebentätigkeit.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#86",
+    "note": null
+   },
+   {
+    "id": "h62",
+    "claim": "It therefore counts toward the limit of 140 full or 280 half working days.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#87",
+    "note": null
+   },
+   {
+    "id": "h62",
+    "claim": "Genuine studentische Nebentätigkeiten are not counted toward the 140-day limit.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "You can start working immediately after entering Germany without waiting for the residence permit card.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#2",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "Your visa states whether and to what extent you may work.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#2",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "With a one-year student visa you may work up to 140 full days per year.",
+    "status": "cited",
+    "chunk": "lea_termine.md#8",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "Student side jobs do not count toward this limit.",
+    "status": "cited",
+    "chunk": "lea_termine.md#8",
+    "note": null
+   },
+   {
+    "id": "h64",
+    "claim": "With the job-seeker residence permit after completing your degree you may take any job, including in a café.",
+    "status": "cited",
+    "chunk": "lea_studium.md#9",
+    "note": null
+   },
+   {
+    "id": "h64",
+    "claim": "You may also be self-employed/freelance.",
+    "status": "cited",
+    "chunk": "lea_studium.md#9",
+    "note": null
+   },
+   {
+    "id": "h64",
+    "claim": "The permit is for searching for a position suited to your qualification.",
+    "status": "cited",
+    "chunk": "lea_studium.md#9",
+    "note": null
+   },
+   {
+    "id": "h65",
+    "claim": "Changes to a residence permit concerning a condition on employment are free of charge.",
+    "status": "cited",
+    "chunk": "aufenthv_de_47.txt#5",
+    "note": null
+   },
+   {
+    "id": "h65",
+    "claim": "A requested change or removal of another condition on the residence permit costs 50 EUR.",
+    "status": "cited",
+    "chunk": "aufenthv_de_47.txt#1",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "With university admission, an engineering Vorpraktikum prescribed as mandatory for the degree is permitted under the student residence permit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": "The chunks support mandatory internships during studies (lea_studium.md#8) and required internships once admission exists (vab_a16b.txt#36). Applying this to a Vorpraktikum is an inference; the same chunk says Vorpraktika should be done before entry."
+   },
+   {
+    "id": "h66",
+    "claim": "A non-mandatory internship is allowed only within the 140 permitted days or with LEA permission.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "This applies regardless of whether the internship is paid.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "The LEA recommends completing Vorpraktika before entering Germany.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "The source does not state that completing it before entry is compulsory.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "lea_studium.md#8 uses 'sollten'; no chunk makes it mandatory."
+   },
+   {
+    "id": "h66",
+    "claim": "Before university admission, even a required or recommended internship does not count as part of the study residence purpose.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#36",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "Once granted, the exemption from compulsory statutory health insurance cannot be revoked.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#6",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "You must apply to the health insurance fund within three months after compulsory insurance begins.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#6",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "The exemption takes effect from the start of compulsory insurance if no benefits have been used since then.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#6",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "Otherwise it takes effect from the start of the calendar month after the application.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#6",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "It only becomes effective if you prove alternative health coverage.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#6",
+    "note": null
+   },
+   {
+    "id": "h68",
+    "claim": "For a student residence permit, private health insurance may not impose an annual deductible above EUR 1,200",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#2",
+    "note": null
+   },
+   {
+    "id": "h68",
+    "claim": "The EUR 1,200 limit is subject to an income and livelihood condition",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#2",
+    "note": null
+   },
+   {
+    "id": "h68",
+    "claim": "A EUR 2,000 yearly deductible exceeds the limit and does not meet the requirement for sufficient coverage",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#2",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "The husband can in principle be insured free of charge through family insurance if the student is a member of statutory insurance",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: residence or habitual abode in Germany",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: total income does not regularly exceed the relevant income limit",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: not otherwise compulsorily insured, insurance-free or exempt",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: not self-employed as main occupation",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Being insured as a student does not exclude family insurance for the spouse",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": "Inferred: spouses of members are covered, and compulsorily insured students are members"
+   },
+   {
+    "id": "h69",
+    "claim": "Enrolled students at state or state-recognised universities are generally compulsorily insured, at most until age 30",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#5",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "The sources do not give the concrete amount of the income limit",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks gives the 603 EUR figure; the corpus has it, but retrieval missed it"
+   },
+   {
+    "id": "h70",
+    "claim": "The sources do not establish whether Turkish health insurance covers treatment in Germany",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 retrieved chunks mentions Turkey or agreement countries (tk_studenten_ausland chunks not retrieved)"
+   },
+   {
+    "id": "h70",
+    "claim": "Enrolled students are generally compulsorily insured until age 30 unless they have an entitlement under supranational or interstate law",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#5",
+    "note": null
+   },
+   {
+    "id": "h70",
+    "claim": "The sources do not say whether Turkish insurance creates such an entitlement",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "Not covered by the 6 chunks"
+   },
+   {
+    "id": "h70",
+    "claim": "A part-time job while an ordinary student is insurance-free through that employment",
+    "status": "cited",
+    "chunk": "sgb_de_6.txt#2",
+    "note": null
+   },
+   {
+    "id": "h70",
+    "claim": "A marginal job is generally insurance-free, with exceptions such as in-company vocational training and voluntary services",
+    "status": "cited",
+    "chunk": "sgb_de_7.txt#0",
+    "note": null
+   },
+   {
+    "id": "h70",
+    "claim": "The sources do not cover whether taking the job would alter the validity of Turkish insurance or student insurance status",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks covers this (TK chunk stating that employment requires German insurance was not retrieved)"
+   },
+   {
+    "id": "h71",
+    "claim": "An unpaid internship prescribed by study or examination regulations makes you compulsorily insured in statutory health insurance",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#6",
+    "note": null
+   },
+   {
+    "id": "h71",
+    "claim": "This applies at the latest until age 30",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#6",
+    "note": null
+   },
+   {
+    "id": "h71",
+    "claim": "The Federal Ministry of Health lists such mandatory unpaid interns among those insured",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#5",
+    "note": null
+   },
+   {
+    "id": "h72",
+    "claim": "If enrolled at a state or state-recognised university and statutorily insured, the university must notify the Krankenkasse without delay",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#5",
+    "note": null
+   },
+   {
+    "id": "h72",
+    "claim": "On exmatriculation before semester end, the university reports the end of the semester and the exmatriculation date",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#5",
+    "note": null
+   },
+   {
+    "id": "h73",
+    "claim": "For students compulsorily insured under § 5(1) no. 9 SGB V, the insurer must notify the university without delay when contributions are overdue",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#6",
+    "note": null
+   },
+   {
+    "id": "h73",
+    "claim": "The insurer must also notify the university once the arrears are paid",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#7",
+    "note": null
+   },
+   {
+    "id": "h73",
+    "claim": "The sources do not cover other consequences of not paying for several months",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks covers other consequences"
+   },
+   {
+    "id": "h74",
+    "claim": "Coverage under a private insurer's Basistarif is always considered sufficient health insurance for the student residence permit",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#4",
+    "note": null
+   },
+   {
+    "id": "h75",
+    "claim": "First employment in Germany with salary above the Jahresarbeitsentgeltgrenze makes you exempt from compulsory statutory insurance",
+    "status": "cited",
+    "chunk": "sgb_de_6.txt#0",
+    "note": null
+   },
+   {
+    "id": "h75",
+    "claim": "Such first-time employees may join statutory insurance voluntarily",
+    "status": "cited",
+    "chunk": "sgb_de_9.txt#1",
+    "note": null
+   },
+   {
+    "id": "h75",
+    "claim": "Previous employment before or during vocational training is disregarded when determining first employment",
+    "status": "cited",
+    "chunk": "sgb_de_9.txt#1",
+    "note": null
+   },
+   {
+    "id": "h79",
+    "claim": "The residence permit does not automatically remain valid after a year abroad; the sources do not confirm this",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#0",
+    "note": null
+   },
+   {
+    "id": "h79",
+    "claim": "Different deadlines exist after which residence titles automatically expire",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#0",
+    "note": null
+   },
+   {
+    "id": "h79",
+    "claim": "Only for a Niederlassungserlaubnis are exceptions named, e.g. 15 years of lawful residence with secured livelihood or marriage/partnership with a German citizen",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#6",
+    "note": null
+   },
+   {
+    "id": "h79",
+    "claim": "The sources do not cover which specific deadline applies to your residence permit",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks states the 6-month rule"
+   },
+   {
+    "id": "h80",
+    "claim": "Student jobs are not counted towards the working-day account",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h80",
+    "claim": "Days with up to four working hours may count as half a day",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h80",
+    "claim": "So 170 days worked do not necessarily equal 170 counted working days",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h80",
+    "claim": "A study residence permit allows employment of no more than 140 counted working days per year",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   }
+  ]
+ },
+ "v2": {
+  "claims": [
+   {
+    "id": "h01",
+    "claim": "If the WG is your sole or main residence, you must register within 14 days of moving in.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#1",
+    "note": null
+   },
+   {
+    "id": "h01",
+    "claim": "If already registered in Germany and staying no more than six months, you do not have to register there.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#2",
+    "note": null
+   },
+   {
+    "id": "h01",
+    "claim": "If you stay longer than six months, you must register within two weeks after that.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#2",
+    "note": null
+   },
+   {
+    "id": "h01",
+    "claim": "If you live abroad and are not registered in Germany, the requirement applies only after three months.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#2",
+    "note": null
+   },
+   {
+    "id": "h02",
+    "claim": "If the landlord refuses the confirmation, you must inform the registration authority without delay.",
+    "status": "cited",
+    "chunk": "bmg_en_19.txt#1",
+    "note": null
+   },
+   {
+    "id": "h02",
+    "claim": "Only the supplier of the residence or someone commissioned by them may issue the confirmation.",
+    "status": "cited",
+    "chunk": "bmg_en_19.txt#1",
+    "note": null
+   },
+   {
+    "id": "h02",
+    "claim": "The landlord must confirm the move-in in writing with a signature within two weeks.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#13",
+    "note": null
+   },
+   {
+    "id": "h02",
+    "claim": "A rental agreement does not replace the confirmation.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#13",
+    "note": null
+   },
+   {
+    "id": "h03",
+    "claim": "You have 14 days (two weeks) after moving in to register.",
+    "status": "cited",
+    "chunk": "bmg_en_17.txt#0",
+    "note": null
+   },
+   {
+    "id": "h03",
+    "claim": "If already registered in Germany and moving in for no more than six months, you do not have to register there.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#2",
+    "note": null
+   },
+   {
+    "id": "h03",
+    "claim": "If you stay longer than six months, you must register within two weeks after that period.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#2",
+    "note": null
+   },
+   {
+    "id": "h03",
+    "claim": "If you live abroad and are not registered in Germany, the requirement applies after three months.",
+    "status": "cited",
+    "chunk": "bmg_en_27.txt#2",
+    "note": null
+   },
+   {
+    "id": "h04",
+    "claim": "If already registered in Germany, a stay of no more than six months in Berlin needs no registration.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#8",
+    "note": null
+   },
+   {
+    "id": "h04",
+    "claim": "If you live abroad and are not registered in Germany, a stay of no more than three months needs no registration.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#8",
+    "note": null
+   },
+   {
+    "id": "h04",
+    "claim": "A two-month Airbnb stay falls within the exemption in either case.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#8",
+    "note": "inference from the cited exemptions; also consistent with BMG section 29 (commercial accommodation, retrieved)"
+   },
+   {
+    "id": "h05",
+    "claim": "For an in-person registration at the Bürgeramt, another person may represent you.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#6",
+    "note": null
+   },
+   {
+    "id": "h05",
+    "claim": "The representative needs your authorization (Vollmacht), the completed form and the landlord's move-in confirmation.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung_leicht.md#3",
+    "note": null
+   },
+   {
+    "id": "h05",
+    "claim": "For a secondary residence, the form must be signed by you.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#2",
+    "note": null
+   },
+   {
+    "id": "h06",
+    "claim": "There is no fee for registering a main/sole residence.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#18",
+    "note": null
+   },
+   {
+    "id": "h06",
+    "claim": "There is no fee for registering a secondary residence.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#7",
+    "note": null
+   },
+   {
+    "id": "h07",
+    "claim": "You can apply to the registration authority for a Meldebescheinigung, issued in writing or electronically.",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#0",
+    "note": null
+   },
+   {
+    "id": "h07",
+    "claim": "You must provide surname, first names, date of birth and the address of your current main or sole residence.",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#0",
+    "note": null
+   },
+   {
+    "id": "h07",
+    "claim": "An electronic Meldebescheinigung is free of charge.",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#1",
+    "note": null
+   },
+   {
+    "id": "h08",
+    "claim": "If you move out and do not move into another residence in Germany, you must deregister within two weeks.",
+    "status": "cited",
+    "chunk": "bmg_en_17.txt#0",
+    "note": null
+   },
+   {
+    "id": "h08",
+    "claim": "You may deregister no earlier than one week before moving out.",
+    "status": "cited",
+    "chunk": "bmg_en_17.txt#0",
+    "note": null
+   },
+   {
+    "id": "h09",
+    "claim": "Online Anmeldung needs a German identity card or EU eID card with the online function activated, and the PIN.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h09",
+    "claim": "A passport is not listed as sufficient for the online Anmeldung.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h09",
+    "claim": "Passports can be used for the Anmeldung in person at the Bürgeramt.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "Submit the designated online application for issuing or extending the study residence permit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "The LEA recommends applying about eight weeks before the current visa or permit expires.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "Personal attendance is generally only possible with an appointment.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "With a long-term national D visa, another residence title cannot be issued earlier than six weeks before the visa expires.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": "lea_termine.md#4 (also retrieved) says 8 weeks; the claim follows the cited chunk"
+   },
+   {
+    "id": "h10",
+    "claim": "With one month remaining, you are within that six-week period.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": "inference from the cited chunk"
+   },
+   {
+    "id": "h10",
+    "claim": "If your stay does not extend beyond the visa's expiry, no application or LEA visit is required.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "Travel abroad is possible only while the most recently issued residence title remains valid.",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h10",
+    "claim": "The sources do not cover your residence status if the visa expires while the application is pending or until an appointment is assigned.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "the rule (\"als fortbestehend betrachtet\") is in lea_termine.md#3, which was not retrieved"
+   },
+   {
+    "id": "h11",
+    "claim": "Submit the online application preferably 8 weeks before the current residence title expires.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h12",
+    "claim": "A change of study program must be permitted if the studies as a whole were pursued properly.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#78",
+    "note": null
+   },
+   {
+    "id": "h12",
+    "claim": "This also applies to changing between types of higher education institutions.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#78",
+    "note": null
+   },
+   {
+    "id": "h12",
+    "claim": "The permit is extended if the purpose of stay is not yet achieved and still achievable in a reasonable period.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#2",
+    "note": null
+   },
+   {
+    "id": "h13",
+    "claim": "When first issued, a student residence permit is generally valid for two years.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#2",
+    "note": null
+   },
+   {
+    "id": "h13",
+    "claim": "It should not be valid for less than one year.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#2",
+    "note": null
+   },
+   {
+    "id": "h13",
+    "claim": "If the course lasts less than two years, the permit is issued only for its duration.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#2",
+    "note": null
+   },
+   {
+    "id": "h13",
+    "claim": "For EU or multilateral mobility programmes or agreements between institutions, it is valid for at least two years.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#2",
+    "note": null
+   },
+   {
+    "id": "h14",
+    "claim": "If the expired permit is a section 16b study permit, you receive an appointment together with a Fiktionsbescheinigung.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#34",
+    "note": "the chunk is about enrolment (Zulassungsbescheid) and lists exceptions the answer leaves out"
+   },
+   {
+    "id": "h14",
+    "claim": "The contact-form appointment request, together with the previous permit, serves as proof of lawful stay until the appointment.",
+    "status": "cited",
+    "chunk": "lea_termine.md#3",
+    "note": null
+   },
+   {
+    "id": "h15",
+    "claim": "After a master's completed in Germany under section 16b or 16c, you are granted a residence permit to look for a job.",
+    "status": "cited",
+    "chunk": "aufenthg_en_20.txt#0",
+    "note": null
+   },
+   {
+    "id": "h15",
+    "claim": "It is issued for up to 18 months.",
+    "status": "cited",
+    "chunk": "aufenthg_de_20.txt#2",
+    "note": null
+   },
+   {
+    "id": "h15",
+    "claim": "It requires that your livelihood is secured.",
+    "status": "cited",
+    "chunk": "aufenthg_de_20.txt#2",
+    "note": null
+   },
+   {
+    "id": "h15",
+    "claim": "During the job search, any employment or self-employment is permitted.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "A settlement permit generally expires six months after departure.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#4",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "So a settlement permit would not remain valid for an eight-month absence.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#4",
+    "note": "inference from the cited chunk (the chunk also allows a longer period on application, which the answer leaves out)"
+   },
+   {
+    "id": "h16",
+    "claim": "A 12-month period applies if you are at least 60 and have lived lawfully in Germany for at least 15 years.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#4",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "An EU Blue Card expires 12 months after departure.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#3",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "So an eight-month absence alone would not exceed that period for a Blue Card.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#3",
+    "note": "inference from the cited chunk"
+   },
+   {
+    "id": "h16",
+    "claim": "A residence permit becomes invalid on departure when you leave to begin school or university education abroad, even if you return within six months.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#3",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "Travel abroad is possible only while the most recently issued residence title remains valid.",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h16",
+    "claim": "The sources do not cover the effect of an eight-month absence on other temporary residence permits.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "the general rule (Aufenthaltserlaubnis expires 6 months after departure) is in lea_erloeschen.md#2, not retrieved; retrieved chunk #3 only hints at \"der Frist von 6 Monaten\""
+   },
+   {
+    "id": "h17",
+    "claim": "As a US citizen, you do not need a visa to come to Germany to study.",
+    "status": "cited",
+    "chunk": "visum_studium.md#5",
+    "note": null
+   },
+   {
+    "id": "h18",
+    "claim": "A student residence permit allows up to 140 full working days per calendar year.",
+    "status": "cited",
+    "chunk": "lea_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h18",
+    "claim": "Student jobs are not counted toward this limit.",
+    "status": "uncited",
+    "chunk": "aufenthg_de_16b.txt#3",
+    "note": "cited file lea_studium.md, but its retrieved chunk (#3) does not say this; aufenthg_de/en_16b and lea_termine.md#6 (retrieved, not cited) do"
+   },
+   {
+    "id": "h19",
+    "claim": "A 3-hour working day may be counted as half a working day because it does not exceed four hours.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#4",
+    "note": null
+   },
+   {
+    "id": "h19",
+    "claim": "The calculation must use the method most favourable to you.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#4",
+    "note": null
+   },
+   {
+    "id": "h19",
+    "claim": "Depending on the calendar week, employment can alternatively be counted under the weekly method.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#5",
+    "note": null
+   },
+   {
+    "id": "h20",
+    "claim": "A research-assistant job at the university that counts as a student job (scientific assistant) is allowed without a time limit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#5",
+    "note": "also vab_a16b.txt#68 and lea_studium.md#4"
+   },
+   {
+    "id": "h20",
+    "claim": "Such a student job does not count toward the 140-working-day limit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#4",
+    "note": null
+   },
+   {
+    "id": "h21",
+    "claim": "A voluntary internship is generally treated as employment requiring approval.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#72",
+    "note": null
+   },
+   {
+    "id": "h21",
+    "claim": "So a voluntary internship counts toward the 140-working-day limit.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#71",
+    "note": "inference: only mandatory internships are excluded from the 140/280 days"
+   },
+   {
+    "id": "h21",
+    "claim": "A mandatory internship that is part of the studies or necessary for the educational objective does not count toward that limit.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#71",
+    "note": null
+   },
+   {
+    "id": "h22",
+    "claim": "A study residence permit issued by the LEA allows self-employed work, including freelance work, as a secondary occupation.",
+    "status": "cited",
+    "chunk": "lea_studium.md#6",
+    "note": null
+   },
+   {
+    "id": "h22",
+    "claim": "Your studies must remain the primary focus.",
+    "status": "cited",
+    "chunk": "lea_studium.md#6",
+    "note": null
+   },
+   {
+    "id": "h22",
+    "claim": "The freelance work must not jeopardize your academic progress.",
+    "status": "cited",
+    "chunk": "lea_studium.md#6",
+    "note": null
+   },
+   {
+    "id": "h23",
+    "claim": "With a study-preparatory language course without admission (section 16b), you may work only during the language school's holidays, not semester breaks.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#97",
+    "note": null
+   },
+   {
+    "id": "h23",
+    "claim": "With a language-course permit under section 16f, you may work up to 20 hours per week.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16f.txt#2",
+    "note": null
+   },
+   {
+    "id": "h23",
+    "claim": "Self-employment is not permitted under the section 16f permit.",
+    "status": "cited",
+    "chunk": "vab_a16f.txt#27",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "The low student contribution is €87.38 for health insurance plus the insurer's additional contribution.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#17",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "It normally applies only up to age 30.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#17",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "After 30, students are only compulsorily insured if the type of education or family or personal reasons justify it.",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#4",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "One listed example is obtaining admission qualifications through second-chance education.",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#4",
+    "note": null
+   },
+   {
+    "id": "h24",
+    "claim": "The sources do not cover whether starting a bachelor's at 31 by itself qualifies, or what contribution applies then.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "none of the 6 chunks says so"
+   },
+   {
+    "id": "h25",
+    "claim": "The student contribution is currently €87.38 per month, plus the insurer's additional contribution.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#17",
+    "note": null
+   },
+   {
+    "id": "h26",
+    "claim": "A student from Spain with an EHIC is generally already insured through the home country.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h26",
+    "claim": "To enrol, the university needs an electronic notification from a German statutory health insurer.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h26",
+    "claim": "You can ask the insurer to send it, uploading images of the front and back of the EHIC.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "For a three-year course, travel health insurance is not sufficient for the residence permit.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#4",
+    "note": "inference from the cited chunk (travel insurance only for stays up to 12 months)"
+   },
+   {
+    "id": "h27",
+    "claim": "Travel insurance is accepted only for short stays of up to 12 months, such as exchange students.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#4",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "You must provide proof of adequate health insurance.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "This can be German statutory or private health insurance.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h27",
+    "claim": "Private coverage must meet the requirements and be valid for at least one year.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#4",
+    "note": null
+   },
+   {
+    "id": "h28",
+    "claim": "If the job is a geringfügige Beschäftigung (minijob), you are exempt from statutory health insurance for that job.",
+    "status": "cited",
+    "chunk": "sgb_de_7.txt#0",
+    "note": null
+   },
+   {
+    "id": "h28",
+    "claim": "The exemption does not apply to company-based vocational training, youth voluntary service or federal voluntary service.",
+    "status": "cited",
+    "chunk": "sgb_de_7.txt#0",
+    "note": null
+   },
+   {
+    "id": "h28",
+    "claim": "The sources do not establish whether €500 a month by itself makes the job marginal employment, or whether you must pay contributions on it.",
+    "status": "unsupported",
+    "chunk": null,
+    "note": "gkv_versicherte.md#3 (retrieved, rank 1) says employees are compulsorily insured only above 603 euros a month (2026); €500 is below that"
+   },
+   {
+    "id": "h29",
+    "claim": "Free family insurance lasts until age 18.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "It lasts until age 23 if you are not employed.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "It lasts until age 25 if you are in school or vocational training, or doing a listed voluntary service.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "If education was interrupted or delayed by voluntary service or voluntary military service, it continues beyond 25 for up to 12 months.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#16",
+    "note": null
+   },
+   {
+    "id": "h29",
+    "claim": "There is no age limit if a disability that already existed during family insurance prevents you from supporting yourself.",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#16",
+    "note": null
+   },
+   {
+    "id": "h30",
+    "claim": "Before enrolment, the university needs a notification from a statutory health insurer confirming your insurance status.",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#1",
+    "note": "electronic is from tk_studenten_ausland.md#1 (also cited)"
+   },
+   {
+    "id": "h30",
+    "claim": "The status is: insured (or from the start of the semester, at the earliest from enrolment), or not insured because exempt, released or not subject to compulsory insurance.",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#1",
+    "note": null
+   },
+   {
+    "id": "h30",
+    "claim": "You must ask the health insurer to send this notification to the university.",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#1",
+    "note": null
+   },
+   {
+    "id": "h30",
+    "claim": "If insured through an EU/EEA country, Switzerland, the UK or an agreement country, the insurer can arrange the notification by uploading the EHIC front and back.",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h31",
+    "claim": "When moving within Berlin into a new sole or main residence, you must register it within 14 days.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#1",
+    "note": "also anmeldung_hauptwohnung.md#8"
+   },
+   {
+    "id": "h31",
+    "claim": "If already registered in Germany and staying at most six months in Berlin, you need not register.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#8",
+    "note": null
+   },
+   {
+    "id": "h31",
+    "claim": "If you live abroad and stay at most three months in Berlin, there is no registration requirement.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#8",
+    "note": null
+   },
+   {
+    "id": "h32",
+    "claim": "A study residence permit allows up to 140 full working days per calendar year.",
+    "status": "cited",
+    "chunk": "lea_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h32",
+    "claim": "A day of up to four hours counts as half a working day, more than four hours as a full day.",
+    "status": "cited",
+    "chunk": "lea_studium.md#3",
+    "note": null
+   },
+   {
+    "id": "h32",
+    "claim": "Student jobs are not counted toward the 140 days.",
+    "status": "cited",
+    "chunk": "aufenthg_de_16b.txt#3",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "A study residence permit needs proof of adequate health insurance; it is not issued without it, even if travel insurance was enough for entry.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "The insurance can be German statutory or private health insurance.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "Statutory insurance counts as adequate.",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h33",
+    "claim": "The sources do not say whether the policy must always be specifically German.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "lea_krankenversicherung.md#1 says \"deutsche gesetzliche oder private\"; none of the 6 chunks settles whether a foreign policy can be enough"
+   },
+   {
+    "id": "h34",
+    "claim": "Online address registration is not possible with an electronic residence permit (eAT).",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#10",
+    "note": null
+   },
+   {
+    "id": "h34",
+    "claim": "The online service needs an electronic ID card or EU citizen eID card with the online ID function activated and a six-digit PIN.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#10",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "Registering a Berlin residence: the average processing time is immediate.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#20",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "Study visa: if the immigration authority does not respond within three weeks and two working days, the mission may issue the visa if all requirements are met.",
+    "status": "cited",
+    "chunk": "visum_studium.md#4",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "Family reunification in the prior-EU-Blue-Card case: the permit must be issued within 30 days of the complete application.",
+    "status": "cited",
+    "chunk": "aufenthg_de_81.txt#6",
+    "note": null
+   },
+   {
+    "id": "h35",
+    "claim": "In justified exceptional cases this can be extended by another 30 days.",
+    "status": "cited",
+    "chunk": "aufenthg_de_81.txt#6",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "For in-person main-residence registration, a passport is one accepted form of identification.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "German nationals may instead use a valid identity card or children's passport.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "Foreign nationals may use a national passport, passport substitute, passport and, where applicable, an eAT.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "Bring all required documents you have, in the original.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "Online registration needs a valid German ID card or EU eID card with the online function and PIN.",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#12",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "The source does not require a passport for online registration.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "anmeldung_hauptwohnung.md#12 lists only the eID card for online"
+   },
+   {
+    "id": "h36",
+    "claim": "Secondary residence: similar ID options apply, and all listed documents for everyone moving must be brought in the original.",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#4",
+    "note": null
+   },
+   {
+    "id": "h36",
+    "claim": "Foreign nationals checking into commercial accommodation must present a valid passport or passport substitute.",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#2",
+    "note": null
+   },
+   {
+    "id": "h41",
+    "claim": "For an in-person Bürgeramt appointment the sources require a written, signed Wohnungsgeberbestätigung",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#13",
+    "note": "Also anmeldung_hauptwohnung_leicht.md#3. The chunks support the written confirmation, but the claim that it is required exclusively is misleading given the reference-number alternative."
+   },
+   {
+    "id": "h41",
+    "claim": "The sources do not say that a number from the landlord alone is sufficient",
+    "status": "unsupported",
+    "chunk": "bmg_en_23a.txt#2",
+    "note": "Wrong absence claim: bmg_en_23a.txt#2 names 'the corresponding reference number as referred to in section 19 (4)' as an alternative to submitting the confirmation."
+   },
+   {
+    "id": "h41",
+    "claim": "For electronic registration, the confirmation or its reference number may be replaced by a code the registration authority sends to the new address and the person confirms",
+    "status": "cited",
+    "chunk": "bmg_en_23a.txt#2",
+    "note": null
+   },
+   {
+    "id": "h41",
+    "claim": "That code is not necessarily the same as a number sent by the landlord",
+    "status": "cited",
+    "chunk": "bmg_en_23a.txt#2",
+    "note": "An inference: the chunk distinguishes the authority's code from the reference number."
+   },
+   {
+    "id": "h41",
+    "claim": "In the online Berlin process, tenants upload the Wohnungsgeberbestätigung",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#5",
+    "note": null
+   },
+   {
+    "id": "h42",
+    "claim": "A camper van counts as a residence only if it is not moved or is moved only occasionally",
+    "status": "cited",
+    "chunk": "bmg_en_20.txt#0",
+    "note": null
+   },
+   {
+    "id": "h42",
+    "claim": "When staying at a commercially operated site while already registered in Germany, you are not subject to the usual registration requirement",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#3",
+    "note": null
+   },
+   {
+    "id": "h42",
+    "claim": "If not registered in Germany, you must register within two weeks once the stay exceeds three months",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#3",
+    "note": null
+   },
+   {
+    "id": "h42",
+    "claim": "The sources do not cover whether a particular Berlin campsite or parking location can be entered as the registered address, or whether living there is otherwise permitted",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks covers this."
+   },
+   {
+    "id": "h43",
+    "claim": "The Hauptwohnsitz is the residence used most",
+    "status": "cited",
+    "chunk": "bmg_en_21.txt#0",
+    "note": null
+   },
+   {
+    "id": "h43",
+    "claim": "Berlin would be the Hauptwohnsitz if it is the residence used most of the time",
+    "status": "cited",
+    "chunk": "bmg_en_21.txt#0",
+    "note": "Applies § 21(2). Supported by the chunk but legally incomplete for married persons."
+   },
+   {
+    "id": "h43",
+    "claim": "Munich would then be a Nebenwohnsitz if a residence is kept there",
+    "status": "cited",
+    "chunk": "bmg_en_21.txt#0",
+    "note": null
+   },
+   {
+    "id": "h43",
+    "claim": "The sources do not cover whether living with the wife in Munich changes this rule",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "Correct against the 6 retrieved chunks (the married-person rule was not retrieved), but the corpus does cover it."
+   },
+   {
+    "id": "h44",
+    "claim": "You can apply to the registration authority for an electronic Meldebescheinigung",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#0",
+    "note": null
+   },
+   {
+    "id": "h44",
+    "claim": "The electronic Meldebescheinigung is issued free of charge",
+    "status": "cited",
+    "chunk": "bmg_de_18.txt#1",
+    "note": null
+   },
+   {
+    "id": "h44",
+    "claim": "The paper Meldebestätigung is a different document that confirms registration or deregistration",
+    "status": "cited",
+    "chunk": "bmg_en_24.txt#1",
+    "note": null
+   },
+   {
+    "id": "h44",
+    "claim": "The Meldebestätigung is issued free of charge",
+    "status": "cited",
+    "chunk": "bmg_en_24.txt#1",
+    "note": null
+   },
+   {
+    "id": "h45",
+    "claim": "The 15-year-old brother cannot register himself because he is under 16",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#3",
+    "note": null
+   },
+   {
+    "id": "h45",
+    "claim": "His new main residence must be registered by the adult whose home he moves into",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#3",
+    "note": null
+   },
+   {
+    "id": "h46",
+    "claim": "Bring the marriage certificate as a precaution",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#16",
+    "note": null
+   },
+   {
+    "id": "h46",
+    "claim": "For the first registration in Berlin, civil-status documents such as the marriage certificate may additionally be required",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#16",
+    "note": null
+   },
+   {
+    "id": "h46",
+    "claim": "Certificates you already have should therefore be brought",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#16",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "If the stay is no longer than six months, you need not register because you are already registered in Germany",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung_leicht.md#1",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "If it lasts longer, the room counts as a secondary residence because the main residence in Hamburg is kept",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#0",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "The secondary residence must be registered within 14 days after moving in",
+    "status": "cited",
+    "chunk": "anmeldung_nebenwohnung.md#0",
+    "note": "Also anmeldung_nebenwohnung.md#3."
+   },
+   {
+    "id": "h47",
+    "claim": "Online registration is described for adults who are German or EU citizens and have moved within Germany",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#3",
+    "note": null
+   },
+   {
+    "id": "h47",
+    "claim": "The sources do not state whether a secondary residence can be registered online",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 retrieved chunks states it; anmeldung_nebenwohnung.md#3 only mentions an appointment. The corpus does cover it (anmeldung_nebenwohnung.md#2, not retrieved)."
+   },
+   {
+    "id": "h48",
+    "claim": "If not registered in Germany, you must register within two weeks once the hostel stay exceeds three months",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#0",
+    "note": null
+   },
+   {
+    "id": "h48",
+    "claim": "If already registered in Germany, a four-month stay in commercial accommodation does not trigger registration; the requirement applies for stays longer than six months",
+    "status": "cited",
+    "chunk": "bmg_en_29.txt#0",
+    "note": null
+   },
+   {
+    "id": "h49",
+    "claim": "The landlord is required to provide and sign the Wohnungsgeberbestätigung within two weeks after moving in",
+    "status": "cited",
+    "chunk": "anmeldung_hauptwohnung.md#13",
+    "note": null
+   },
+   {
+    "id": "h49",
+    "claim": "If the landlord refuses or it is not received on time, you must notify the registration authority immediately",
+    "status": "cited",
+    "chunk": "bmg_de_19.txt#1",
+    "note": null
+   },
+   {
+    "id": "h49",
+    "claim": "The sources do not cover whether the landlord may charge 150 EUR for it",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "No chunk addresses landlord charges ('Gebühren keine' in anmeldung_hauptwohnung.md#18 refers to the Bürgeramt service fee)."
+   },
+   {
+    "id": "h50",
+    "claim": "You must apply for the residence permit while the 90-day D visa is still valid",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#0",
+    "note": null
+   },
+   {
+    "id": "h50",
+    "claim": "The LEA recommends applying 4-6 weeks before the visa expires",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#0",
+    "note": null
+   },
+   {
+    "id": "h51",
+    "claim": "With a 12-month D visa you cannot switch to a residence permit or Blue Card after only 3 months",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": null
+   },
+   {
+    "id": "h51",
+    "claim": "One LEA page says conversion is possible no earlier than six weeks before expiry and earlier conversion is not possible",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": null
+   },
+   {
+    "id": "h51",
+    "claim": "The LEA appointments page says 12-month D visa holders receive another residence title no earlier than eight weeks before expiry",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h52",
+    "claim": "The sources do not establish whether a Schengen tourist visa can be changed into a student residence permit while in Berlin",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "Correct against the 6 retrieved chunks (none covers the Schengen-visa rule), but the corpus does cover it."
+   },
+   {
+    "id": "h52",
+    "claim": "If you intend to stay beyond the visa's validity, apply for a residence title while the visa is valid",
+    "status": "cited",
+    "chunk": "lea_termine.md#5",
+    "note": null
+   },
+   {
+    "id": "h52",
+    "claim": "Preferably six to eight weeks before the visa expires",
+    "status": "cited",
+    "chunk": "lea_termine.md#5",
+    "note": null
+   },
+   {
+    "id": "h52",
+    "claim": "Earlier conversion is not possible",
+    "status": "cited",
+    "chunk": "lea_termine.md#5",
+    "note": null
+   },
+   {
+    "id": "h53",
+    "claim": "The husband can get a visa or residence permit to accompany you only case by case",
+    "status": "cited",
+    "chunk": "lea_studium.md#10",
+    "note": null
+   },
+   {
+    "id": "h53",
+    "claim": "The family's living expenses, including adequate health insurance, must generally be secured",
+    "status": "cited",
+    "chunk": "lea_studium.md#10",
+    "note": null
+   },
+   {
+    "id": "h53",
+    "claim": "For a spouse, this counts as secured if funds equal to the standard unemployment-benefit-II rate plus a share of the Berlin rent are shown",
+    "status": "cited",
+    "chunk": "lea_studium.md#11",
+    "note": null
+   },
+   {
+    "id": "h54",
+    "claim": "Issuing a Fiktionsbescheinigung costs 13 euros",
+    "status": "cited",
+    "chunk": "aufenthv_de_47.txt#2",
+    "note": null
+   },
+   {
+    "id": "h55",
+    "claim": "A German residence permit expires six months after departure from Germany.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#2",
+    "note": null
+   },
+   {
+    "id": "h55",
+    "claim": "Returning after 3 months would not trigger the six-month rule.",
+    "status": "cited",
+    "chunk": "lea_erloeschen.md#2",
+    "note": null
+   },
+   {
+    "id": "h55",
+    "claim": "The sources do not cover whether leaving to start a different degree abroad could invalidate the permit for another reason.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks covers departure for education abroad (the relevant rule was not retrieved)."
+   },
+   {
+    "id": "h55",
+    "claim": "The sources do not cover whether the permit remains valid until its printed expiry date in that situation.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "Not covered by any retrieved chunk."
+   },
+   {
+    "id": "h56",
+    "claim": "The sources do not say whether moving from Studienkolleg to a bachelor's requires a new residence permit.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "lea_studium.md#1 ends with the heading/question 'Beginn des Studiums nach erfolgreicher Studienvorbereitung' but the answer text (lea_studium.md#2) was not retrieved, so none of the 6 chunks states the rule."
+   },
+   {
+    "id": "h56",
+    "claim": "Applications to issue or extend a study residence permit should be submitted via the LEA online application.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h56",
+    "claim": "The application should preferably be filed eight weeks before the current residence title expires.",
+    "status": "cited",
+    "chunk": "lea_studium.md#1",
+    "note": null
+   },
+   {
+    "id": "h57",
+    "claim": "In principle you cannot visit the Berlin immigration office without an appointment.",
+    "status": "cited",
+    "chunk": "lea_termine.md#7",
+    "note": null
+   },
+   {
+    "id": "h57",
+    "claim": "For many services, appointments are given after the documents submitted through the online application are checked.",
+    "status": "cited",
+    "chunk": "lea_termine.md#1",
+    "note": null
+   },
+   {
+    "id": "h57",
+    "claim": "If no online application exists for the service, an appointment can be arranged with the responsible unit via the contact form.",
+    "status": "cited",
+    "chunk": "lea_termine.md#1",
+    "note": null
+   },
+   {
+    "id": "h58",
+    "claim": "No residence permit can be issued for an intensive course to learn a foreign language such as English.",
+    "status": "cited",
+    "chunk": "visum_studium.md#2",
+    "note": null
+   },
+   {
+    "id": "h58",
+    "claim": "This applies even if the degree is offered only in that foreign language.",
+    "status": "cited",
+    "chunk": "visum_studium.md#2",
+    "note": null
+   },
+   {
+    "id": "h59",
+    "claim": "You may travel abroad only while your most recently issued residence title is valid.",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h59",
+    "claim": "Before receiving the residence card, check that the student D visa remains valid for the whole weekend.",
+    "status": "cited",
+    "chunk": "lea_termine.md#4",
+    "note": null
+   },
+   {
+    "id": "h59",
+    "claim": "The sources do not cover whether the visa permits entry into France and re-entry into Germany, including conditions on the number of entries.",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "The Schengen-travel passage (lea_visum_national.md#2) was not retrieved; no chunk among the 6 covers it."
+   },
+   {
+    "id": "h60",
+    "claim": "Holders of a permit under § 16b(1) or (5) are not affected right away if the permit would be withdrawn, revoked or shortened for reasons beyond their control.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#9",
+    "note": null
+   },
+   {
+    "id": "h60",
+    "claim": "Before such action, the student must be given up to nine months to apply for admission at another educational institution.",
+    "status": "cited",
+    "chunk": "aufenthg_en_16b.txt#9",
+    "note": null
+   },
+   {
+    "id": "h60",
+    "claim": "An institution being wound up or already liquidated counts as a reason beyond the student's control.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#103",
+    "note": null
+   },
+   {
+    "id": "h61",
+    "claim": "During the semester the flat 2.5-days-per-week method is allowed only for at most 20 hours in that calendar week.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#63",
+    "note": null
+   },
+   {
+    "id": "h61",
+    "claim": "At 25 hours, that week must be counted day by day.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#63",
+    "note": null
+   },
+   {
+    "id": "h61",
+    "claim": "Each day of up to four hours counts as half a working day.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#62",
+    "note": null
+   },
+   {
+    "id": "h61",
+    "claim": "Each day of more than four hours counts as a full working day.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#62",
+    "note": null
+   },
+   {
+    "id": "h62",
+    "claim": "A Studierendenwerk job with no real connection to the studies, such as auxiliary work in the Mensa, is not a studentische Nebentätigkeit.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#70",
+    "note": null
+   },
+   {
+    "id": "h62",
+    "claim": "Such a job counts toward the limit of 140 full or 280 half days.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#70",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "You can start working immediately after entry without waiting for the residence permit card.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "You may work only to the extent the visa permits.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#1",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "With a one-year study visa you may work up to 140 days per year.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#2",
+    "note": null
+   },
+   {
+    "id": "h63",
+    "claim": "You may also do student side jobs.",
+    "status": "cited",
+    "chunk": "lea_visum_national.md#2",
+    "note": null
+   },
+   {
+    "id": "h64",
+    "claim": "With the job-seeker residence permit after the degree, you may take any job, including a café job.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h64",
+    "claim": "You may also be self-employed/freelance.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h64",
+    "claim": "The permit is for looking for employment appropriate to your qualification.",
+    "status": "cited",
+    "chunk": "lea_studium.md#8",
+    "note": null
+   },
+   {
+    "id": "h65",
+    "claim": "No fee is charged for a change to the residence permit concerning the ancillary condition on employment.",
+    "status": "cited",
+    "chunk": "aufenthv_de_47.txt#4",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "A Vorpraktikum is not automatically allowed on a regular student permit.",
+    "status": "cited",
+    "chunk": "lea_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "A Vorpraktikum, especially for engineering, should generally be completed before entering Germany.",
+    "status": "cited",
+    "chunk": "lea_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "Internships required or recommended before admission do not count toward the residence purpose 'studies' because admission is missing.",
+    "status": "cited",
+    "chunk": "vab_a16b.txt#29",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "A residence permit for a study-preparatory internship can be issued if a company has confirmed the internship.",
+    "status": "cited",
+    "chunk": "lea_aufenthaltserlaubnis_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "That permit authorizes the internship.",
+    "status": "cited",
+    "chunk": "lea_aufenthaltserlaubnis_studium.md#7",
+    "note": null
+   },
+   {
+    "id": "h66",
+    "claim": "The sources do not cover whether the existing student permit allows the Vorpraktikum after arrival without changing it or getting extra authorization.",
+    "status": "unsupported",
+    "chunk": "lea_studium.md#7",
+    "note": "Wrong absence claim: lea_studium.md#7 says other internships are possible only within the 140 allowed days or with LEA permission."
+   },
+   {
+    "id": "h67",
+    "claim": "A student exemption from compulsory statutory health insurance cannot be revoked later.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#5",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "You must apply to the health insurance fund within three months after compulsory insurance begins.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#5",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "The exemption takes effect from the start of compulsory insurance if no benefits have been used since then.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#5",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "Otherwise it takes effect from the start of the calendar month after the application.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#5",
+    "note": null
+   },
+   {
+    "id": "h67",
+    "claim": "It becomes effective only if you prove other health coverage.",
+    "status": "cited",
+    "chunk": "sgb_de_8.txt#5",
+    "note": null
+   },
+   {
+    "id": "h68",
+    "claim": "A 2,000 EUR yearly deductible does not meet the standard for private student health insurance",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#2",
+    "note": null
+   },
+   {
+    "id": "h68",
+    "claim": "The deductible may not exceed 1,200 EUR per year",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#2",
+    "note": null
+   },
+   {
+    "id": "h68",
+    "claim": "This applies provided the income, taking the deductible into account, lets you earn that amount within 12 months without jeopardising your livelihood",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#2",
+    "note": null
+   },
+   {
+    "id": "h68",
+    "claim": "A residence permit is not issued unless sufficient health insurance coverage is proven",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "As the spouse of a member, the husband can be covered by family insurance",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: residence or habitual abode in Germany",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: not himself compulsorily or voluntarily insured",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: not insurance-free or exempt from compulsory insurance",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Condition: not self-employed as his main occupation",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": null
+   },
+   {
+    "id": "h69",
+    "claim": "Not working is not enough on its own to establish that all conditions are met",
+    "status": "cited",
+    "chunk": "sgb_de_10.txt#0",
+    "note": "Inference from the chunk's list, which continues past no. 4 ('und')."
+   },
+   {
+    "id": "h69",
+    "claim": "The sources expressly call only children's family insurance contribution-free",
+    "status": "cited",
+    "chunk": "gkv_versicherte.md#15",
+    "note": "True of the retrieved chunks."
+   },
+   {
+    "id": "h69",
+    "claim": "The sources do not cover whether the husband's cover is free of charge",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks says spouse cover is free (the corpus does, but it was not retrieved)."
+   },
+   {
+    "id": "h69",
+    "claim": "The sources do not cover whether further conditions such as income limits apply",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "sgb_de_10.txt#0 stops before the income-limit condition; the 603 EUR in gkv_versicherte.md#3 is about employees, not family insurance."
+   },
+   {
+    "id": "h70",
+    "claim": "Turkish insurance covers you only if Turkey is in the social-security-agreement category and the insurance provides the entitlement",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": "Also sgb_de_5.txt#4 (entitlement to benefits in kind under inter-state law)."
+   },
+   {
+    "id": "h70",
+    "claim": "Students from such countries are generally already insured through their home country",
+    "status": "cited",
+    "chunk": "tk_studenten_ausland.md#1",
+    "note": null
+   },
+   {
+    "id": "h70",
+    "claim": "The sources do not confirm whether Turkey falls in that category",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks names Turkey (the corpus does, per the expected answer)."
+   },
+   {
+    "id": "h70",
+    "claim": "A marginal (geringfuegige) employment is insurance-free in that employment",
+    "status": "cited",
+    "chunk": "sgb_de_7.txt#0",
+    "note": null
+   },
+   {
+    "id": "h70",
+    "claim": "Exceptions include in-company vocational training and voluntary-service roles",
+    "status": "cited",
+    "chunk": "sgb_de_7.txt#0",
+    "note": null
+   },
+   {
+    "id": "h70",
+    "claim": "The sources do not cover whether other part-time work changes recognition of the Turkish insurance",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "tk_studenten_ausland.md#3 (insurance needed on taking up employment) was not among the 6 retrieved chunks."
+   },
+   {
+    "id": "h71",
+    "claim": "An unpaid internship required by study or examination regulations makes you compulsorily insured",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#5",
+    "note": null
+   },
+   {
+    "id": "h71",
+    "claim": "This applies at most until you turn 30",
+    "status": "cited",
+    "chunk": "sgb_de_5.txt#5",
+    "note": null
+   },
+   {
+    "id": "h72",
+    "claim": "If you are statutorily insured, the university must notify the responsible Krankenkasse without delay",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#4",
+    "note": null
+   },
+   {
+    "id": "h72",
+    "claim": "If exmatriculated before the end of the semester, the notice includes the semester's end and the exmatriculation date",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#4",
+    "note": null
+   },
+   {
+    "id": "h73",
+    "claim": "For students compulsorily insured under s. 5(1) no. 9 SGB V, the insurer must notify the university without delay of payment arrears",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#5",
+    "note": null
+   },
+   {
+    "id": "h73",
+    "claim": "The insurer must also notify the university once the arrears are paid",
+    "status": "cited",
+    "chunk": "sgb_de_199a.txt#5",
+    "note": null
+   },
+   {
+    "id": "h73",
+    "claim": "The sources do not cover other consequences of not paying for a few months",
+    "status": "absence_correct",
+    "chunk": null,
+    "note": "None of the 6 chunks covers other consequences."
+   },
+   {
+    "id": "h74",
+    "claim": "The Basistarif of a private insurer is always considered sufficient coverage",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#3",
+    "note": null
+   },
+   {
+    "id": "h74",
+    "claim": "Proof of sufficient coverage is required; the permit is not issued without it",
+    "status": "cited",
+    "chunk": "lea_krankenversicherung.md#1",
+    "note": null
+   },
+   {
+    "id": "h75",
+    "claim": "On first employment in Germany with a salary above the Jahresarbeitsentgeltgrenze you are exempt from compulsory statutory insurance",
+    "status": "cited",
+    "chunk": "sgb_de_6.txt#0",
+    "note": "Also gkv_versicherte.md#8 (uncited)."
+   },
+   {
+    "id": "h75",
+    "claim": "You may join statutory insurance voluntarily",
+    "status": "cited",
+    "chunk": "sgb_de_9.txt#1",
+    "note": null
+   },
+   {
+    "id": "h75",
+    "claim": "Employment before or during vocational training is disregarded when deciding whether this is a first employment",
+    "status": "cited",
+    "chunk": "sgb_de_9.txt#1",
+    "note": null
+   }
+  ]
+ }
+}

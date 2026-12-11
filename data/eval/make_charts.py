@@ -244,11 +244,11 @@ def stage3_fusion_pool() -> None:
 def validation() -> None:
     """Held-out retrieval: v1, v2 without descriptions, v2 (live)."""
     data = json.loads((EXPERIMENTS / "validate.json").read_text("utf-8"))
-    # In validate.json, "v2" is v2 without descriptions and "v2_desc" the live v2.
+    # In validate.json, "v2_plain" is v2 without descriptions and "v2" the live v2.
     setups = [
         ("v1 (old)", data["v1"]["heldout"], NEUTRAL),
-        ("v2 without\ndescriptions", data["v2"]["heldout"], ORANGE),
-        ("v2 (live)", data["v2_desc"]["heldout"], BLUE),
+        ("v2 without\ndescriptions", data["v2_plain"]["heldout"], ORANGE),
+        ("v2 (live)", data["v2"]["heldout"], BLUE),
     ]
     figure, axes = plt.subplots(1, 2, figsize=(8, 3.6))
     for axis, key, title, form in (
@@ -269,7 +269,8 @@ def validation() -> None:
         axis.tick_params(axis="x", labelsize=8)
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     figure.suptitle(
-        f"Retrieval on held-out ({setups[0][1]['n']} in-scope questions, without h04)",
+        f"Retrieval on held-out ({setups[0][1]['n']} in-scope questions, "
+        "without h04 and misuse tests)",
         x=0.01,
         ha="left",
         fontweight="bold",

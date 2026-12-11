@@ -2,7 +2,7 @@
 
 Tunable values (models, retrieval weights, limits) are plain constants.
 Values that differ per machine or deployment, such as the API keys and the
-reranker choice, come from environment variables or the git-ignored API.env
+reranker choice, come from environment variables or the git-ignored .env
 file through ``Settings``.
 """
 
@@ -27,7 +27,7 @@ EVAL_FILE = DATA_DIR / "eval" / "100.json"
 PROMPT_SCORES_FILE = DATA_DIR / "eval" / "prompt_scores.json"
 CACHE_DIR = DATA_DIR / "cache"
 
-ENV_FILE = PROJECT_ROOT / "API.env"
+ENV_FILE = PROJECT_ROOT / ".env"
 INDEX_HTML = PACKAGE_DIR / "static" / "index.html"
 
 LEGAL_DIRECTORIES = [
@@ -77,7 +77,7 @@ RETRIEVAL_SETUPS = {
         "rerank_candidates": 20,
         # Calibrated with data/eval/offtopic_threshold_live.py (live retriever
         # with descriptions, eval_results/offtopic_scores_v2.json): 0.20
-        # wrongly blocks 0 of 116 dev and 0 of 40 held-out questions, and
+        # wrongly blocks 0 of 116 dev and 0 of 79 held-out questions, and
         # blocks 2 of 10 out-of-scope dev questions (g08 0.143, g07 0.164).
         # The highest threshold with 0 false blocks is 0.27, but the lowest
         # in-scope score is h35 at 0.279, so 0.20 keeps a margin of 0.079.
@@ -257,9 +257,9 @@ MAX_ANSWER_CHARS = 2500
 
 
 class Settings(BaseSettings):
-    """Deployment settings read from environment variables or API.env.
+    """Deployment settings read from environment variables or .env.
 
-    Real environment variables take precedence over API.env, so Docker
+    Real environment variables take precedence over .env, so Docker
     (``--env-file``) and Render (dashboard variables) work unchanged.
 
     Attributes:

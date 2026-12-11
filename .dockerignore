@@ -1,6 +1,7 @@
+.env
+# Old name of .env; never copied into the image.
 API.env
 .venv/
-.env
 __pycache__/
 *.pyc
 .git/

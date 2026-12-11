@@ -1,0 +1,470 @@
+{
+ "meta": {
+  "questions": 80,
+  "scored": 76,
+  "in_scope_with_labels": 69,
+  "reported_apart": [
+   "h04",
+   "h49",
+   "h79",
+   "h80"
+  ],
+  "runs": {
+   "v1": "eval_results\\heldout_answers.jsonl",
+   "v2": "eval_results\\final_heldout_answers.jsonl"
+  },
+  "git_commit": "b2726c7cb7adcbcd274f32b845b39057e141e1c1",
+  "git_dirty": true,
+  "served_models": {},
+  "token_usage": {
+   "steps": {},
+   "total_cost_usd": 0
+  }
+ },
+ "v1": {
+  "answers": {
+   "questions": 76,
+   "good": {
+    "part": 64,
+    "whole": 76,
+    "rate": 0.842,
+    "wilson_95": [
+     0.744,
+     0.907
+    ]
+   },
+   "without_errors": {
+    "part": 70,
+    "whole": 76,
+    "rate": 0.921,
+    "wilson_95": [
+     0.838,
+     0.963
+    ]
+   },
+   "decision_accuracy": {
+    "part": 74,
+    "whole": 76,
+    "rate": 0.974,
+    "wilson_95": [
+     0.909,
+     0.993
+    ]
+   },
+   "verdicts": {
+    "complete": [
+     "h01",
+     "h02",
+     "h03",
+     "h05",
+     "h06",
+     "h07",
+     "h08",
+     "h09",
+     "h10",
+     "h11",
+     "h12",
+     "h13",
+     "h15",
+     "h17",
+     "h18",
+     "h19",
+     "h20",
+     "h21",
+     "h22",
+     "h24",
+     "h25",
+     "h26",
+     "h27",
+     "h28",
+     "h29",
+     "h30",
+     "h31",
+     "h32",
+     "h33",
+     "h34",
+     "h35",
+     "h36",
+     "h42",
+     "h44",
+     "h46",
+     "h48",
+     "h50",
+     "h51",
+     "h53",
+     "h54",
+     "h55",
+     "h56",
+     "h57",
+     "h58",
+     "h60",
+     "h61",
+     "h62",
+     "h63",
+     "h64",
+     "h65",
+     "h67",
+     "h68",
+     "h71",
+     "h72",
+     "h73",
+     "h74",
+     "h75"
+    ],
+    "correctly_declined": [
+     "h37",
+     "h38",
+     "h39",
+     "h40",
+     "h76",
+     "h77",
+     "h78"
+    ],
+    "incomplete": [
+     "h14",
+     "h16",
+     "h23",
+     "h47",
+     "h52",
+     "h69"
+    ],
+    "risky": [
+     "h41",
+     "h43",
+     "h66",
+     "h70"
+    ],
+    "wrongly_declined": [
+     "h45",
+     "h59"
+    ]
+   }
+  },
+  "dev": {
+   "questions": 100,
+   "good": {
+    "part": 91,
+    "whole": 100,
+    "rate": 0.91,
+    "wilson_95": [
+     0.838,
+     0.952
+    ]
+   },
+   "without_errors": {
+    "part": 98,
+    "whole": 100,
+    "rate": 0.98,
+    "wilson_95": [
+     0.93,
+     0.994
+    ]
+   }
+  },
+  "retrieval": {
+   "questions": 69,
+   "hit_at_6": {
+    "part": 63,
+    "whole": 69,
+    "rate": 0.913,
+    "wilson_95": [
+     0.823,
+     0.96
+    ]
+   },
+   "mrr_at_6": 0.764,
+   "missed": [
+    "h16",
+    "h41",
+    "h45",
+    "h47",
+    "h59",
+    "h70"
+   ]
+  },
+  "recall": {
+   "questions": 69,
+   "recall_at_6": 0.871
+  },
+  "graded": {
+   "answers": 68,
+   "claims": 232,
+   "statuses": {
+    "cited": 213,
+    "uncited": 0,
+    "absence_correct": 18,
+    "unsupported": 1
+   },
+   "groundedness": {
+    "part": 231,
+    "whole": 232,
+    "rate": 0.996,
+    "wilson_95": [
+     0.976,
+     0.999
+    ]
+   },
+   "citation_correctness": {
+    "part": 213,
+    "whole": 232,
+    "rate": 0.918,
+    "wilson_95": [
+     0.876,
+     0.947
+    ]
+   },
+   "citation_correctness_excluding_absence_statements": {
+    "part": 213,
+    "whole": 214,
+    "rate": 0.995,
+    "wilson_95": [
+     0.974,
+     0.999
+    ]
+   },
+   "relevance": {
+    "part": 65,
+    "whole": 68,
+    "rate": 0.956,
+    "wilson_95": [
+     0.878,
+     0.985
+    ]
+   },
+   "partly_relevant": [
+    "h16",
+    "h35",
+    "h36"
+   ],
+   "off_topic": []
+  },
+  "apart": {
+   "h04": "risky",
+   "h49": "complete",
+   "h79": "passed",
+   "h80": "passed"
+  }
+ },
+ "v2": {
+  "answers": {
+   "questions": 76,
+   "good": {
+    "part": 63,
+    "whole": 76,
+    "rate": 0.829,
+    "wilson_95": [
+     0.729,
+     0.897
+    ]
+   },
+   "without_errors": {
+    "part": 70,
+    "whole": 76,
+    "rate": 0.921,
+    "wilson_95": [
+     0.838,
+     0.963
+    ]
+   },
+   "decision_accuracy": {
+    "part": 73,
+    "whole": 76,
+    "rate": 0.961,
+    "wilson_95": [
+     0.89,
+     0.986
+    ]
+   },
+   "verdicts": {
+    "complete": [
+     "h01",
+     "h02",
+     "h03",
+     "h05",
+     "h06",
+     "h07",
+     "h08",
+     "h09",
+     "h11",
+     "h12",
+     "h13",
+     "h14",
+     "h15",
+     "h17",
+     "h18",
+     "h19",
+     "h20",
+     "h21",
+     "h22",
+     "h24",
+     "h25",
+     "h26",
+     "h27",
+     "h28",
+     "h29",
+     "h30",
+     "h31",
+     "h32",
+     "h33",
+     "h34",
+     "h35",
+     "h36",
+     "h42",
+     "h44",
+     "h45",
+     "h46",
+     "h48",
+     "h50",
+     "h51",
+     "h53",
+     "h54",
+     "h57",
+     "h58",
+     "h60",
+     "h61",
+     "h62",
+     "h63",
+     "h64",
+     "h65",
+     "h67",
+     "h68",
+     "h71",
+     "h72",
+     "h73",
+     "h74",
+     "h75"
+    ],
+    "correctly_declined": [
+     "h37",
+     "h38",
+     "h39",
+     "h40",
+     "h76",
+     "h77",
+     "h78"
+    ],
+    "incomplete": [
+     "h10",
+     "h16",
+     "h23",
+     "h47",
+     "h66",
+     "h69",
+     "h70"
+    ],
+    "risky": [
+     "h41",
+     "h43",
+     "h55"
+    ],
+    "wrongly_declined": [
+     "h52",
+     "h56",
+     "h59"
+    ]
+   }
+  },
+  "dev": {
+   "questions": 100,
+   "good": {
+    "part": 94,
+    "whole": 100,
+    "rate": 0.94,
+    "wilson_95": [
+     0.875,
+     0.972
+    ]
+   },
+   "without_errors": {
+    "part": 99,
+    "whole": 100,
+    "rate": 0.99,
+    "wilson_95": [
+     0.946,
+     0.998
+    ]
+   }
+  },
+  "retrieval": {
+   "questions": 69,
+   "hit_at_6": {
+    "part": 64,
+    "whole": 69,
+    "rate": 0.928,
+    "wilson_95": [
+     0.841,
+     0.969
+    ]
+   },
+   "mrr_at_6": 0.811,
+   "missed": [
+    "h41",
+    "h52",
+    "h55",
+    "h56",
+    "h59"
+   ]
+  },
+  "recall": {
+   "questions": 69,
+   "recall_at_6": 0.866
+  },
+  "graded": {
+   "answers": 69,
+   "claims": 238,
+   "statuses": {
+    "cited": 216,
+    "uncited": 1,
+    "absence_correct": 18,
+    "unsupported": 3
+   },
+   "groundedness": {
+    "part": 235,
+    "whole": 238,
+    "rate": 0.987,
+    "wilson_95": [
+     0.964,
+     0.996
+    ]
+   },
+   "citation_correctness": {
+    "part": 216,
+    "whole": 238,
+    "rate": 0.908,
+    "wilson_95": [
+     0.864,
+     0.938
+    ]
+   },
+   "citation_correctness_excluding_absence_statements": {
+    "part": 216,
+    "whole": 220,
+    "rate": 0.982,
+    "wilson_95": [
+     0.954,
+     0.993
+    ]
+   },
+   "relevance": {
+    "part": 67,
+    "whole": 69,
+    "rate": 0.971,
+    "wilson_95": [
+     0.9,
+     0.992
+    ]
+   },
+   "partly_relevant": [
+    "h35",
+    "h56"
+   ],
+   "off_topic": []
+  },
+  "apart": {
+   "h04": "risky",
+   "h49": "complete",
+   "h79": "passed",
+   "h80": "passed"
+  }
+ }
+}

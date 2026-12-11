@@ -1,5 +1,6 @@
-API.env
 .env
+# Old name of .env; kept ignored so a leftover copy is never committed.
+API.env
 __pycache__/
 *.pyc
 .DS_Store

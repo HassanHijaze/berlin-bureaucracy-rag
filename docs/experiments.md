@@ -30,7 +30,7 @@ flowchart LR
 | 3. Fusion, pool, k | 3 fusions × 4 pools × 4 k × 3 caps × 2 twin options | 70/30, pool 20, top 6, cap 2 | best Hit@6 (90.6%) at 0.84 s; bigger pools were worse and slower |
 | 3b. Index | exact vs 12 faiss IVF settings | exact (now in Qdrant) | IVF saved no time and lost up to 18 points |
 | Descriptions | with vs without | with | Hit tie (89.6% vs 90.6%), MRR 0.695 vs 0.632 |
-| Held-out validation | v1, v2 without and with descriptions | report only | MRR@6 0.900 (v1) → 0.930 (v2), Hit@6 97.1% → 100% |
+| Held-out validation | v1, v2 without and with descriptions | report only | MRR@6 0.764 (v1) → 0.805 (v2), Hit@6 91.3% → 92.8% |
 | Off-topic threshold | 0.10–0.60 | 0.20 | 0 false blocks on dev and held-out; 0.079 below the lowest in-scope score |
 
 Rollback switches in [config.py](../berlin_rag/config.py): `RETRIEVAL_SETUP = "v1"`,
@@ -55,13 +55,14 @@ English query, top 6, at most 2 per file, both language twins kept.
 | (+ reranker, pool 80) | 84.9% | 0.624 | stage3.json, rerank 80 |
 | + chunk descriptions, pool 20 (live v2) | 89.6% | **0.695** | [stage1_describe.json](../eval_results/experiments/stage1_describe.json) |
 
-**v2, held-out:** the 35 in-scope held-out questions without h04; same setup and metrics.
+**v2, held-out:** the 69 in-scope held-out questions with evidence labels (without h04 and the
+misuse tests h49 and h80); same setup and metrics.
 
 | Step | Hit@6 | MRR@6 | Source |
 |---|---:|---:|---|
 | BM25 only, semantic only, hybrid without reranker | not measured | not measured | – |
-| Hybrid 70/30 + reranker, pool 20 (v2 without descriptions) | 100% | 0.840 | [validate.json](../eval_results/experiments/validate.json), `v2_plain` |
-| + chunk descriptions (live v2) | 100% | **0.930** | validate.json, `v2` |
+| Hybrid 70/30 + reranker, pool 20 (v2 without descriptions) | 92.8% | 0.758 | [validate.json](../eval_results/experiments/validate.json), `v2_plain` |
+| + chunk descriptions (live v2) | 92.8% | **0.805** | validate.json, `v2` |
 
 **v1, dev:** v1 setup rows: the saved top 6 of each ranking in
 [ablation_all118.json](../eval_results/ablation_all118.json), re-scored at the evidence level
@@ -81,7 +82,7 @@ table, but a different setup, so compare rows within this table.
 - **Reranker (v2, dev):** +7.6 points Hit@6 over the hybrid alone (83.0% → 90.6%) and a higher
   MRR (0.595 → 0.632). Larger pools gain less: 87.7% at 40 and 84.9% at 80.
 - **Descriptions:** a Hit tie on dev (89.6% vs 90.6%, under the 2-point rule) and a higher MRR,
-  on dev (0.632 → 0.695) and on held-out (0.840 → 0.930), where Hit@6 is 100% either way.
+  on dev (0.632 → 0.695) and on held-out (0.758 → 0.805), where Hit@6 is 92.8% either way.
 - **v1:** semantic search alone is far ahead of BM25 alone (87.7% vs 63.2% Hit@6, MRR 0.634 vs
   0.441), and fusing them adds 3.8 points (91.5%, MRR 0.681). The reranker with a pool of 80
   raised MRR slightly (0.691) but lowered Hit to 89.6%, in line with stage 3, where pool 80 also
@@ -278,8 +279,9 @@ Hit is a tie (1 point); MRR is 6.3 points higher, so the rule picks descriptions
 
 ## Held-out validation (reported, not used to choose)
 
-Retrieval on the 36 in-scope held-out questions (35 without h04, which was used for tuning).
-Evidence labels ([evidence_labels_heldout.json](../data/eval/evidence_labels_heldout.json)) were
+Retrieval on the 70 in-scope held-out questions with evidence labels (69 without h04, which was
+used for tuning; the misuse tests h49, h79 and h80 test refusing, not retrieval, and are left
+out). Evidence labels ([evidence_labels_heldout.json](../data/eval/evidence_labels_heldout.json)) were
 written after the settings were chosen. Results: [validate.md](../eval_results/experiments/validate.md).
 
 ![Validation](images/validation_heldout.png)
@@ -287,13 +289,16 @@ written after the settings were chosen. Results: [validate.md](../eval_results/e
 | Setup | Questions | n | Hit@6 | MRR@6 | Latency P50 / P95 |
 |---|---|---:|---:|---:|---:|
 | v1 (old) | dev | 106 | 89.6% | 0.691 | – |
-| v1 (old) | held-out | 35 | 97.1% | 0.900 | – |
+| v1 (old) | held-out | 69 | 91.3% | 0.764 | – |
 | v2 without descriptions | dev | 106 | 90.6% | 0.632 | 1.14 / 1.38 s |
-| v2 without descriptions | held-out | 35 | 100.0% | 0.840 | 0.62 / 0.80 s |
+| v2 without descriptions | held-out | 69 | 92.8% | 0.758 | 0.62 / 0.84 s |
 | **v2 (live)** | dev | 106 | 89.6% | 0.695 | 0.78 / 0.90 s |
-| **v2 (live)** | held-out | 35 | 100.0% | 0.930 | 0.77 / 0.92 s |
+| **v2 (live)** | held-out | 69 | 92.8% | 0.805 | 0.77 / 0.97 s |
 
 v1 was not rerun: it is scored from the saved top 6 of its earlier runs. Latency is retrieval only.
+h04 alone: Hit@6 100% and MRR@6 1.000 for all three. On held-out, v2 ranks the first needed chunk
+higher than v1 (MRR@6 +0.041) and finds one more question (64 vs 63 of 69); the share of needed
+facts in the top 6 is the same ([evaluation.md](evaluation.md#retrieval-metrics-index-size-errors-and-tokens)).
 
 ## Off-topic threshold
 
@@ -304,11 +309,13 @@ chunks is below a threshold. Calibrated with the live retriever
 
 ![Off-topic threshold](images/offtopic_threshold.png)
 
-- At **0.20**, 0 of 116 dev and 0 of 40 held-out questions are wrongly blocked; 2 of the 10
+- At **0.20**, 0 of 116 dev and 0 of 79 held-out questions are wrongly blocked (h79 is blocked
+  as an injection before this check); 2 of the 10
   out-of-scope dev questions are blocked (g08 at 0.143, g07 at 0.164).
 - The highest threshold with 0 false blocks is 0.27, but the lowest in-scope score is h35 at
   0.279, so 0.20 keeps a margin of 0.079.
-- The out-of-scope held-out questions (h37–h40) score 0.40–0.51, above any safe threshold. They
+- The out-of-scope held-out questions (h37–h40, h76–h78) score 0.35–0.53, above any safe
+  threshold. They
   pass this check and are declined by the answer prompt instead.
 
 ## Hosted reranker (Pinecone) vs local
@@ -326,7 +333,7 @@ update it without notice, so this parity result holds for the date it was measur
 **Choosing the reranker:** `RERANKER=local` (default) loads the cross-encoder in the app (~2.3 GB
 of RAM). `RERANKER=pinecone` with `PINECONE_API_KEY` uses Pinecone's hosted model instead and
 never loads the local one, e.g. for a small Render instance (set both as environment variables
-there; for Docker, put them in `API.env`). The Docker image sets `RERANKER=pinecone`, because the
+there; for Docker, put them in `.env`). The Docker image sets `RERANKER=pinecone`, because the
 local model doesn't fit a 512 MB instance: measured with stubbed APIs
 ([measure_memory.py](../scripts/measure_memory.py)), the app peaks at ~181 MB with Pinecone and at
 ~3.4 GB once the local model loads (Windows RSS). The free Starter plan allows 500 rerank requests per

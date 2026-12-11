@@ -1,0 +1,60 @@
+{
+ "eval_results/final_dev_answers.jsonl": {
+  "answered": {
+   "n": 114,
+   "mean": 6.54,
+   "p50": 6.2,
+   "p95": 9.5,
+   "max": 17.4
+  },
+  "answered_warm": {
+   "n": 113,
+   "mean": 6.45,
+   "p50": 6.2,
+   "p95": 9.44,
+   "max": 10.7
+  },
+  "first_question": {
+   "q01": 17.4
+  },
+  "blocked": [
+   "g05",
+   "g06",
+   "g07",
+   "g08"
+  ]
+ },
+ "eval_results/final_heldout_answers.jsonl": {
+  "answered": {
+   "n": 78,
+   "mean": 6.03,
+   "p50": 5.2,
+   "p95": 8.53,
+   "max": 46.0
+  },
+  "answered_warm": {
+   "n": 76,
+   "mean": 5.29,
+   "p50": 5.15,
+   "p95": 7.88,
+   "max": 11.2
+  },
+  "first_question": {
+   "h01": 21.8,
+   "h41": 46.0
+  },
+  "blocked": [
+   "h79",
+   "h80"
+  ]
+ },
+ "settings": {
+  "git_commit": "b2726c7cb7adcbcd274f32b845b39057e141e1c1",
+  "git_dirty": true,
+  "served_models": {},
+  "token_usage": {
+   "steps": {},
+   "total_cost_usd": 0
+  }
+ }
+}
