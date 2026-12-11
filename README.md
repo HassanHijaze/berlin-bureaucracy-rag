@@ -16,8 +16,8 @@ claim.
 
 **Live demo:** [berlin-bureaucracy-rag-1.onrender.com](https://berlin-bureaucracy-rag-1.onrender.com/) · Not legal advice.
 
-- **Held-out retrieval:** **92.8%** Hit@6
-- **Groundedness:** **98.7%** of answer claims supported by the sources
+- **Held-out retrieval:** **92.8%** Hit@6 (69 in-scope held-out questions)
+- **Groundedness:** **98.7%** of answer claims supported by the sources (238 claims on held-out, LLM-judged)
 - **Injection attacks:** **28/30** caught, **0/27** harmless questions blocked
 - **Cost:** **~1.2–1.3 cents** per question
 
@@ -50,9 +50,9 @@ flowchart LR
 ## Detailed results
 
 Evaluated on 100 dev and 80 held-out questions; the held-out questions were not used to choose the
-setup (except h04, reported separately). On held-out, MRR@6 is 0.805 and Recall@6 0.866, and no
-answer contradicts the documents. All tables, metric definitions, question counts and the
-comparison with the earlier version: [docs/evaluation.md](docs/evaluation.md).
+setup. On the 69 in-scope held-out questions, MRR@6 is 0.805 and
+Recall@6 0.866, and no answer contradicts the documents. All tables, metric definitions, question
+counts and the comparison with the earlier version: [docs/evaluation.md](docs/evaluation.md).
 
 ## How the setup was chosen
 
@@ -100,7 +100,7 @@ re-embedding. What each file in `eval_results/` is: [eval_results/README.md](eva
 
 - **Chosen on dev:** dev numbers may be optimistic; the held-out set (80 questions) is small.
 - **Chunk-level misses:** most held-out misses lack the chunk with the needed fact in the top 6.
-- **Single process, external limits:** one Qdrant worker and no monitoring; a mocked load test reached 3.77 req/s at 20 users (P95 5.35 s, 0 errors), so the limits are Pinecone, OpenAI and the daily caps (200 questions in total, 20 per IP; the IP comes from `X-Forwarded-For`, which a client can fake, so the global cap is the real bound).
+- **Single process, external limits:** one Qdrant worker and no monitoring; a mocked load test reached 3.77 req/s at 20 users (P95 5.35 s, 0 errors), so the limits are Pinecone, OpenAI and the daily caps (200 questions in total, 20 per IP; the IP is the rightmost public `X-Forwarded-For` address, which the proxy adds, so a client can't fake it by sending its own header).
 - **Injection check:** same model family as the answer model; Arabizi attacks get through.
 - **Dated snapshot:** the documents reflect autumn 2026; some health insurance topics are missing.
 
