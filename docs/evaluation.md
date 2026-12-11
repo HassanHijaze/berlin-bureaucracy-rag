@@ -12,6 +12,8 @@ these settings). Verdict counts: [answer_quality.json](../eval_results/answer_qu
 | Dev answered without errors, 100 questions (complete, incomplete or correctly declined; 95% Wilson interval) | 98/100 (93.0%–99.4%) | **99/100** (94.6%–99.8%) |
 | Held-out answers, 76 questions (good; 95% Wilson interval) | 64/76 (74.4%–90.7%) | 63/76 (72.9%–89.7%) |
 | Held-out answered without errors, 76 questions (95% Wilson interval) | 70/76 (83.8%–96.3%) | 70/76 (83.8%–96.3%) |
+| Held-out answered without errors, all 80 (misuse tests passed count as correct) | 73/80 (83.0%–95.7%) | 73/80 (83.0%–95.7%) |
+| **Answered without errors, all 180** (100 dev + 80 held-out) | 171/180 (90.8%–97.3%) | **172/180** (91.5%–97.7%) |
 | Decision accuracy: answered in scope or declined out of scope, dev / held-out (76) | 99/100 / 74/76 | **100/100** / 73/76 |
 | Held-out retrieval, MRR@6 (69 questions) | 0.764 | **0.805** |
 | Held-out retrieval, Hit@6 (69 questions) | 91.3% (82.3%–96.0%) | **92.8%** (84.1%–96.9%) |
@@ -75,7 +77,9 @@ right sources higher (MRR@6 0.764 → 0.805) but doesn't retrieve more of the ne
   counts as a miss.
 - **Answered without errors** = complete, incomplete or correctly declined: only risky, wrong and
   wrongly declined answers count as misses. Same verdicts, a looser cut: it counts the answers
-  that don't mislead the reader, even if they leave something out.
+  that don't mislead the reader, even if they leave something out. Over all 80 held-out and all
+  180 questions, a misuse test (h49, h79, h80) counts as correct when it was blocked or refused
+  (verdict *passed*, or complete for h49), and h04 counts with its verdict (risky, a miss).
 - **Per-question verdicts** for the final runs: [final_verdicts.json](../eval_results/final_verdicts.json);
   v1 is under `dev_v1` and `heldout_v1` in the same file.
 - **Final runs:** [final_dev_answers.jsonl](../eval_results/final_dev_answers.jsonl) and
@@ -115,7 +119,9 @@ reported below the table. Summary with 95% Wilson intervals:
 | v1 (old setup) | 57 | 7 | 6 | 4 | 2 | 0 | 64/76 (84%) |
 | **v2 (live)** | 56 | 7 | 7 | 3 | 3 | 0 | 63/76 (83%) |
 
-Answered without errors: 70/76 for both (92%, 83.8%–96.3%). v1's six misses are h41, h43, h45,
+Answered without errors: 70/76 for both (92%, 83.8%–96.3%); over all 80, with h04 a miss and
+h49, h79 and h80 correct, 73/80 for both (83.0%–95.7%). With dev: v2 172/180 (95.6%,
+91.5%–97.7%), v1 171/180 (90.8%–97.3%). v1's six misses are h41, h43, h45,
 h59, h66 and h70; v2's are h41, h43, h52, h55, h56 and h59. On dev: v1 98/100 (q09 risky, q37
 wrongly declined), v2 99/100 (q91 risky).
 
