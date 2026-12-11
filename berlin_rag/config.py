@@ -224,6 +224,9 @@ QDRANT_PATH = DATA_DIR / "qdrant"
 
 MAX_QUESTION_CHARS = 500
 DAILY_REQUEST_LIMIT = 200
+# Per client IP and day, on top of the global limit, so one visitor can't use
+# up the whole day's budget.
+PER_IP_DAILY_LIMIT = 20
 # Answers kept in memory for repeated questions (0 disables the cache).
 ANSWER_CACHE_SIZE = 500
 

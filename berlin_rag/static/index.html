@@ -420,7 +420,8 @@ function renderError(status, detail) {
   let message = "Something went wrong. Please try again in a moment.";
   let style = "alert-err";
   if (status === 429) {
-    message = "The daily question limit for this demo has been reached. Please try again tomorrow.";
+    // The server says which limit was hit: the demo's or this visitor's.
+    message = detail || "The daily question limit for this demo has been reached. Please try again tomorrow.";
     style = "alert-note";
   } else if (status === 502) {
     message = "The language model did not respond. Please try again in a moment.";

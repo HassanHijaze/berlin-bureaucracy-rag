@@ -11,8 +11,8 @@ for a realistic time and returns a fixed response:
 
 A real OpenAI client can't be created while the test runs, and the API keys
 are overridden with invalid ones, so even a missed call could not be billed.
-The answer cache is off and the daily request limit is lifted, so every
-request goes through the whole pipeline.
+The answer cache is off and both daily request limits (global and per IP) are
+lifted, so every request goes through the whole pipeline.
 
 Then it sends increasing numbers of concurrent requests and reports requests
 per second, P50 / P95 latency and errors per level.
@@ -348,7 +348,9 @@ def install_stubs(
         patch.setattr(answer, "build_scorer", lambda *_: real_build_scorer("local"))
     patch.setattr(answer, "AnswerCache", lambda: None)
     patch.setattr(
-        app_main, "DailyRequestLimiter", lambda: DailyRequestLimiter(limit=10**9)
+        app_main,
+        "DailyRequestLimiter",
+        lambda: DailyRequestLimiter(limit=10**9, per_client_limit=10**9),
     )
 
 
