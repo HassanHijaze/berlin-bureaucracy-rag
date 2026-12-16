@@ -1,8 +1,9 @@
 """Build the README charts from the saved result files (no API calls).
 
 Reads eval_results/experiments/stage1.json, stage2.json, stage3.json,
-validate.json, eval_results/offtopic_scores_v2.json and
-eval_results/answer_quality.json, and writes PNGs to docs/images/. Every
+validate.json, eval_results/offtopic_scores_v2.json,
+eval_results/answer_quality.json and eval_results/heldout_summary.json, and
+writes PNGs to docs/images/. Every
 number shown comes from those files.
 
 usage: python eval/make_charts.py
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTS = ROOT / "eval_results" / "experiments"
 OFFTOPIC = ROOT / "eval_results" / "offtopic_scores_v2.json"
 ANSWERS = ROOT / "eval_results" / "answer_quality.json"
+HELDOUT = ROOT / "eval_results" / "heldout_summary.json"
 OUT = ROOT / "docs" / "images"
 
 # Reference light palette: categorical slots 1-3 (validated for every pair),
@@ -337,14 +339,20 @@ def offtopic_threshold() -> None:
     finish(figure, "offtopic_threshold.png", "eval_results/offtopic_scores_v2.json")
 
 
-def answer_quality() -> None:
-    """Verdicts on the 100 dev questions, v1 vs v2.
+def verdict_bars(
+    runs: list[tuple[str, dict]], total: int, title: str, name: str, source: str
+) -> None:
+    """One stacked bar of verdict counts per run, v1 above v2.
 
-    Both runs were graded with the same rule and are shown with the same
-    categories.
+    Args:
+        runs: (label, counts) per run; counts hold complete,
+            correctly_declined, incomplete, wrong, risky, wrongly_declined,
+            good and total.
+        total: Number of questions per run (the x-axis length).
+        title: Chart title.
+        name: PNG file name in docs/images/.
+        source: Result file named under the chart.
     """
-    data = json.loads(ANSWERS.read_text("utf-8"))
-    runs = [("v1", data["dev_100"]["v1"]), ("v2 (live)", data["dev_100"]["v2"])]
     groups = [
         ("complete", lambda r: r["complete"], BLUE, None),
         ("correctly declined", lambda r: r["correctly_declined"], AQUA, None),
@@ -388,7 +396,7 @@ def answer_quality() -> None:
                 )
             left += count
         axis.text(
-            101,
+            total + 1,
             row_number,
             f"{run['good']}/{run['total']} good",
             va="center",
@@ -396,16 +404,62 @@ def answer_quality() -> None:
             fontsize=9,
         )
     axis.set_yticks([0, 1], [name for name, _ in reversed(runs)])
-    axis.set_xlim(0, 114)
-    axis.set_xlabel("Questions (of 100)")
+    axis.set_xlim(0, total + 14)
+    axis.set_xlabel(f"Questions (of {total})")
     axis.grid(visible=False)
     axis.set_ylim(-0.5, 1.75)
     axis.legend(loc="upper center", bbox_to_anchor=(0.45, -0.3), ncols=4, fontsize=8)
-    axis.set_title("Answer quality on the 100 dev questions")
-    finish(
-        figure,
+    axis.set_title(title)
+    finish(figure, name, source)
+
+
+def answer_quality() -> None:
+    """Verdicts on the 100 dev questions, v1 vs v2.
+
+    Both runs were graded with the same rule and are shown with the same
+    categories.
+    """
+    data = json.loads(ANSWERS.read_text("utf-8"))
+    runs = [("v1", data["dev_100"]["v1"]), ("v2 (live)", data["dev_100"]["v2"])]
+    verdict_bars(
+        runs,
+        100,
+        "Answer quality on the 100 dev questions",
         "answer_quality_dev.png",
         "eval_results/answer_quality.json",
+    )
+
+
+def heldout_answer_quality() -> None:
+    """Verdicts on the 76 scored held-out questions, v1 vs v2.
+
+    Counts are the verdict lists in heldout_summary.json; "good" is its
+    strict measure (complete or correctly declined).
+    """
+    data = json.loads(HELDOUT.read_text("utf-8"))
+    runs = []
+    for label, version in [("v1", "v1"), ("v2 (live)", "v2")]:
+        answers = data[version]["answers"]
+        counts = {
+            verdict: len(answers["verdicts"].get(verdict, []))
+            for verdict in (
+                "complete",
+                "correctly_declined",
+                "incomplete",
+                "wrong",
+                "risky",
+                "wrongly_declined",
+            )
+        }
+        counts["good"] = answers["good"]["part"]
+        counts["total"] = answers["questions"]
+        runs.append((label, counts))
+    verdict_bars(
+        runs,
+        runs[0][1]["total"],
+        f"Answer quality on the {runs[0][1]['total']} scored held-out questions",
+        "answer_quality_heldout.png",
+        "eval_results/heldout_summary.json",
     )
 
 
@@ -417,6 +471,7 @@ def main() -> None:
     validation()
     offtopic_threshold()
     answer_quality()
+    heldout_answer_quality()
 
 
 if __name__ == "__main__":
