@@ -2,7 +2,7 @@
 
 Reads eval_results/experiments/stage1.json, stage2.json, stage3.json,
 stage1_describe.json, validate.json, v1_ablation.json,
-eval_results/offtopic_scores_v2.json,
+eval_results/offtopic_scores_v2.json, eval_results/component_cost.json (if present),
 eval_results/answer_quality.json and eval_results/heldout_summary.json, and
 writes PNGs to docs/images/. Every
 number shown comes from those files.
@@ -23,6 +23,11 @@ EXPERIMENTS = ROOT / "eval_results" / "experiments"
 OFFTOPIC = ROOT / "eval_results" / "offtopic_scores_v2.json"
 ANSWERS = ROOT / "eval_results" / "answer_quality.json"
 HELDOUT = ROOT / "eval_results" / "heldout_summary.json"
+COMPONENTS = ROOT / "eval_results" / "component_cost.json"
+# Variants on the component chart (component_cost.json labels a-h).
+CHART_VARIANTS = "acdef"
+# Documents in the live corpus (docs/experiments.md, Corpus: 68 documents).
+DOCUMENTS = 68
 OUT = ROOT / "docs" / "images"
 
 # Reference light palette: categorical slots 1-3 (validated for every pair),
@@ -30,6 +35,8 @@ OUT = ROOT / "docs" / "images"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 NEUTRAL = "#b4b4b4"
 TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
+# Label offsets (points) of the component_buys variants that sit close together.
+LABEL_OFFSETS = {"e": (8, 4), "f": (8, -22)}
 LIVE = {"fusion": "w70", "rerank": 20, "top_k": 6, "cap": 2, "twins": "keep"}
 
 plt.rcParams.update(
@@ -343,7 +350,7 @@ def offtopic_threshold() -> None:
 def verdict_bars(
     runs: list[tuple[str, dict]], total: int, title: str, name: str, source: str
 ) -> None:
-    """One stacked bar of verdict counts per run, v1 above v2.
+    """One stacked bar of verdict counts per run, the first run on top.
 
     Args:
         runs: (label, counts) per run; counts hold complete,
@@ -365,7 +372,7 @@ def verdict_bars(
             "///",
         ),
     ]
-    figure, axis = plt.subplots(figsize=(8, 3.4))
+    figure, axis = plt.subplots(figsize=(8, 2.2 + 0.6 * len(runs)))
     for row_number, (_, run) in enumerate(reversed(runs)):
         left = 0
         for label, value, color, hatch in groups:
@@ -404,11 +411,11 @@ def verdict_bars(
             color=TEXT,
             fontsize=9,
         )
-    axis.set_yticks([0, 1], [name for name, _ in reversed(runs)])
+    axis.set_yticks(range(len(runs)), [name for name, _ in reversed(runs)])
     axis.set_xlim(0, total + 14)
     axis.set_xlabel(f"Questions (of {total})")
     axis.grid(visible=False)
-    axis.set_ylim(-0.5, 1.75)
+    axis.set_ylim(-0.5, len(runs) - 0.25)
     axis.legend(loc="upper center", bbox_to_anchor=(0.45, -0.3), ncols=4, fontsize=8)
     axis.set_title(title)
     finish(figure, name, source)
@@ -432,14 +439,14 @@ def answer_quality() -> None:
 
 
 def heldout_answer_quality() -> None:
-    """Verdicts on the 76 scored held-out questions, v1 vs v2.
+    """Verdicts on the 76 scored held-out questions, live setup only.
 
     Counts are the verdict lists in heldout_summary.json; "good" is its
     strict measure (complete or correctly declined).
     """
     data = json.loads(HELDOUT.read_text("utf-8"))
     runs = []
-    for label, version in [("v1", "v1"), ("v2 (live)", "v2")]:
+    for label, version in [("live setup", "v2")]:
         answers = data[version]["answers"]
         counts = {
             verdict: len(answers["verdicts"].get(verdict, []))
@@ -595,6 +602,115 @@ def quality_vs_latency() -> None:
     )
 
 
+def component_buys() -> None:
+    """MRR@6 against retrieval latency per variant: dev labelled, held-out shown.
+
+    Reads the retrieval part of component_cost.json; skipped until that file
+    exists. Verdicts are decided on dev, so the dev points carry the labels;
+    held-out points only confirm. BM25 only is left out: its latency includes
+    the query embedding it does not use. Latency is on x because the
+    retrieval variants differ in time, not in cost.
+    """
+    if not COMPONENTS.exists():
+        print(f"skipped component_buys.png: no {COMPONENTS.name} yet")
+        return
+    data = json.loads(COMPONENTS.read_text("utf-8"))["retrieval"]
+    figure, axis = plt.subplots(figsize=(8, 4.6))
+    for name, color, labelled in (("dev", BLUE, True), ("heldout", ORANGE, False)):
+        # b) has no comparable latency; g) and h) (no BM25) sit on d) and e).
+        rows = [r for r in data[name] if r["variant"][0] in CHART_VARIANTS]
+        axis.scatter(
+            [r["latency_p50"] for r in rows],
+            [r["mrr"] for r in rows],
+            s=64,
+            color=color,
+            edgecolors="white",
+            linewidths=1.5,
+            zorder=3,
+            label=f"{'dev' if labelled else 'held-out'} "
+            f"({data['meta'][name + '_questions']} questions)",
+        )
+        if labelled:
+            for row in rows:
+                axis.annotate(
+                    f"{row['variant']}\n{row['mrr']:.3f}, {row['latency_p50']:.2f} s",
+                    (row["latency_p50"], row["mrr"]),
+                    xytext=LABEL_OFFSETS.get(row["variant"][0], (8, -4)),
+                    textcoords="offset points",
+                    color=TEXT,
+                    fontsize=8,
+                )
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncols=2, fontsize=8)
+    axis.set_xlim(0, 1.15)
+    axis.set_xlabel("Retrieval latency P50, from recorded call times (s)")
+    axis.set_ylabel("MRR@6 (in scope)")
+    titles(
+        axis,
+        "What each component buys",
+        "Verdicts on dev (labelled); held-out shown only to confirm; top 6, cap 2",
+    )
+    finish(figure, "component_buys.png", "eval_results/component_cost.json")
+
+
+def context_growth() -> None:
+    """Input tokens per question: whole corpus in the prompt vs retrieval.
+
+    The whole-corpus line scales the measured corpus tokens (component_cost.json,
+    tiktoken) linearly with the number of documents: a projection, not a
+    measurement. The retrieval line is the measured mean answer-model input
+    of the dev answer run, flat. No context-window line: its size is not in
+    config.py or docs/.
+    """
+    if not COMPONENTS.exists():
+        print(f"skipped context_growth.png: no {COMPONENTS.name} yet")
+        return
+    data = json.loads(COMPONENTS.read_text("utf-8"))
+    corpus = data["corpus_tokens"]["tokens"]
+    rag = data["answers"]["dev"]["mean_tokens"]["answer"]["input"]
+    documents = [DOCUMENTS * step for step in range(1, 11)]
+    whole = [corpus * n / DOCUMENTS for n in documents]
+    figure, axis = plt.subplots(figsize=(8, 4.2))
+    axis.plot(documents, whole, color=ORANGE, linewidth=2)
+    axis.plot(documents, [rag] * len(documents), color=BLUE, linewidth=2)
+    axis.annotate(
+        f"whole corpus in the prompt\n{corpus:,} tokens at {DOCUMENTS} documents",
+        (documents[1], whole[1]),
+        xytext=(8, 6),
+        textcoords="offset points",
+        color=TEXT,
+        fontsize=8,
+    )
+    axis.annotate(
+        f"retrieval (top 6 chunks): {rag:,.0f} tokens",
+        (documents[-1], rag),
+        xytext=(-4, 8),
+        textcoords="offset points",
+        ha="right",
+        color=TEXT,
+        fontsize=8,
+    )
+    axis.set_xlim(0, documents[-1] * 1.03)
+    axis.set_ylim(0, whole[-1] * 1.08)
+    axis.yaxis.set_major_formatter(
+        matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}")
+    )
+    axis.set_xlabel("Documents in the corpus")
+    axis.set_ylabel("Input tokens per question")
+    titles(
+        axis,
+        "Do we need retrieval at all?",
+        "Answer-model input tokens per question (dev averages, "
+        f"{data['corpus_tokens']['encoding']})",
+    )
+    finish(
+        figure,
+        "context_growth.png",
+        "eval_results/component_cost.json",
+        note="Whole-corpus line: a linear projection from today's "
+        f"{DOCUMENTS} documents, not a measurement.",
+    )
+
+
 def main() -> None:
     """Build every chart."""
     stage1_chunking()
@@ -606,6 +722,8 @@ def main() -> None:
     heldout_answer_quality()
     component_ablation()
     quality_vs_latency()
+    component_buys()
+    context_growth()
 
 
 if __name__ == "__main__":

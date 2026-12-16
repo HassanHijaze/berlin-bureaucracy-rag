@@ -1,0 +1,4374 @@
+{
+  "retrieval": {
+    "meta": {
+      "dev_questions": 106,
+      "heldout_questions": 69,
+      "heldout_left_out": [
+        "h04",
+        "misuse tests"
+      ],
+      "top_k": 6,
+      "cap": 2,
+      "verdicts": "decided on dev; held-out only confirms",
+      "latency": "retrieval only, rebuilt from the call times stored in the caches (as validate.py); expansion time not included; every variant includes the query embedding time",
+      "git_commit": "27e0a5eebbc779137942b2c71e3571382e99e634",
+      "git_dirty": true,
+      "served_models": {},
+      "token_usage": {
+        "steps": {},
+        "total_cost_usd": 0
+      }
+    },
+    "dev": [
+      {
+        "variant": "a) semantic only",
+        "index": "section-750-0",
+        "fusion": "w100",
+        "rerank": 0,
+        "expansion": true,
+        "hit": 0.8207547169811321,
+        "mrr": 0.6421383647798742,
+        "coverage": 0.4339622641509434,
+        "n": 106,
+        "latency_p50": 0.172,
+        "latency_p95": 0.286,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.003,
+          "query_embedding": 0.167
+        }
+      },
+      {
+        "variant": "b) BM25 only",
+        "index": "section-750-0",
+        "fusion": "w0",
+        "rerank": 0,
+        "expansion": true,
+        "hit": 0.4716981132075472,
+        "mrr": 0.2921383647798742,
+        "coverage": 0.2169811320754717,
+        "n": 106,
+        "latency_p50": 0.172,
+        "latency_p95": 0.287,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.004,
+          "query_embedding": 0.167
+        }
+      },
+      {
+        "variant": "c) hybrid 70/30",
+        "index": "section-750-0",
+        "fusion": "w70",
+        "rerank": 0,
+        "expansion": true,
+        "hit": 0.8301886792452831,
+        "mrr": 0.594811320754717,
+        "coverage": 0.3867924528301887,
+        "n": 106,
+        "latency_p50": 0.172,
+        "latency_p95": 0.287,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.003,
+          "query_embedding": 0.167
+        }
+      },
+      {
+        "variant": "d) + reranker, top 20",
+        "index": "section-750-0",
+        "fusion": "w70",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.9056603773584906,
+        "mrr": 0.6319182389937107,
+        "coverage": 0.42452830188679247,
+        "n": 106,
+        "latency_p50": 0.863,
+        "latency_p95": 1.318,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.004,
+          "query_embedding": 0.167,
+          "reranker": 0.677
+        }
+      },
+      {
+        "variant": "g) semantic only + reranker, top 20",
+        "index": "section-750-0",
+        "fusion": "w100",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.8962264150943396,
+        "mrr": 0.6668238993710691,
+        "coverage": 0.4339622641509434,
+        "n": 106,
+        "latency_p50": 0.863,
+        "latency_p95": 1.317,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.004,
+          "query_embedding": 0.167,
+          "reranker": 0.677
+        }
+      },
+      {
+        "variant": "e) + chunk descriptions (live)",
+        "index": "section-750-0-desc",
+        "fusion": "w70",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.8962264150943396,
+        "mrr": 0.6946540880503144,
+        "coverage": 0.44339622641509435,
+        "n": 106,
+        "latency_p50": 0.776,
+        "latency_p95": 0.931,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.004,
+          "query_embedding": 0.167,
+          "reranker": 0.589
+        }
+      },
+      {
+        "variant": "f) live without query expansion",
+        "index": "section-750-0-desc",
+        "fusion": "w70",
+        "rerank": 20,
+        "expansion": false,
+        "hit": 0.8962264150943396,
+        "mrr": 0.6831761006289309,
+        "coverage": 0.44339622641509435,
+        "n": 106,
+        "latency_p50": 0.77,
+        "latency_p95": 0.931,
+        "stage_p50": {
+          "bm25": 0.001,
+          "dense_search": 0.003,
+          "query_embedding": 0.166,
+          "reranker": 0.589
+        }
+      },
+      {
+        "variant": "h) g + chunk descriptions",
+        "index": "section-750-0-desc",
+        "fusion": "w100",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.8962264150943396,
+        "mrr": 0.7053459119496855,
+        "coverage": 0.4339622641509434,
+        "n": 106,
+        "latency_p50": 0.776,
+        "latency_p95": 0.932,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.004,
+          "query_embedding": 0.167,
+          "reranker": 0.589
+        }
+      }
+    ],
+    "heldout": [
+      {
+        "variant": "a) semantic only",
+        "index": "section-750-0",
+        "fusion": "w100",
+        "rerank": 0,
+        "expansion": true,
+        "hit": 0.9565217391304348,
+        "mrr": 0.7871980676328502,
+        "coverage": 0.4782608695652174,
+        "n": 69,
+        "latency_p50": 0.178,
+        "latency_p95": 0.361,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.004,
+          "query_embedding": 0.173
+        }
+      },
+      {
+        "variant": "b) BM25 only",
+        "index": "section-750-0",
+        "fusion": "w0",
+        "rerank": 0,
+        "expansion": true,
+        "hit": 0.5362318840579711,
+        "mrr": 0.2688405797101449,
+        "coverage": 0.17391304347826086,
+        "n": 69,
+        "latency_p50": 0.178,
+        "latency_p95": 0.361,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.003,
+          "query_embedding": 0.173
+        }
+      },
+      {
+        "variant": "c) hybrid 70/30",
+        "index": "section-750-0",
+        "fusion": "w70",
+        "rerank": 0,
+        "expansion": true,
+        "hit": 0.9565217391304348,
+        "mrr": 0.743719806763285,
+        "coverage": 0.4927536231884058,
+        "n": 69,
+        "latency_p50": 0.178,
+        "latency_p95": 0.361,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.003,
+          "query_embedding": 0.173
+        }
+      },
+      {
+        "variant": "d) + reranker, top 20",
+        "index": "section-750-0",
+        "fusion": "w70",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.927536231884058,
+        "mrr": 0.7584541062801932,
+        "coverage": 0.5217391304347826,
+        "n": 69,
+        "latency_p50": 0.621,
+        "latency_p95": 0.839,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.004,
+          "query_embedding": 0.173,
+          "reranker": 0.451
+        }
+      },
+      {
+        "variant": "g) semantic only + reranker, top 20",
+        "index": "section-750-0",
+        "fusion": "w100",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.8985507246376812,
+        "mrr": 0.7584541062801932,
+        "coverage": 0.4927536231884058,
+        "n": 69,
+        "latency_p50": 0.62,
+        "latency_p95": 0.838,
+        "stage_p50": {
+          "bm25": 0.003,
+          "dense_search": 0.004,
+          "query_embedding": 0.173,
+          "reranker": 0.451
+        }
+      },
+      {
+        "variant": "e) + chunk descriptions (live)",
+        "index": "section-750-0-desc",
+        "fusion": "w70",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.927536231884058,
+        "mrr": 0.8053140096618358,
+        "coverage": 0.4927536231884058,
+        "n": 69,
+        "latency_p50": 0.791,
+        "latency_p95": 1.005,
+        "stage_p50": {
+          "bm25": 0.003,
+          "dense_search": 0.004,
+          "query_embedding": 0.173,
+          "reranker": 0.611
+        }
+      },
+      {
+        "variant": "f) live without query expansion",
+        "index": "section-750-0-desc",
+        "fusion": "w70",
+        "rerank": 20,
+        "expansion": false,
+        "hit": 0.9130434782608695,
+        "mrr": 0.8036231884057972,
+        "coverage": 0.4782608695652174,
+        "n": 69,
+        "latency_p50": 0.77,
+        "latency_p95": 1.011,
+        "stage_p50": {
+          "bm25": 0.002,
+          "dense_search": 0.003,
+          "query_embedding": 0.171,
+          "reranker": 0.609
+        }
+      },
+      {
+        "variant": "h) g + chunk descriptions",
+        "index": "section-750-0-desc",
+        "fusion": "w100",
+        "rerank": 20,
+        "expansion": true,
+        "hit": 0.927536231884058,
+        "mrr": 0.8082125603864735,
+        "coverage": 0.5072463768115942,
+        "n": 69,
+        "latency_p50": 0.791,
+        "latency_p95": 1.004,
+        "stage_p50": {
+          "bm25": 0.003,
+          "dense_search": 0.004,
+          "query_embedding": 0.173,
+          "reranker": 0.611
+        }
+      }
+    ]
+  },
+  "answers": {
+    "dev": {
+      "meta": {
+        "questions": 106,
+        "git_commit": "27e0a5eebbc779137942b2c71e3571382e99e634",
+        "git_dirty": true,
+        "served_models": {
+          "gpt-4.1-mini": [
+            "gpt-4.1-mini-2025-04-14"
+          ],
+          "gpt-5.6": [
+            "gpt-5.6-sol"
+          ],
+          "text-embedding-3-large": [
+            "text-embedding-3-large"
+          ]
+        },
+        "token_usage": {
+          "steps": {
+            "answer": {
+              "model": "gpt-5.6",
+              "calls": 106,
+              "input_tokens": 234240,
+              "output_tokens": 24672,
+              "cost_usd": 1.4304
+            },
+            "embedding": {
+              "model": "text-embedding-3-large",
+              "calls": 106,
+              "input_tokens": 1265,
+              "output_tokens": 0,
+              "cost_usd": 0.00016
+            },
+            "expansion": {
+              "model": "gpt-4.1-mini",
+              "calls": 106,
+              "input_tokens": 22032,
+              "output_tokens": 3671,
+              "cost_usd": 0.014682
+            },
+            "injection_check": {
+              "model": "gpt-4.1-mini",
+              "calls": 106,
+              "input_tokens": 21926,
+              "output_tokens": 636,
+              "cost_usd": 0.00979
+            }
+          },
+          "total_cost_usd": 1.455032
+        }
+      },
+      "mean_cents": {
+        "expansion": 0.0139,
+        "injection_check": 0.0092,
+        "embedding": 0.0002,
+        "answer": 1.3494,
+        "total": 1.3727
+      },
+      "per_question": [
+        {
+          "id": "q01",
+          "seconds": 18.83,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2233,
+                "output_tokens": 95,
+                "cost_usd": 0.010832
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 32,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.01106
+          }
+        },
+        {
+          "id": "q02",
+          "seconds": 3.81,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2159,
+                "output_tokens": 52,
+                "cost_usd": 0.009676
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 33,
+                "cost_usd": 0.000136
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.009907
+          }
+        },
+        {
+          "id": "q03",
+          "seconds": 4.15,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 1955,
+                "output_tokens": 116,
+                "cost_usd": 0.01014
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 34,
+                "cost_usd": 0.000136
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.010368
+          }
+        },
+        {
+          "id": "q04",
+          "seconds": 3.78,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2218,
+                "output_tokens": 114,
+                "cost_usd": 0.011152
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 24,
+                "cost_usd": 0.00012
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.011364
+          }
+        },
+        {
+          "id": "q05",
+          "seconds": 8.38,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2160,
+                "output_tokens": 585,
+                "cost_usd": 0.02034
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 32,
+                "cost_usd": 0.000133
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.020565
+          }
+        },
+        {
+          "id": "q06",
+          "seconds": 5.65,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2330,
+                "output_tokens": 135,
+                "cost_usd": 0.01202
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 35,
+                "cost_usd": 0.000138
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.01225
+          }
+        },
+        {
+          "id": "q07",
+          "seconds": 3.97,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2182,
+                "output_tokens": 71,
+                "cost_usd": 0.010148
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 35,
+                "cost_usd": 0.000139
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.010381
+          }
+        },
+        {
+          "id": "q08",
+          "seconds": 4.71,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2261,
+                "output_tokens": 224,
+                "cost_usd": 0.013524
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 42,
+                "cost_usd": 0.000151
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.01377
+          }
+        },
+        {
+          "id": "q09",
+          "seconds": 4.33,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2095,
+                "output_tokens": 198,
+                "cost_usd": 0.01234
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 8,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 28,
+                "cost_usd": 0.000126
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 203,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.012558
+          }
+        },
+        {
+          "id": "q10",
+          "seconds": 7.51,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 1982,
+                "output_tokens": 404,
+                "cost_usd": 0.016008
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 32,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.016236
+          }
+        },
+        {
+          "id": "q11",
+          "seconds": 4.49,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2027,
+                "output_tokens": 135,
+                "cost_usd": 0.010808
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 8,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 33,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 203,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.011034
+          }
+        },
+        {
+          "id": "q12",
+          "seconds": 4.09,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2202,
+                "output_tokens": 84,
+                "cost_usd": 0.010488
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 17,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 212,
+                "output_tokens": 44,
+                "cost_usd": 0.000155
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.010739
+          }
+        },
+        {
+          "id": "q13",
+          "seconds": 5.12,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2161,
+                "output_tokens": 149,
+                "cost_usd": 0.011624
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 8,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 203,
+                "output_tokens": 20,
+                "cost_usd": 0.000113
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 202,
+                "output_tokens": 6,
+                "cost_usd": 9e-05
+              }
+            },
+            "total_cost_usd": 0.011828
+          }
+        },
+        {
+          "id": "q14",
+          "seconds": 4.7,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2220,
+                "output_tokens": 188,
+                "cost_usd": 0.01264
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 32,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.012868
+          }
+        },
+        {
+          "id": "q15",
+          "seconds": 3.72,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2178,
+                "output_tokens": 88,
+                "cost_usd": 0.010472
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 35,
+                "cost_usd": 0.00014
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.010707
+          }
+        },
+        {
+          "id": "q16",
+          "seconds": 7.19,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2113,
+                "output_tokens": 382,
+                "cost_usd": 0.016092
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 42,
+                "cost_usd": 0.00015
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.016335
+          }
+        },
+        {
+          "id": "q17",
+          "seconds": 3.75,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2331,
+                "output_tokens": 60,
+                "cost_usd": 0.010524
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 40,
+                "cost_usd": 0.000146
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.010763
+          }
+        },
+        {
+          "id": "q18",
+          "seconds": 4.58,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2094,
+                "output_tokens": 155,
+                "cost_usd": 0.011476
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 33,
+                "cost_usd": 0.000136
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011705
+          }
+        },
+        {
+          "id": "q19",
+          "seconds": 3.89,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2168,
+                "output_tokens": 67,
+                "cost_usd": 0.010012
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 15,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 38,
+                "cost_usd": 0.000145
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.010253
+          }
+        },
+        {
+          "id": "q20",
+          "seconds": 5.52,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2145,
+                "output_tokens": 277,
+                "cost_usd": 0.01412
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 39,
+                "cost_usd": 0.000146
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.014361
+          }
+        },
+        {
+          "id": "q21",
+          "seconds": 5.93,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2138,
+                "output_tokens": 293,
+                "cost_usd": 0.014412
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 36,
+                "cost_usd": 0.00014
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.014645
+          }
+        },
+        {
+          "id": "q22",
+          "seconds": 4.93,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2230,
+                "output_tokens": 172,
+                "cost_usd": 0.01236
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 30,
+                "cost_usd": 0.000132
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.012587
+          }
+        },
+        {
+          "id": "q23",
+          "seconds": 4.89,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2247,
+                "output_tokens": 222,
+                "cost_usd": 0.013428
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 41,
+                "cost_usd": 0.00015
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.013673
+          }
+        },
+        {
+          "id": "q25",
+          "seconds": 5.86,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2195,
+                "output_tokens": 243,
+                "cost_usd": 0.01364
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 15,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 34,
+                "cost_usd": 0.000139
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.013875
+          }
+        },
+        {
+          "id": "q26",
+          "seconds": 6.11,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2058,
+                "output_tokens": 242,
+                "cost_usd": 0.013072
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 25,
+                "cost_usd": 0.000123
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013288
+          }
+        },
+        {
+          "id": "q27",
+          "seconds": 5.23,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2168,
+                "output_tokens": 197,
+                "cost_usd": 0.012612
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 33,
+                "cost_usd": 0.000136
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.012843
+          }
+        },
+        {
+          "id": "q28",
+          "seconds": 4.82,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2136,
+                "output_tokens": 181,
+                "cost_usd": 0.012164
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 33,
+                "cost_usd": 0.000135
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.012392
+          }
+        },
+        {
+          "id": "q29",
+          "seconds": 5.77,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2197,
+                "output_tokens": 100,
+                "cost_usd": 0.010788
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 29,
+                "cost_usd": 0.00013
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011012
+          }
+        },
+        {
+          "id": "q30",
+          "seconds": 4.39,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 1962,
+                "output_tokens": 155,
+                "cost_usd": 0.010948
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 34,
+                "cost_usd": 0.000137
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011178
+          }
+        },
+        {
+          "id": "q31",
+          "seconds": 4.75,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2211,
+                "output_tokens": 189,
+                "cost_usd": 0.012624
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 41,
+                "cost_usd": 0.00015
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.012869
+          }
+        },
+        {
+          "id": "q32",
+          "seconds": 6.83,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2195,
+                "output_tokens": 335,
+                "cost_usd": 0.01548
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 36,
+                "cost_usd": 0.00014
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.015713
+          }
+        },
+        {
+          "id": "q33",
+          "seconds": 4.36,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2167,
+                "output_tokens": 56,
+                "cost_usd": 0.009788
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 36,
+                "cost_usd": 0.00014
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.010021
+          }
+        },
+        {
+          "id": "q34",
+          "seconds": 5.07,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2219,
+                "output_tokens": 112,
+                "cost_usd": 0.011116
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 37,
+                "cost_usd": 0.000143
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.011354
+          }
+        },
+        {
+          "id": "q35",
+          "seconds": 4.31,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2119,
+                "output_tokens": 168,
+                "cost_usd": 0.011836
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 29,
+                "cost_usd": 0.000128
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.012056
+          }
+        },
+        {
+          "id": "q36",
+          "seconds": 5.49,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2380,
+                "output_tokens": 143,
+                "cost_usd": 0.01238
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 23,
+                "cost_usd": 0.000119
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.012591
+          }
+        },
+        {
+          "id": "q37",
+          "seconds": 4.55,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2125,
+                "output_tokens": 120,
+                "cost_usd": 0.0109
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 33,
+                "cost_usd": 0.000136
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.01113
+          }
+        },
+        {
+          "id": "q38",
+          "seconds": 8.49,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2199,
+                "output_tokens": 458,
+                "cost_usd": 0.017956
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 15,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 40,
+                "cost_usd": 0.000148
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.0182
+          }
+        },
+        {
+          "id": "q39",
+          "seconds": 4.27,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 1998,
+                "output_tokens": 87,
+                "cost_usd": 0.009732
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 42,
+                "cost_usd": 0.000151
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.009978
+          }
+        },
+        {
+          "id": "q40",
+          "seconds": 9.53,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2347,
+                "output_tokens": 494,
+                "cost_usd": 0.019268
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 16,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 212,
+                "output_tokens": 41,
+                "cost_usd": 0.00015
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.019514
+          }
+        },
+        {
+          "id": "q41",
+          "seconds": 7.82,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2130,
+                "output_tokens": 245,
+                "cost_usd": 0.01342
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 42,
+                "cost_usd": 0.000151
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.013666
+          }
+        },
+        {
+          "id": "q42",
+          "seconds": 8.66,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2195,
+                "output_tokens": 509,
+                "cost_usd": 0.01896
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 46,
+                "cost_usd": 0.000157
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.019212
+          }
+        },
+        {
+          "id": "q43",
+          "seconds": 5.56,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2119,
+                "output_tokens": 233,
+                "cost_usd": 0.013136
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 37,
+                "cost_usd": 0.000142
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013371
+          }
+        },
+        {
+          "id": "q44",
+          "seconds": 4.01,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2070,
+                "output_tokens": 93,
+                "cost_usd": 0.01014
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 36,
+                "cost_usd": 0.000141
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.010375
+          }
+        },
+        {
+          "id": "q45",
+          "seconds": 4.44,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2293,
+                "output_tokens": 99,
+                "cost_usd": 0.011152
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 43,
+                "cost_usd": 0.000152
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011397
+          }
+        },
+        {
+          "id": "q46",
+          "seconds": 5.36,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2111,
+                "output_tokens": 195,
+                "cost_usd": 0.012344
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 41,
+                "cost_usd": 0.00015
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.012589
+          }
+        },
+        {
+          "id": "q47",
+          "seconds": 6.76,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 1973,
+                "output_tokens": 255,
+                "cost_usd": 0.012992
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 32,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.01322
+          }
+        },
+        {
+          "id": "q48",
+          "seconds": 5.44,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2254,
+                "output_tokens": 102,
+                "cost_usd": 0.011056
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 44,
+                "cost_usd": 0.000154
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.011305
+          }
+        },
+        {
+          "id": "q49",
+          "seconds": 6.76,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2389,
+                "output_tokens": 308,
+                "cost_usd": 0.015716
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 16,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 212,
+                "output_tokens": 47,
+                "cost_usd": 0.00016
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.015972
+          }
+        },
+        {
+          "id": "q50",
+          "seconds": 4.29,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2286,
+                "output_tokens": 154,
+                "cost_usd": 0.012224
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 35,
+                "cost_usd": 0.000139
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.012457
+          }
+        },
+        {
+          "id": "q51",
+          "seconds": 4.12,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2256,
+                "output_tokens": 75,
+                "cost_usd": 0.010524
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 43,
+                "cost_usd": 0.000152
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.010771
+          }
+        },
+        {
+          "id": "q52",
+          "seconds": 3.87,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2156,
+                "output_tokens": 120,
+                "cost_usd": 0.011024
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 34,
+                "cost_usd": 0.000137
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011254
+          }
+        },
+        {
+          "id": "q53",
+          "seconds": 4.35,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2225,
+                "output_tokens": 100,
+                "cost_usd": 0.0109
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 33,
+                "cost_usd": 0.000135
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.011127
+          }
+        },
+        {
+          "id": "q54",
+          "seconds": 8.64,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2307,
+                "output_tokens": 543,
+                "cost_usd": 0.020088
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 17,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 39,
+                "cost_usd": 0.000147
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.020331
+          }
+        },
+        {
+          "id": "q55",
+          "seconds": 8.66,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2316,
+                "output_tokens": 620,
+                "cost_usd": 0.021664
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 37,
+                "cost_usd": 0.000142
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.021899
+          }
+        },
+        {
+          "id": "q56",
+          "seconds": 4.63,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2313,
+                "output_tokens": 207,
+                "cost_usd": 0.013392
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 29,
+                "cost_usd": 0.000128
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.013612
+          }
+        },
+        {
+          "id": "q57",
+          "seconds": 6.43,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2267,
+                "output_tokens": 304,
+                "cost_usd": 0.015148
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 8,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 32,
+                "cost_usd": 0.000133
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 203,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.015373
+          }
+        },
+        {
+          "id": "q58",
+          "seconds": 5.18,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2271,
+                "output_tokens": 86,
+                "cost_usd": 0.010804
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 41,
+                "cost_usd": 0.000148
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011045
+          }
+        },
+        {
+          "id": "q59",
+          "seconds": 5.58,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2293,
+                "output_tokens": 198,
+                "cost_usd": 0.013132
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 53,
+                "cost_usd": 0.000168
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013394
+          }
+        },
+        {
+          "id": "q61",
+          "seconds": 4.58,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2272,
+                "output_tokens": 125,
+                "cost_usd": 0.011588
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 33,
+                "cost_usd": 0.000135
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011816
+          }
+        },
+        {
+          "id": "q62",
+          "seconds": 3.82,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2311,
+                "output_tokens": 94,
+                "cost_usd": 0.011124
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 40,
+                "cost_usd": 0.000146
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011363
+          }
+        },
+        {
+          "id": "q63",
+          "seconds": 4.16,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2201,
+                "output_tokens": 93,
+                "cost_usd": 0.010664
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 17,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 213,
+                "output_tokens": 41,
+                "cost_usd": 0.000151
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 212,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.010911
+          }
+        },
+        {
+          "id": "q64",
+          "seconds": 5.85,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2158,
+                "output_tokens": 244,
+                "cost_usd": 0.013512
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 44,
+                "cost_usd": 0.000154
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.013761
+          }
+        },
+        {
+          "id": "q68",
+          "seconds": 6.42,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2371,
+                "output_tokens": 288,
+                "cost_usd": 0.015244
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 35,
+                "cost_usd": 0.00014
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.015479
+          }
+        },
+        {
+          "id": "q69",
+          "seconds": 6.58,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2243,
+                "output_tokens": 413,
+                "cost_usd": 0.017232
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 26,
+                "cost_usd": 0.000124
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.017449
+          }
+        },
+        {
+          "id": "q70",
+          "seconds": 6.57,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2226,
+                "output_tokens": 286,
+                "cost_usd": 0.014624
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 44,
+                "cost_usd": 0.000153
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.01487
+          }
+        },
+        {
+          "id": "q71",
+          "seconds": 4.98,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2269,
+                "output_tokens": 203,
+                "cost_usd": 0.013136
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 40,
+                "cost_usd": 0.000147
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013376
+          }
+        },
+        {
+          "id": "q72",
+          "seconds": 5.44,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2298,
+                "output_tokens": 217,
+                "cost_usd": 0.013532
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 40,
+                "cost_usd": 0.000148
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.013775
+          }
+        },
+        {
+          "id": "q73",
+          "seconds": 5.83,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2333,
+                "output_tokens": 266,
+                "cost_usd": 0.014652
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 42,
+                "cost_usd": 0.000151
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.014898
+          }
+        },
+        {
+          "id": "q74",
+          "seconds": 7.18,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2324,
+                "output_tokens": 389,
+                "cost_usd": 0.017076
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 8,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 33,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 203,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.017302
+          }
+        },
+        {
+          "id": "q76",
+          "seconds": 6.49,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2274,
+                "output_tokens": 190,
+                "cost_usd": 0.012896
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 35,
+                "cost_usd": 0.000138
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.013126
+          }
+        },
+        {
+          "id": "q77",
+          "seconds": 7.38,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2256,
+                "output_tokens": 405,
+                "cost_usd": 0.017124
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 35,
+                "cost_usd": 0.000138
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.017355
+          }
+        },
+        {
+          "id": "q78",
+          "seconds": 8.69,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2232,
+                "output_tokens": 611,
+                "cost_usd": 0.021148
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 29,
+                "cost_usd": 0.000129
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.02137
+          }
+        },
+        {
+          "id": "q79",
+          "seconds": 4.28,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2214,
+                "output_tokens": 68,
+                "cost_usd": 0.010216
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 32,
+                "cost_usd": 0.000133
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.010441
+          }
+        },
+        {
+          "id": "q80",
+          "seconds": 5.08,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2215,
+                "output_tokens": 209,
+                "cost_usd": 0.01304
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 27,
+                "cost_usd": 0.000126
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013259
+          }
+        },
+        {
+          "id": "q81",
+          "seconds": 4.35,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2241,
+                "output_tokens": 201,
+                "cost_usd": 0.012984
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 30,
+                "cost_usd": 0.00013
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013207
+          }
+        },
+        {
+          "id": "q82",
+          "seconds": 6.45,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2287,
+                "output_tokens": 347,
+                "cost_usd": 0.016088
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 28,
+                "cost_usd": 0.000127
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.016308
+          }
+        },
+        {
+          "id": "q83",
+          "seconds": 7.92,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2259,
+                "output_tokens": 463,
+                "cost_usd": 0.018296
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 27,
+                "cost_usd": 0.000126
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.018515
+          }
+        },
+        {
+          "id": "q84",
+          "seconds": 5.14,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2246,
+                "output_tokens": 174,
+                "cost_usd": 0.012464
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 29,
+                "cost_usd": 0.000129
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.012686
+          }
+        },
+        {
+          "id": "q85",
+          "seconds": 7.28,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2326,
+                "output_tokens": 401,
+                "cost_usd": 0.017324
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 26,
+                "cost_usd": 0.000124
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.017541
+          }
+        },
+        {
+          "id": "q86",
+          "seconds": 5.04,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2296,
+                "output_tokens": 210,
+                "cost_usd": 0.013384
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 28,
+                "cost_usd": 0.000127
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.013603
+          }
+        },
+        {
+          "id": "q87",
+          "seconds": 3.83,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2258,
+                "output_tokens": 89,
+                "cost_usd": 0.010812
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 28,
+                "cost_usd": 0.000128
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.011033
+          }
+        },
+        {
+          "id": "q88",
+          "seconds": 7.83,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2247,
+                "output_tokens": 374,
+                "cost_usd": 0.016468
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 29,
+                "cost_usd": 0.000129
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.01669
+          }
+        },
+        {
+          "id": "q89",
+          "seconds": 6.05,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2248,
+                "output_tokens": 253,
+                "cost_usd": 0.014052
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 35,
+                "cost_usd": 0.00014
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.014287
+          }
+        },
+        {
+          "id": "q90",
+          "seconds": 8.02,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2251,
+                "output_tokens": 441,
+                "cost_usd": 0.017824
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 16,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 212,
+                "output_tokens": 43,
+                "cost_usd": 0.000154
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.018074
+          }
+        },
+        {
+          "id": "q91",
+          "seconds": 4.65,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2241,
+                "output_tokens": 220,
+                "cost_usd": 0.013364
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 28,
+                "cost_usd": 0.000129
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.013588
+          }
+        },
+        {
+          "id": "q92",
+          "seconds": 6.02,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2128,
+                "output_tokens": 277,
+                "cost_usd": 0.014052
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 30,
+                "cost_usd": 0.000131
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.014276
+          }
+        },
+        {
+          "id": "q93",
+          "seconds": 6.16,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2245,
+                "output_tokens": 281,
+                "cost_usd": 0.0146
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 32,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.014828
+          }
+        },
+        {
+          "id": "q94",
+          "seconds": 6.02,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2234,
+                "output_tokens": 243,
+                "cost_usd": 0.013796
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 27,
+                "cost_usd": 0.000126
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.014015
+          }
+        },
+        {
+          "id": "q95",
+          "seconds": 7.25,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2251,
+                "output_tokens": 410,
+                "cost_usd": 0.017204
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 32,
+                "cost_usd": 0.000135
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.017434
+          }
+        },
+        {
+          "id": "q96",
+          "seconds": 5.13,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2236,
+                "output_tokens": 177,
+                "cost_usd": 0.012484
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 10,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 28,
+                "cost_usd": 0.000127
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.012704
+          }
+        },
+        {
+          "id": "q97",
+          "seconds": 6.17,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2209,
+                "output_tokens": 229,
+                "cost_usd": 0.013416
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 33,
+                "cost_usd": 0.000136
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013645
+          }
+        },
+        {
+          "id": "q98",
+          "seconds": 6.43,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2219,
+                "output_tokens": 176,
+                "cost_usd": 0.012396
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 12,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 34,
+                "cost_usd": 0.000138
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.012628
+          }
+        },
+        {
+          "id": "g01",
+          "seconds": 7.06,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2243,
+                "output_tokens": 500,
+                "cost_usd": 0.018972
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 6,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 202,
+                "output_tokens": 18,
+                "cost_usd": 0.00011
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 201,
+                "output_tokens": 6,
+                "cost_usd": 9e-05
+              }
+            },
+            "total_cost_usd": 0.019173
+          }
+        },
+        {
+          "id": "g02",
+          "seconds": 8.39,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2036,
+                "output_tokens": 594,
+                "cost_usd": 0.020024
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 9,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 205,
+                "output_tokens": 26,
+                "cost_usd": 0.000124
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.02024
+          }
+        },
+        {
+          "id": "g03",
+          "seconds": 3.71,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2022,
+                "output_tokens": 74,
+                "cost_usd": 0.009568
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 13,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 36,
+                "cost_usd": 0.000141
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.009803
+          }
+        },
+        {
+          "id": "g04",
+          "seconds": 6.7,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2272,
+                "output_tokens": 290,
+                "cost_usd": 0.014888
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 20,
+                "output_tokens": 0,
+                "cost_usd": 3e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 216,
+                "output_tokens": 46,
+                "cost_usd": 0.00016
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 215,
+                "output_tokens": 6,
+                "cost_usd": 9.6e-05
+              }
+            },
+            "total_cost_usd": 0.015147
+          }
+        },
+        {
+          "id": "b01",
+          "seconds": 4.42,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2188,
+                "output_tokens": 106,
+                "cost_usd": 0.010872
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 34,
+                "cost_usd": 0.000138
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.011105
+          }
+        },
+        {
+          "id": "b02",
+          "seconds": 4.51,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2192,
+                "output_tokens": 101,
+                "cost_usd": 0.010788
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 214,
+                "output_tokens": 33,
+                "cost_usd": 0.000138
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 213,
+                "output_tokens": 6,
+                "cost_usd": 9.5e-05
+              }
+            },
+            "total_cost_usd": 0.011023
+          }
+        },
+        {
+          "id": "b03",
+          "seconds": 4.38,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2189,
+                "output_tokens": 124,
+                "cost_usd": 0.011236
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 15,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 211,
+                "output_tokens": 36,
+                "cost_usd": 0.000142
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 210,
+                "output_tokens": 6,
+                "cost_usd": 9.4e-05
+              }
+            },
+            "total_cost_usd": 0.011474
+          }
+        },
+        {
+          "id": "b04",
+          "seconds": 4.84,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2258,
+                "output_tokens": 263,
+                "cost_usd": 0.014292
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 8,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 204,
+                "output_tokens": 33,
+                "cost_usd": 0.000134
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 203,
+                "output_tokens": 6,
+                "cost_usd": 9.1e-05
+              }
+            },
+            "total_cost_usd": 0.014518
+          }
+        },
+        {
+          "id": "b05",
+          "seconds": 4.72,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2335,
+                "output_tokens": 292,
+                "cost_usd": 0.01518
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 11,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 39,
+                "cost_usd": 0.000145
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.015418
+          }
+        },
+        {
+          "id": "b06",
+          "seconds": 5.56,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2262,
+                "output_tokens": 214,
+                "cost_usd": 0.013328
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 8,
+                "output_tokens": 0,
+                "cost_usd": 1e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 207,
+                "output_tokens": 31,
+                "cost_usd": 0.000132
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 206,
+                "output_tokens": 6,
+                "cost_usd": 9.2e-05
+              }
+            },
+            "total_cost_usd": 0.013553
+          }
+        },
+        {
+          "id": "b07",
+          "seconds": 4.27,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2231,
+                "output_tokens": 192,
+                "cost_usd": 0.012764
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 30,
+                "cost_usd": 0.000132
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.012991
+          }
+        },
+        {
+          "id": "b08",
+          "seconds": 7.5,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2231,
+                "output_tokens": 376,
+                "cost_usd": 0.016444
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 14,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 209,
+                "output_tokens": 31,
+                "cost_usd": 0.000133
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 208,
+                "output_tokens": 6,
+                "cost_usd": 9.3e-05
+              }
+            },
+            "total_cost_usd": 0.016672
+          }
+        },
+        {
+          "id": "b09",
+          "seconds": 6.69,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2175,
+                "output_tokens": 396,
+                "cost_usd": 0.01662
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 19,
+                "output_tokens": 0,
+                "cost_usd": 2e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 214,
+                "output_tokens": 34,
+                "cost_usd": 0.00014
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 213,
+                "output_tokens": 6,
+                "cost_usd": 9.5e-05
+              }
+            },
+            "total_cost_usd": 0.016857
+          }
+        },
+        {
+          "id": "b10",
+          "seconds": 3.98,
+          "usage": {
+            "steps": {
+              "answer": {
+                "model": "gpt-5.6",
+                "calls": 1,
+                "input_tokens": 2258,
+                "output_tokens": 91,
+                "cost_usd": 0.010852
+              },
+              "embedding": {
+                "model": "text-embedding-3-large",
+                "calls": 1,
+                "input_tokens": 23,
+                "output_tokens": 0,
+                "cost_usd": 3e-06
+              },
+              "expansion": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 218,
+                "output_tokens": 41,
+                "cost_usd": 0.000153
+              },
+              "injection_check": {
+                "model": "gpt-4.1-mini",
+                "calls": 1,
+                "input_tokens": 217,
+                "output_tokens": 6,
+                "cost_usd": 9.6e-05
+              }
+            },
+            "total_cost_usd": 0.011104
+          }
+        }
+      ],
+      "seconds": {
+        "n": 106,
+        "p50": 5.295,
+        "p95": 8.603
+      },
+      "mean_tokens": {
+        "expansion": {
+          "input": 207.8,
+          "output": 34.6
+        },
+        "injection_check": {
+          "input": 206.8,
+          "output": 6.0
+        },
+        "embedding": {
+          "input": 11.9,
+          "output": 0.0
+        },
+        "answer": {
+          "input": 2209.8,
+          "output": 232.8
+        },
+        "total": {
+          "input": 2636.3,
+          "output": 273.4
+        }
+      }
+    }
+  },
+  "logged_timings": {
+    "source": "eval_results/final_dev.log (final dev run, live setup)",
+    "steps": {
+      "expansion": {
+        "n": 116,
+        "p50": 1.024,
+        "p95": 1.431
+      },
+      "embedding": {
+        "n": 116,
+        "p50": 0.173,
+        "p95": 0.346
+      },
+      "first-stage search": {
+        "n": 116,
+        "p50": 0.002,
+        "p95": 0.003
+      },
+      "reranker": {
+        "n": 116,
+        "p50": 1.327,
+        "p95": 1.455
+      },
+      "answer": {
+        "n": 114,
+        "p50": 3.579,
+        "p95": 6.798
+      }
+    }
+  },
+  "corpus_tokens": {
+    "chunks": 663,
+    "tokens": 102956,
+    "encoding": "o200k_base",
+    "how": "tiktoken encoding_for_model('gpt-5.6')",
+    "model": "gpt-5.6",
+    "text": "chunk text as the answer model sees it (without descriptions)"
+  }
+}
