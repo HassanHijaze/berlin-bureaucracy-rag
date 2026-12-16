@@ -123,9 +123,12 @@ berlin_rag/       settings, CLI, evaluation harness, guardrails, OpenAI client
 data/
 ├── corpus/       statutes, VAB guidance and Berlin pages
 ├── cache/        chunk descriptions and the embedding cache
-└── eval/         question sets, experiment runner, evaluation and chart scripts
+└── eval/         question sets, evidence labels, adversarial set, prompt scores
 docs/             experiments, evaluation, guardrails, charts
+eval/             evaluation and chart scripts
+└── experiments/  retrieval experiment runner (stages, grid, metrics)
 eval_results/     saved answers, verdict counts and experiment results
+scripts/          load test and memory measurement
 tests/            unit tests (offline) and integration tests (marked live)
 ```
 

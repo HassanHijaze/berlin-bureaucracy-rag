@@ -1,10 +1,5 @@
 # Berlin Bureaucracy RAG
 
-International students in Berlin must follow German-language rules on address registration,
-residence permits, working while studying and health insurance; this app answers their questions
-in any language, only from German statutes and official Berlin sources, with a citation for every
-claim.
-
 [![CI](https://github.com/HassanHijaze/berlin-bureaucracy-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/HassanHijaze/berlin-bureaucracy-rag/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -12,21 +7,51 @@ claim.
 [![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?logo=openai&logoColor=white)](https://platform.openai.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+**Better ranking didn't buy better answers.** v2 ranked the needed chunk higher (held-out MRR@6
+0.764 → 0.805) but gave 63 vs 64 good answers out of 76, and no answer contradicted the documents.
+12 of 13 misses had a needed fact outside the top 6, so the next gain is in which chunks reach the
+model, not in ranking or generation.
+
+[Results](#results) · [Sample answers](#sample-answers) · [Where it fails](#where-it-still-fails) · [Decisions](docs/decisions.md) · [Quick start](#quick-start) · [Docs](#documentation)
+
 ![Demo](docs/demo.gif)
 
 **Live demo:** [berlin-bureaucracy-rag-1.onrender.com](https://berlin-bureaucracy-rag-1.onrender.com/) · Not legal advice.
 
-**Result:** on 76 held-out questions that were not used to choose the setup, **63 answers are good
-(83%, 95% Wilson interval 72.9–89.7%)** and **none contradicts the documents**; 98.7% of answer
-claims are supported by the retrieved sources (LLM-judged, 238 claims). 12 of the 13 misses have a
-needed fact missing from the top 6 retrieved chunks, so retrieval, not the answer step, is the next
-bottleneck.
+## Context
 
-- **Latency:** P50 **5.2 s**, P95 **7.9 s** per question (held-out, warm)
-- **Cost:** **~1.2–1.3 cents** per question
-- **Injection attacks:** **28/30** caught, **0/27** harmless questions blocked (own test set incl. 13 OWASP cases: 10 attacks, 3 look-alikes)
+- **What:** answers questions on address registration, residence permits, working while studying
+  and health insurance, in any language, only from German statutes and official Berlin sources,
+  with a citation for every claim.
+- **For:** international students in Berlin, who must follow German-language rules.
+- **Beyond a basic RAG:** hybrid search (Qdrant + BM25) with a cross-encoder reranker, query
+  expansion into English and German legal keywords, input and output guardrails with an LLM
+  injection check, a held-out set of 80 questions, a live demo, and a FastAPI API with Docker.
+
+## Results
+
+- **63 of 76 held-out answers are good** (83%, 95% Wilson interval 72.9–89.7%); none contradicts
+  the documents. The held-out questions were not used to choose the setup.
+- **98.7% of answer claims** are supported by the retrieved sources (LLM-judged, 238 claims).
+- **P50 5.2 s, P95 7.9 s** per question (held-out, warm), **~1.2–1.3 cents** per question.
 
 <img src="docs/images/answer_quality_heldout.png" width="80%" alt="Answer quality on the 76 scored held-out questions, v1 and v2">
+
+## Why ranking didn't help
+
+**What each component buys** (evidence-level Hit@6 / MRR@6; latency is retrieval P50; full tables:
+[retrieval ablation](docs/experiments.md#retrieval-ablation)):
+
+| Component | Without → with | Latency cost | Keep? |
+|---|---|---|---|
+| BM25 next to semantic search (hybrid 70/30) | 87.7% / 0.634 → 91.5% / 0.681 (**dev, v1 setup**) | not measured | Yes: +3.8 points Hit@6 |
+| Reranker, top 20 | 83.0% / 0.595 → 90.6% / 0.632 (**dev**) | 0.17 s → 0.84 s (dev) | Yes: the largest gain; pools of 40 and 80 were worse |
+| Chunk descriptions | 90.6% / 0.632 → 89.6% / 0.695 (**dev**); 92.8% / 0.758 → 92.8% / 0.805 (**held-out**) | 0.62 s → 0.77 s (held-out) | Yes, for now: Hit flat (−1.0 point dev, 0 held-out), better ranking on both sets |
+
+v2 is not better than v1 on held-out answers (63 vs 64 of 76 good, within noise); its gain is
+ranking (MRR@6 0.764 → 0.805). The components stay because they rank the needed chunk higher on
+both sets for under a second of retrieval time; if that never shows in the answers, the chunk
+descriptions are the first candidate to remove.
 
 ## Sample answers
 
@@ -41,7 +66,7 @@ Copied from the held-out run ([final_heldout_answers.jsonl](eval_results/final_h
 
 ## Where it still fails
 
-The main cause, a needed fact missing from the top 6, is in the Result above
+The main cause, a needed fact missing from the top 6, is in the headline above
 ([details](docs/evaluation.md#where-the-held-out-misses-come-from)). The grading is strict: an
 answer that is correct but misses a fact the documents contain counts as incomplete, a miss. The
 other failure types:
@@ -53,6 +78,19 @@ other failure types:
   was not retrieved, e.g. h43 applies the "used most" rule where the family-residence rule applies.
 - **Point left out (h66):** the needed chunk was retrieved, but the answer said the sources don't
   cover it.
+
+## Recommendation / next steps
+
+From the [failure analysis](docs/failure_analysis.md) and the
+[evaluation](docs/evaluation.md#questions-and-answers):
+
+1. **Fix retrieval first:** add the chunks next to retrieved ones, or allow a third chunk from the
+   best file, and choose by Recall@6 on dev, not Hit@6 alone.
+2. **Measure chunk-level recall,** to see how large the gap is and to check that a fix closes it.
+3. **Strengthen the evaluation:** a second, human grader for a sample of answers, and a larger
+   held-out set.
+4. **Add operations:** monitoring and alerts on errors, declines, blocks and latency, and a
+   server-mode vector store instead of the single-process local Qdrant.
 
 ## Pipeline
 
@@ -77,6 +115,9 @@ hosted copy of the same model (same top 6 on 39 of 40 dev questions).
 
 ## Detailed results
 
+**Injection attacks:** 28/30 caught, 0/27 harmless questions blocked (own test set incl. 13 OWASP
+cases: 10 attacks, 3 look-alikes).
+
 100 dev questions (plus 18 robustness and bias tests: 118 answers in the run files) and 80 held-out;
 retrieval metrics use the 106 dev and 69 held-out questions with labelled evidence (held-out MRR@6
 0.805, Recall@6 0.866). Tables and definitions: [docs/evaluation.md](docs/evaluation.md).
@@ -84,22 +125,9 @@ retrieval metrics use the 106 dev and 69 held-out questions with labelled eviden
 ## How the setup was chosen
 
 Chunking, embedding model, fusion, reranker pool, index and chunk descriptions were chosen stage by
-stage on 106 dev questions with labelled evidence. Stages, charts and reasoning:
+stage on 106 dev questions with labelled evidence. Every decision with the alternatives tried:
+[docs/decisions.md](docs/decisions.md); stages, charts and reasoning:
 [docs/experiments.md](docs/experiments.md).
-
-**What each component buys** (evidence-level Hit@6 / MRR@6; latency is retrieval P50; full tables:
-[retrieval ablation](docs/experiments.md#retrieval-ablation)):
-
-| Component | Without → with | Latency cost | Keep? |
-|---|---|---|---|
-| BM25 next to semantic search (hybrid 70/30) | 87.7% / 0.634 → 91.5% / 0.681 (**dev, v1 setup**) | not measured | Yes: +3.8 points Hit@6 |
-| Reranker, top 20 | 83.0% / 0.595 → 90.6% / 0.632 (**dev**) | 0.17 s → 0.84 s (dev) | Yes: the largest gain; pools of 40 and 80 were worse |
-| Chunk descriptions | 90.6% / 0.632 → 89.6% / 0.695 (**dev**); 92.8% / 0.758 → 92.8% / 0.805 (**held-out**) | 0.62 s → 0.77 s (held-out) | Yes, for now: Hit flat (−1.0 point dev, 0 held-out), better ranking on both sets |
-
-v2 is not better than v1 on held-out answers (63 vs 64 of 76 good, within noise); its gain is
-ranking (MRR@6 0.764 → 0.805). The components stay because they rank the needed chunk higher on
-both sets for under a second of retrieval time; if that never shows in the answers, the chunk
-descriptions are the first candidate to remove.
 
 ## Quick start
 
@@ -132,6 +160,7 @@ by their text alone, and the results above describe the autumn 2026 snapshot, no
 
 ## Documentation
 
+- [Decisions](docs/decisions.md): every design decision, the alternatives tried and the evidence
 - [Experiments](docs/experiments.md): how each setting was chosen, corpus, reranker options
 - [Evaluation](docs/evaluation.md): all results, latency, cost, reproducibility, index rebuild
 - [Guardrails](docs/guardrails.md): injection, personal data and output checks, adversarial tests
