@@ -28,6 +28,8 @@ these settings). Verdict counts: [answer_quality.json](../eval_results/answer_qu
 
 Held-out counts: 80 questions; 76 scored (without h04, used for tuning, and the misuse tests h49,
 h79 and h80, all reported separately); 69 in scope with evidence labels for the retrieval metrics.
+heldout_summary.json reports 0.811 because it scores the top 6 saved with the answer run; Hit@6 is
+the same (64/69), and query expansion varies slightly between runs.
 
 On dev, v2 answers better than v1 (94 vs 91 of 100, both graded with the same rule). On held-out
 they are level: v1 64/76, v2 63/76, a difference of one answer, well inside both intervals. The

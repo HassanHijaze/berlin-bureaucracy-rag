@@ -46,6 +46,7 @@ Main entry points of [experiments/stages.py](experiments/stages.py):
 | [run_v1_heldout.py](run_v1_heldout.py) | Answer run with the old v1 setup on held-out questions, for comparison. **Archived: kept for history** (its output is `archive/heldout_answers.jsonl`) | `data/eval/heldout.json`, v1 vector cache | the given log and JSONL | Yes: gpt-5.6, gpt-4.1-mini, embeddings | ~1.1 cents per question |
 | [heldout_report.py](heldout_report.py) | All held-out metrics for v1 and v2 with Wilson intervals: good, answered without errors, decision accuracy, Hit@6, MRR@6, Recall@6, groundedness, relevance | `final_heldout_answers.jsonl`, `archive/heldout_answers.jsonl`, `final_verdicts.json`, `recall_heldout.json`, `groundedness_heldout.json`, `answer_relevance_heldout.json`, evidence labels | `eval_results/heldout_summary.json` | No | free |
 | [latency.py](latency.py) | P50, P95 and mean seconds per question (warm and cold), per-stage timings from logs | the answer runs given as arguments | the given OUT_JSON (`eval_results/latency.json`) | No | free |
+| [component_cost.py](component_cost.py) | Per component on the 106 dev questions (verdicts) and the held-out questions (confirmation): Hit@6, MRR@6 and retrieval latency of eight variants (semantic only, BM25 only, hybrid, + reranker, + descriptions, without query expansion, semantic only + reranker, and that with descriptions), and the per-question top 20 of each with the chunks holding each labelled fact; `--fixes` (free, saved rankings only) lists the dev facts the reranker moves into the top 6; with `--answers --set dev|heldout`, cents per step (expansion, injection check, embedding, answer) from one answer run; `--timings` (free, saved files only) adds step timings from `final_dev.log`, the full-answer P50/P95 and mean tokens of each answer run, and the tokens of the full corpus (tiktoken); `--dry-run` prints the expected cost | `data/eval/` dev question files, `evidence_labels.json`, `heldout.json`, `evidence_labels_heldout.json`, `heldout_expansions.json`, experiment caches, `final_heldout.log` (dry run), `heldout_summary.json` | `eval_results/component_cost.json`, `eval_results/component_rankings.json` (retrieval part) | Retrieval part: no (cache only, local reranker for new pairs; `--yes` embeds missing query vectors, well under a cent). `--answers --yes`: gpt-5.6, gpt-4.1-mini, embeddings | retrieval free; answer run ~$1.30 dev, ~$0.93 held-out (dry-run estimate from `final_heldout.log`) |
 
 The verdicts (`final_verdicts.json`), groundedness, relevance and Recall@6 judgements were made
 by an LLM and stored as files; no script in this folder produces them.
@@ -63,7 +64,7 @@ by an LLM and stored as files; no script in this folder produces them.
 
 | Script | What it measures | Reads | Writes | Calls an API? | Approx. cost |
 |---|---|---|---|---|---|
-| [make_charts.py](make_charts.py) | The README and docs charts | `eval_results/experiments/stage1.json`, `stage2.json`, `stage3.json`, `validate.json`, `offtopic_scores_v2.json`, `answer_quality.json`, `heldout_summary.json` | `docs/images/*.png` | No | free |
+| [make_charts.py](make_charts.py) | The README and docs charts | `eval_results/experiments/stage1.json`, `stage2.json`, `stage3.json`, `stage1_describe.json`, `validate.json`, `v1_ablation.json`, `component_cost.json` (if present), `offtopic_scores_v2.json`, `answer_quality.json`, `heldout_summary.json` | `docs/images/*.png` | No | free |
 | [build_per_question.py](build_per_question.py) | One row per question with its verdict and a reason for each miss | `final_verdicts.json`, `data/eval/` question files | `docs/results_per_question.md` | No | free |
 
 ### Load test
@@ -76,7 +77,7 @@ by an LLM and stored as files; no script in this folder produces them.
 
 | README number | Produced by | Result file |
 |---|---|---|
-| 76 scored held-out, 63 good (83%, 72.9–89.7%); v1 64/76; 7 incomplete, 3 risky | `heldout_report.py` (from the LLM-judged verdicts) | `eval_results/heldout_summary.json` |
+| 76 scored held-out, 63 good (83%, 72.9–89.7%); 7 incomplete, 3 risky | `heldout_report.py` (from the LLM-judged verdicts) | `eval_results/heldout_summary.json` |
 | No answer contradicts the documents | LLM-judged verdicts (no script) | `eval_results/final_verdicts.json` |
 | 98.7% of claims supported, 238 claims | LLM-judged claims (no script), summarised by `heldout_report.py` | `eval_results/groundedness_heldout.json` |
 | 12 of 13 misses lack a needed fact in the top 6 | LLM-judged fact check (no script) | `eval_results/recall_heldout.json`, `final_verdicts.json` |
@@ -86,13 +87,12 @@ by an LLM and stored as files; no script in this folder produces them.
 | Sample answers (h18, h37, h79, h56) | `run_v2_all.py --set heldout` | `eval_results/final_heldout_answers.jsonl` |
 | 663 chunks from 68 documents | `python -m berlin_rag.cli rebuild-index` | `data/cache/manifest.json` |
 | Same top 6 on 39 of 40 dev questions (Pinecone vs local) | `reranker_parity.py` | `eval_results/reranker_parity.json` |
-| Held-out Hit@6 92.8%, MRR@6 0.805 (v2), 0.758 (no descriptions), 0.764 (v1); retrieval latency 0.62 → 0.77 s | `experiments/validate.py` (`--stage validate`) | `eval_results/experiments/validate.json` |
+| Held-out MRR@6 0.805 | `experiments/validate.py` (`--stage validate`) | `eval_results/experiments/validate.json` |
 | Held-out Recall@6 0.866 | LLM-judged fact check (no script), summarised by `heldout_report.py` | `eval_results/recall_heldout.json` |
-| Dev 83.0% / 0.595 → 90.6% / 0.632 (reranker); retrieval latency 0.17 → 0.84 s | `experiments/stages.py` stage 3 | `eval_results/experiments/stage3.json` |
-| Dev 89.6% / 0.695 (descriptions) | `experiments/stages.py` stage 1 describe | `eval_results/experiments/stage1_describe.json` |
-| v1 dev 87.7% / 0.634 → 91.5% / 0.681 (BM25 next to semantic) | `experiments/v1_ablation.py` | `eval_results/experiments/v1_ablation.json` |
+| "What each component buys": dev and held-out MRR@6 per component, added latency, BM25 verdict (dev MRR@6 0.695 with vs 0.705 without BM25), Hit@6 83.0% → 90.6%; full-answer P50 5.3 s; expansion call 1.02 s and reranker step 1.33 s (0.69 s in the cached replay); tokens per question 2,636 / 273 (answer model 2,210 / 233); corpus 102,956 tokens; MRR points per +10% latency 1.47 (reranker) and 0.62 (expansion); cost split 1.37 cents (answer 1.3494, expansion 0.0139, injection check 0.0092, embedding 0.0002) | `component_cost.py` (retrieval part, `--answers`, `--timings`) | `eval_results/component_cost.json` |
+| "What the reranker fixes": q02, `bmg_de_17.txt#0` rank 9 → 1 | `component_cost.py --fixes` | `eval_results/component_rankings.json` |
 | 3.77 req/s at 20 users, P95 5.35 s, 0 errors | `scripts/load_test.py` | `eval_results/load_test.json` |
-| Answer-quality chart | `make_charts.py` | `docs/images/answer_quality_heldout.png` |
+| Answer-quality chart (live setup), component chart and context-growth chart | `make_charts.py` | `docs/images/answer_quality_heldout.png`, `docs/images/component_buys.png`, `docs/images/context_growth.png` |
 | 100 dev, 18 golden, 80 held-out; 106 and 69 with evidence labels | question and label files (no script) | `data/eval/*.json` |
 | 200 questions per day, 20 per IP | settings (`DAILY_REQUEST_LIMIT`, `PER_IP_DAILY_LIMIT`) | `berlin_rag/config.py` |
 | About $0.02 to re-embed every chunk | the `rebuild-index --reembed` estimate | [docs/evaluation.md, Rebuilding the index](../docs/evaluation.md#rebuilding-the-index) |
@@ -109,6 +109,9 @@ python eval/latency.py eval_results/latency.json eval_results/final_dev_answers.
 python -m eval.experiments.v1_ablation         # eval_results/experiments/v1_ablation.json
 python eval/guardrails_eval.py --split test    # regex layer only (no --llm-check)
 python eval/run_v2_all.py --set dev --dry-run log.txt out.jsonl out.txt   # expected cost only, writes nothing
+python eval/component_cost.py                  # dev and held-out retrieval per variant, from the caches (stops on a cache miss)
+python eval/component_cost.py --answers --dry-run   # expected cost of the answer run, writes nothing
+python eval/component_cost.py --fixes          # what the reranker fixes, from the saved rankings
 python -m eval.experiments.run --stage smoke   # live index and cached vectors, no API
 python scripts/load_test.py                    # stubbed OpenAI and Pinecone; stop the app first
 ```

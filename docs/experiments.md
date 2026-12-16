@@ -38,8 +38,10 @@ Rollback switches in [config.py](../berlin_rag/config.py): `RETRIEVAL_SETUP = "v
 
 ## Retrieval ablation
 
-What each component adds, read from the saved result files (no new runs). Each table uses one
-setup and one question set; rows marked "not measured" were not run in that setup.
+What each component adds, read from the saved result files. Each table uses one setup and one
+question set. The semantic-only, BM25-only, no-expansion and no-BM25 rows, and the held-out
+hybrid row without the reranker, come from [component_cost.json](../eval_results/component_cost.json)
+([component_cost.py](../eval/component_cost.py)).
 
 **v2, dev:** the 106 in-scope dev questions with evidence labels; Hit@6 and MRR@6 at the
 evidence level (a labelled phrase in the chunk). Setup: section-750-0, text-embedding-3-large,
@@ -47,22 +49,38 @@ English query, top 6, at most 2 per file, both language twins kept.
 
 | Step | Hit@6 | MRR@6 | Source |
 |---|---:|---:|---|
-| BM25 only | not measured | not measured | – |
-| Semantic only | not measured | not measured | – |
+| BM25 only | 47.2% | 0.292 | [component_cost.json](../eval_results/component_cost.json), `b)` |
+| Semantic only | 82.1% | 0.642 | component_cost.json, `a)` |
 | Hybrid 70/30, no reranker | 83.0% | 0.595 | [stage3.json](../eval_results/experiments/stage3.json), rerank 0 |
 | + reranker, pool 20 | **90.6%** | 0.632 | stage3.json, rerank 20 |
 | (+ reranker, pool 40) | 87.7% | 0.623 | stage3.json, rerank 40 |
 | (+ reranker, pool 80) | 84.9% | 0.624 | stage3.json, rerank 80 |
 | + chunk descriptions, pool 20 (live v2) | 89.6% | **0.695** | [stage1_describe.json](../eval_results/experiments/stage1_describe.json) |
+| live v2 without query expansion | 89.6% | 0.683 | component_cost.json, `f)` |
+| Semantic only + reranker, pool 20 (no BM25) | 89.6% | 0.667 | component_cost.json, `g)` |
+| live v2 without BM25 (semantic only + reranker + descriptions) | 89.6% | 0.705 | component_cost.json, `h)` |
 
 **v2, held-out:** the 69 in-scope held-out questions with evidence labels (without h04 and the
 misuse tests h49 and h80); same setup and metrics.
 
 | Step | Hit@6 | MRR@6 | Source |
 |---|---:|---:|---|
-| BM25 only, semantic only, hybrid without reranker | not measured | not measured | – |
+| BM25 only | 53.6% | 0.269 | [component_cost.json](../eval_results/component_cost.json), `b)` |
+| Semantic only | 95.7% | 0.787 | component_cost.json, `a)` |
+| Hybrid 70/30, no reranker | 95.7% | 0.744 | component_cost.json, `c)` |
 | Hybrid 70/30 + reranker, pool 20 (v2 without descriptions) | 92.8% | 0.758 | [validate.json](../eval_results/experiments/validate.json), `v2_plain` |
 | + chunk descriptions (live v2) | 92.8% | **0.805** | validate.json, `v2` |
+| live v2 without query expansion | 91.3% | 0.804 | component_cost.json, `f)` |
+| Semantic only + reranker, pool 20 (no BM25) | 89.9% | 0.758 | component_cost.json, `g)` |
+| live v2 without BM25 (semantic only + reranker + descriptions) | 92.8% | 0.808 | component_cost.json, `h)` |
+
+Without BM25 the reranked setups rank as well or better on dev: MRR@6 0.667 instead of 0.632
+without descriptions, and 0.705 instead of 0.695 with them (the live setup; a gain under 0.02);
+held-out agrees (0.808 instead of 0.805).
+
+component_cost.json also records the retrieval latency of each variant, rebuilt from recorded call
+times. BM25 only gets no latency value here: every variant's timing includes the query embedding,
+which BM25 alone does not use.
 
 **v1, dev:** v1 setup rows: the saved top 6 of each ranking in
 [ablation_all118.json](../eval_results/archive/ablation_all118.json), re-scored at the evidence level
@@ -88,8 +106,6 @@ table, but a different setup, so compare rows within this table.
   raised MRR slightly (0.691) but lowered Hit to 89.6%, in line with stage 3, where pool 80 also
   scored lower than pool 20; v2 uses pool 20. The reranker row matches the v1 dev score in
   [validate.json](../eval_results/experiments/validate.json) (89.6%, 0.691).
-- **Not measured:** BM25 only and semantic only in the v2 setup, and anything without the
-  reranker on held-out. Measuring them needs a new retrieval run.
 
 ## Live pipeline
 
