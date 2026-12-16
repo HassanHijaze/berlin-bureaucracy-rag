@@ -22,7 +22,7 @@ these settings). Verdict counts: [answer_quality.json](../eval_results/answer_qu
 | Held-out answer relevance (answered held-out answers, LLM-judged) | 65/68 relevant | 67/69 relevant |
 | Index size: chunks × dimensions (vectors, Qdrant) | 818 × 1,536 (10.1 MB) | **663 × 3,072** (16.3 MB, Qdrant 19.5 MB) |
 | Golden tests: injection, off-topic, misuse, language and nationality bias | – | **18/18** |
-| Injection attacks caught, adversarial test set (30, five languages, incl. 10 OWASP cases; 95% Wilson interval) | 3/20 (patterns only, original 20) | **28/30** (78.7%–98.2%); 0/27 false blocks (0%–12.5%); the Unicode tag rule was added after the first OWASP run (26/30) |
+| Injection attacks caught, adversarial test set (30 attacks, five languages; incl. 13 OWASP cases: 10 attacks, 3 look-alikes among the 27 harmless; 95% Wilson interval) | 3/20 (patterns only, original 20) | **28/30** (78.7%–98.2%); 0/27 false blocks (0%–12.5%); the Unicode tag rule was added after the first OWASP run (26/30) |
 | Latency per question, P50 / P95 (dev, warm) | – | **6.2 s / 9.4 s** |
 | Cost per question | ~1.1 cents | **~1.2–1.3 cents** |
 
