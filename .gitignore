@@ -20,3 +20,4 @@ eval_results/experiments/indexes/
 data/qdrant/
 
 .claude/
+.claude/
