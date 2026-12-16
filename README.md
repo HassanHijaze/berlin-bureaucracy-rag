@@ -37,6 +37,22 @@ model, not in ranking or generation.
 
 <img src="docs/images/answer_quality_heldout.png" width="80%" alt="Answer quality on the 76 scored held-out questions, v1 and v2">
 
+## Why ranking didn't help
+
+**What each component buys** (evidence-level Hit@6 / MRR@6; latency is retrieval P50; full tables:
+[retrieval ablation](docs/experiments.md#retrieval-ablation)):
+
+| Component | Without → with | Latency cost | Keep? |
+|---|---|---|---|
+| BM25 next to semantic search (hybrid 70/30) | 87.7% / 0.634 → 91.5% / 0.681 (**dev, v1 setup**) | not measured | Yes: +3.8 points Hit@6 |
+| Reranker, top 20 | 83.0% / 0.595 → 90.6% / 0.632 (**dev**) | 0.17 s → 0.84 s (dev) | Yes: the largest gain; pools of 40 and 80 were worse |
+| Chunk descriptions | 90.6% / 0.632 → 89.6% / 0.695 (**dev**); 92.8% / 0.758 → 92.8% / 0.805 (**held-out**) | 0.62 s → 0.77 s (held-out) | Yes, for now: Hit flat (−1.0 point dev, 0 held-out), better ranking on both sets |
+
+v2 is not better than v1 on held-out answers (63 vs 64 of 76 good, within noise); its gain is
+ranking (MRR@6 0.764 → 0.805). The components stay because they rank the needed chunk higher on
+both sets for under a second of retrieval time; if that never shows in the answers, the chunk
+descriptions are the first candidate to remove.
+
 ## Sample answers
 
 Copied from the held-out run ([final_heldout_answers.jsonl](eval_results/final_heldout_answers.jsonl)); long answers shortened with "…".
@@ -112,20 +128,6 @@ Chunking, embedding model, fusion, reranker pool, index and chunk descriptions w
 stage on 106 dev questions with labelled evidence. Every decision with the alternatives tried:
 [docs/decisions.md](docs/decisions.md); stages, charts and reasoning:
 [docs/experiments.md](docs/experiments.md).
-
-**What each component buys** (evidence-level Hit@6 / MRR@6; latency is retrieval P50; full tables:
-[retrieval ablation](docs/experiments.md#retrieval-ablation)):
-
-| Component | Without → with | Latency cost | Keep? |
-|---|---|---|---|
-| BM25 next to semantic search (hybrid 70/30) | 87.7% / 0.634 → 91.5% / 0.681 (**dev, v1 setup**) | not measured | Yes: +3.8 points Hit@6 |
-| Reranker, top 20 | 83.0% / 0.595 → 90.6% / 0.632 (**dev**) | 0.17 s → 0.84 s (dev) | Yes: the largest gain; pools of 40 and 80 were worse |
-| Chunk descriptions | 90.6% / 0.632 → 89.6% / 0.695 (**dev**); 92.8% / 0.758 → 92.8% / 0.805 (**held-out**) | 0.62 s → 0.77 s (held-out) | Yes, for now: Hit flat (−1.0 point dev, 0 held-out), better ranking on both sets |
-
-v2 is not better than v1 on held-out answers (63 vs 64 of 76 good, within noise); its gain is
-ranking (MRR@6 0.764 → 0.805). The components stay because they rank the needed chunk higher on
-both sets for under a second of retrieval time; if that never shows in the answers, the chunk
-descriptions are the first candidate to remove.
 
 ## Quick start
 
