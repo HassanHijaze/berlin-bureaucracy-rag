@@ -1,7 +1,8 @@
 """Build the README charts from the saved result files (no API calls).
 
 Reads eval_results/experiments/stage1.json, stage2.json, stage3.json,
-validate.json, eval_results/offtopic_scores_v2.json,
+stage1_describe.json, validate.json, v1_ablation.json,
+eval_results/offtopic_scores_v2.json,
 eval_results/answer_quality.json and eval_results/heldout_summary.json, and
 writes PNGs to docs/images/. Every
 number shown comes from those files.
@@ -463,6 +464,137 @@ def heldout_answer_quality() -> None:
     )
 
 
+def component_ablation() -> None:
+    """Hit@6 and MRR@6 per pipeline step, one panel per setup.
+
+    Both panels use the same 106 dev questions with evidence labels, but the
+    v1 and v2 setups differ (chunking, embedding model, pool), so steps are
+    compared within a panel only.
+    """
+    v1 = json.loads((EXPERIMENTS / "v1_ablation.json").read_text("utf-8"))
+    stage3 = {
+        r["rerank"]: r
+        for r in rows("stage3")
+        if (r["fusion"], r["top_k"], r["cap"], r["twins"])
+        == (LIVE["fusion"], LIVE["top_k"], LIVE["cap"], LIVE["twins"])
+    }
+    described = rows("stage1_describe")[0]
+    panels = [
+        (
+            "v1 setup (old)",
+            [
+                ("BM25\nonly", v1["bm25"]),
+                ("semantic\nonly", v1["semantic"]),
+                ("+ BM25:\nhybrid 70/30", v1["hybrid"]),
+                ("+ reranker\n(pool 80)", v1["hybrid_rerank"]),
+            ],
+        ),
+        (
+            "v2 setup (live)",
+            [
+                ("hybrid 70/30,\nno reranker", stage3[0]),
+                ("+ reranker\n(pool 20)", stage3[LIVE["rerank"]]),
+                ("+ chunk\ndescriptions", described),
+            ],
+        ),
+    ]
+    figure, axes = plt.subplots(
+        1, 2, figsize=(9, 4.0), sharey=True, gridspec_kw={"width_ratios": [4, 3]}
+    )
+    width = 0.38
+    for axis, (title, steps) in zip(axes, panels, strict=True):
+        positions = range(len(steps))
+        for offset, key, color, name, form in (
+            (-width / 2, "hit", BLUE, "Hit@6", percent),
+            (width / 2, "mrr", ORANGE, "MRR@6", lambda v: f"{v:.3f}"),
+        ):
+            values = [row[key] for _, row in steps]
+            bars = axis.bar(
+                [p + offset for p in positions],
+                values,
+                width - 0.04,
+                color=color,
+                label=name,
+            )
+            label_bars(axis, bars, [form(v) for v in values])
+        axis.set_xticks(list(positions), [label for label, _ in steps])
+        axis.tick_params(axis="x", labelsize=8)
+        axis.set_ylim(0.3, 1.0)
+        axis.set_title(title, fontsize=11)
+        axis.grid(axis="x", visible=False)
+    axes[0].legend(loc="upper left", ncols=2, fontsize=8)
+    figure.suptitle(
+        f"What each retrieval step buys (dev, {stage3[0]['n']} questions "
+        "with evidence labels)",
+        x=0.01,
+        ha="left",
+        fontweight="bold",
+        color=TEXT,
+    )
+    finish(
+        figure,
+        "component_ablation.png",
+        "eval_results/experiments/v1_ablation.json, stage3.json, "
+        "stage1_describe.json",
+        note="Same questions in both panels, different setups: compare steps "
+        "within a panel.",
+    )
+
+
+def quality_vs_latency() -> None:
+    """MRR@6 against retrieval latency for the v2 setups with both measured."""
+    stage3 = {
+        r["rerank"]: r
+        for r in rows("stage3")
+        if (r["fusion"], r["top_k"], r["cap"], r["twins"])
+        == (LIVE["fusion"], LIVE["top_k"], LIVE["cap"], LIVE["twins"])
+    }
+    described = rows("stage1_describe")[0]
+    points = [
+        ("no reranker", stage3[0], (8, -14)),
+        ("reranker, pool 20", stage3[20], (10, -4)),
+        ("reranker, pool 40", stage3[40], (-30, -18)),
+        ("reranker, pool 80", stage3[80], (-60, 10)),
+        ("+ chunk descriptions,\npool 20 (live)", described, (12, -8)),
+    ]
+    figure, axis = plt.subplots(figsize=(8, 4.2))
+    for label, row, offset in points:
+        live = row is described
+        axis.scatter(
+            row["latency_p50"],
+            row["mrr"],
+            s=80 if live else 64,
+            color=BLUE if live else NEUTRAL,
+            edgecolors="white",
+            linewidths=1.5,
+            zorder=3,
+        )
+        axis.annotate(
+            f"{label}\n{row['mrr']:.3f}, {row['latency_p50']:.2f} s",
+            (row["latency_p50"], row["mrr"]),
+            xytext=offset,
+            textcoords="offset points",
+            color=TEXT,
+            fontsize=8,
+        )
+    axis.set_xlim(0, 3.2)
+    axis.set_ylim(0.57, 0.72)
+    axis.set_xlabel("Retrieval latency P50 (s)")
+    axis.set_ylabel("MRR@6 (dev, in scope)")
+    titles(
+        axis,
+        "Ranking quality vs retrieval latency (v2 setup)",
+        "section-750-0, text-embedding-3-large, hybrid 70/30, top 6, cap 2",
+    )
+    finish(
+        figure,
+        "quality_vs_latency.png",
+        "eval_results/experiments/stage3.json, stage1_describe.json",
+        note="The descriptions point comes from a separate run on the same "
+        "106 questions.",
+    )
+
+
 def main() -> None:
     """Build every chart."""
     stage1_chunking()
@@ -472,6 +604,8 @@ def main() -> None:
     offtopic_threshold()
     answer_quality()
     heldout_answer_quality()
+    component_ablation()
+    quality_vs_latency()
 
 
 if __name__ == "__main__":
