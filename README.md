@@ -23,7 +23,7 @@ claims are supported by the retrieved sources (LLM-judged, 238 claims).
 
 **Live demo:** [berlin-bureaucracy-rag-1.onrender.com](https://berlin-bureaucracy-rag-1.onrender.com/) · Not legal advice.
 
-[Context](#context) · [Results](#results) · [What each component buys](#what-each-component-buys) · [Sample answers](#sample-answers) · [Where it fails](#where-it-still-fails) · [Recommendation](#recommendation) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Limitations](#limitations) · [Decisions](docs/decisions.md) · [Docs](#documentation)
+[Context](#context) · [Results](#results) · [What each component buys](#what-each-component-buys) · [Sample answers](#sample-answers) · [Where it fails](#where-it-still-fails) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Limitations](#limitations) · [Decisions](docs/decisions.md) · [Docs](#documentation)
 
 ## Context
 
@@ -87,6 +87,10 @@ check 0.0092 (0.7%) and embedding 0.0002 (under 0.1%). The held-out runs cost ~1
 question; the two come from different question sets. Tokens per question (dev averages): 2,636
 input and 273 output in total, of which the answer model reads 2,210 and writes 233. Per question
 P50 5.2 s, P95 7.9 s (held-out, warm).
+
+<img src="docs/images/token_economy.png" width="80%" alt="Dev Hit@k against mean context tokens per question for the live ranking: k = 3 75.5% at 493 tokens, k = 5 88.7% at 823, k = 6 (live) 90.6% at 986, k = 8 91.5% at 1,286">
+
+Dev Hit@k against context tokens per question for top 3, 5, 6 and 8; k = 6 is live.
 
 ### Do we need retrieval at all?
 

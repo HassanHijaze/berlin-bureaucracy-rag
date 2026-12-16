@@ -26,6 +26,8 @@ HELDOUT = ROOT / "eval_results" / "heldout_summary.json"
 COMPONENTS = ROOT / "eval_results" / "component_cost.json"
 # Variants on the component chart (component_cost.json labels a-h).
 CHART_VARIANTS = "acdef"
+# Top k values on the token-economy chart (stage3.json rows).
+TOKEN_ECONOMY_KS = (3, 5, 6, 8)
 # Documents in the live corpus (docs/experiments.md, Corpus: 68 documents).
 DOCUMENTS = 68
 OUT = ROOT / "docs" / "images"
@@ -711,6 +713,70 @@ def context_growth() -> None:
     )
 
 
+def token_economy() -> None:
+    """Dev Hit@k against context tokens per question for the live ranking.
+
+    One point per top k (3, 5, 6, 8) from the stage 3 rows of the live
+    ranking: fusion w70, reranker pool 20, cap 2 per file, both language
+    twins kept (the live app never drops a twin; validate.py's v2 setup).
+    Context tokens are the mean tokens of the top k chunk texts per question
+    (metrics.context_tokens). Stops if the filter does not give exactly one
+    row per k.
+    """
+    rows = json.loads((EXPERIMENTS / "stage3.json").read_text("utf-8"))["rows"]
+    live = [
+        r
+        for r in rows
+        if r["fusion"] == "w70"
+        and r["rerank"] == 20
+        and r["cap"] == 2
+        and r["twins"] == "keep"
+        and r["top_k"] in TOKEN_ECONOMY_KS
+    ]
+    ks = sorted(r["top_k"] for r in live)
+    if ks != sorted(TOKEN_ECONOMY_KS):
+        raise SystemExit(f"token_economy: expected one row per k, got k = {ks}")
+    live.sort(key=lambda r: r["top_k"])
+    tokens = [r["context_tokens"] for r in live]
+    hits = [100 * r["hit"] for r in live]
+    figure, axis = plt.subplots(figsize=(8, 4.4))
+    axis.plot(tokens, hits, color=BLUE, linewidth=2, zorder=2)
+    for row, x, y in zip(live, tokens, hits, strict=True):
+        current = row["top_k"] == 6
+        axis.scatter(
+            [x],
+            [y],
+            s=96 if current else 64,
+            color=ORANGE if current else BLUE,
+            edgecolors="white",
+            linewidths=1.5,
+            zorder=3,
+        )
+        axis.annotate(
+            f"k = {row['top_k']}{' (live)' if current else ''}\n"
+            f"{y:.1f}%, {x:,.0f} tokens",
+            (x, y),
+            xytext=(-8, 10) if row["top_k"] == 8 else (8, -22),
+            ha="right" if row["top_k"] == 8 else "left",
+            textcoords="offset points",
+            color=TEXT,
+            fontsize=8,
+            fontweight="bold" if current else "normal",
+        )
+    axis.set_xlim(0, max(tokens) * 1.15)
+    axis.set_ylim(min(hits) - 8, 100)
+    axis.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(decimals=0))
+    axis.set_xlabel("Context tokens per question (top k chunk texts, dev mean)")
+    axis.set_ylabel("Dev Hit@k (in scope)")
+    titles(
+        axis,
+        "Token economy",
+        f"Live ranking (hybrid 70/30, reranker top 20, cap 2); "
+        f"{live[0]['n']} dev questions",
+    )
+    finish(figure, "token_economy.png", "eval_results/experiments/stage3.json")
+
+
 def main() -> None:
     """Build every chart."""
     stage1_chunking()
@@ -724,6 +790,7 @@ def main() -> None:
     quality_vs_latency()
     component_buys()
     context_growth()
+    token_economy()
 
 
 if __name__ == "__main__":
