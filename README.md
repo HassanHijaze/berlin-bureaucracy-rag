@@ -6,7 +6,7 @@ Ask a question about address registration, residence permits, working while stud
 insurance in Berlin, in any language, and get an answer that cites the official source it comes
 from. Unofficial project, not legal advice: the law and the responsible office always decide.
 
-**63 of 76 answers were good on questions that were not used to choose the setup.**
+**✅ 63 of 76 new questions answered well (83%) · 🎯 94 of 100 practice questions · 🛡️ 28 of 30 attacks caught**
 
 **[Try the live demo](https://berlin-bureaucracy-rag-1.onrender.com/)**
 
