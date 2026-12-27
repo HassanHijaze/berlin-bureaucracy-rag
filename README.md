@@ -49,6 +49,18 @@ answer myself.
 | Typical response time (median, after warm-up) | 5.2 s |
 | Cost per question | 1.2–1.3 cents |
 
+### What went wrong
+
+- **3 answers could mislead.** The most serious one suggests a residence permit is still valid after
+  3 months abroad. The student left to start a degree in another country, and that ends the permit
+  on departure.
+- **7 answers are incomplete,** and 3 questions were declined although the answer is in the documents.
+
+**A pattern:** in 12 of the 13 misses, the search did not find a needed passage. In 6 of them it found
+the right document but the wrong part, and the limit of 2 passages per document left no room for the
+right one. The planned fix is to also include neighbouring passages, tested on the practice questions
+first.
+
 ### Which search works best?
 
 The setup was chosen on 106 practice questions. The 69 held-out questions only confirm it.
