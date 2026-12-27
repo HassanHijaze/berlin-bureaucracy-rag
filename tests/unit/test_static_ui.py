@@ -126,10 +126,12 @@ def test_limit_errors_show_the_servers_message_escaped(page):
     assert "message = detail ||" in body
     assert "escapeHtml(message)" in body
 
+
 def source_urls(page: str) -> dict[str, str]:
     """The SOURCE_URLS list of the page: corpus filename -> address."""
     block = re.search(r"const SOURCE_URLS = \{\n(.*?)\n\};", page, re.DOTALL).group(1)
-    entries = [re.fullmatch(r'  "([^"]+)": "([^"]+)",', line) for line in block.split("\n")]
+    entry_line = re.compile(r'  "([^"]+)": "([^"]+)",')
+    entries = [entry_line.fullmatch(line) for line in block.split("\n")]
     assert all(entries), "every line must be one file and one address"
     return {entry[1]: entry[2] for entry in entries}
 
