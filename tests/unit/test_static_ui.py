@@ -10,13 +10,15 @@ from pathlib import Path
 
 import pytest
 
-INDEX = Path(__file__).resolve().parents[2] / "berlin_rag" / "static" / "index.html"
+ROOT = Path(__file__).resolve().parents[2]
+INDEX = ROOT / "berlin_rag" / "static" / "index.html"
+CORPUS = ROOT / "data" / "corpus"
 # Every ${...} in the page, with why it is safe.
 SAFE_INTERPOLATIONS = {
     "path",  # from the constant STATUTE_PATHS
     "section",  # from a cited corpus filename (letters, digits, _ . - only)
     "label",  # escapeHtml(source.label)
-    "url",  # built from path and section above
+    "url",  # from the constant SOURCE_URLS, or built from path and section above
     "kind",  # a constant string
     "link",  # built from label and url above
     "items",  # built from the safe parts above
@@ -123,3 +125,29 @@ def test_limit_errors_show_the_servers_message_escaped(page):
     # The server says which daily limit was hit (the demo's or the visitor's).
     assert "message = detail ||" in body
     assert "escapeHtml(message)" in body
+
+def source_urls(page: str) -> dict[str, str]:
+    """The SOURCE_URLS list of the page: corpus filename -> address."""
+    block = re.search(r"const SOURCE_URLS = \{\n(.*?)\n\};", page, re.DOTALL).group(1)
+    entries = [re.fullmatch(r'  "([^"]+)": "([^"]+)",', line) for line in block.split("\n")]
+    assert all(entries), "every line must be one file and one address"
+    return {entry[1]: entry[2] for entry in entries}
+
+
+def test_every_linked_source_file_exists_in_the_corpus(page):
+    corpus_files = {path.name for path in CORPUS.rglob("*") if path.is_file()}
+
+    assert source_urls(page).keys() - corpus_files == set()
+
+
+def test_every_source_address_is_https(page):
+    urls = source_urls(page)
+
+    assert urls
+    assert [url for url in urls.values() if not url.startswith("https://")] == []
+
+
+def test_pages_and_guidance_use_the_source_addresses(page):
+    body = function_body(page, "describeSource")
+
+    assert body.count("url: SOURCE_URLS[source.file] || null") == 2
