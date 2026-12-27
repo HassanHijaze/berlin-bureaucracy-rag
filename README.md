@@ -30,20 +30,35 @@ So this app:
 
 ## Results
 
-Tested on 76 held-out questions, including casual wording, typos, mixed English and German, and
-Arabic:
+The main test is 76 held-out questions, including casual wording, typos, mixed English and German,
+and Arabic:
 
-| | Good answers |
+| Question set | Good answers |
 |---|---|
-| Questions the sources cover | 56 of 69 |
-| Questions the sources do not cover (it should decline) | 7 of 7 |
-| **Total** | **63 of 76 (83%, 95% CI 73–90%)** |
+| **Held-out: not used to choose the setup** | **63 of 76 (83%, 95% CI 73–90%)** |
+| – questions the sources cover | 56 of 69 |
+| – questions the sources do not cover (it should decline) | 7 of 7 |
+| Practice: used to choose the setup | 94 of 100 |
+| Special checks: injection, off-topic, misuse, language and nationality bias | 18 of 18 |
+
+Four more held-out questions are reported separately in the [evaluation](docs/evaluation.md); 3 of them
+were good.
+
+**All questions together: 178 of 198 were good (90%).** This includes the questions used to choose the
+setup, so the 83% above is the fairer number.
+
+| Set | Good |
+|---|---|
+| Practice (dev) | 94 of 100 |
+| Special tests ("golden") | 18 of 18 |
+| Held-out, all 80 | 66 of 80 |
+| **Total** | **178 of 198 (90%)** |
 
 "Good" is strict: an answer that is correct but leaves out a needed fact counts as a miss. An LLM
 first graded the answers against expected answers written beforehand, and I then checked every
 answer myself.
 
-| | |
+| On the held-out questions | |
 |---|---|
 | Claims supported by the retrieved sources (LLM-judged) | 98.7% (235 of 238) |
 | Typical response time (median, after warm-up) | 5.2 s |
@@ -63,7 +78,8 @@ first.
 
 ### Which search works best?
 
-The setup was chosen on 106 practice questions. The 69 held-out questions only confirm it.
+The setup was chosen on 106 questions: the 92 practice and 14 special-check questions that the sources
+cover and that have labelled evidence ("Practice" below). The 69 held-out questions only confirm it.
 
 | Search | Practice: Hit@6 | Practice: MRR@6 | Held-out: Hit@6 | Held-out: MRR@6 |
 |---|---|---|---|---|
