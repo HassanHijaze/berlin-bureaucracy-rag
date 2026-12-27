@@ -143,8 +143,12 @@ the needed facts per question in [recall_heldout.json](../eval_results/recall_he
 | h70 | incomplete | Retrieval | Turkey is a social security agreement country; insurance once employed |
 
 - **Same pattern as h10 and h16:** 9 of the 10 lack the chunk with the needed fact. In h41, h52,
-  h55, h56 and h59 no needed fact was in the top 6 at all, so these are file-level misses, not
-  only cap or neighbour problems.
+  h55, h56 and h59 no needed fact was in the top 6 at all. h41, h43 and h52 are file-level misses:
+  no file with the missing fact was retrieved. In the others the right file was found, but not the
+  right chunk.
+- **The cap of 2 per file** was already full for the file with the missing fact in 6 of the 12
+  retrieval misses: h10, h16, h47, h55, h59 and h69. In h23, h56 and h70 the file was found once, so
+  the cap was not the reason.
 - **h66 is an answer-step miss:** the chunk was retrieved, and the answer still said the sources
   don't cover it (the same kind of wrong "not covered" claim as in h28, whose answer is otherwise
   complete).

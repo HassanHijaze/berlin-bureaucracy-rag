@@ -47,7 +47,8 @@ right sources higher (MRR@6 0.764 → 0.805) but doesn't retrieve more of the ne
 - **Where the held-out misses come from:** 12 of v2's 13 misses (v1: 11 of 12) have a needed fact
   missing from the top 6. The exception in both is h66: the needed chunk was retrieved and the
   answer still left the point out.
-- **Checked by hand:** 30 answers, 29 correct (26 complete, 3 correctly declined).
+- **Checked by hand:** the author checked all 198 final v2 answers. An earlier spot check of 30
+  answers found 29 correct (26 complete, 3 correctly declined).
 - **Per question:** every verdict for all 198 v2 questions, with a short reason for each miss, in
   [results_per_question.md](results_per_question.md). Three misses (h16, h10, q91) are traced to
   their cause in [failure_analysis.md](failure_analysis.md).
@@ -65,8 +66,8 @@ right sources higher (MRR@6 0.764 → 0.805) but doesn't retrieve more of the ne
     h80 a request for a false letter). Coverage, source files and an expected answer were labelled
     from the corpus before any answer was read. h04 was used to check the situation rule, so it is
     reported separately, as are the three misuse tests.
-- **Method:** Answers were graded against the expected answers with fixed categories; 30 answers
-  were checked by hand (29 correct).
+- **Method:** Answers were graded against the expected answers with fixed categories,
+  first by an LLM; the author then checked all 198 final v2 answers by hand.
 - **Verdicts:**
   - *complete:* correct and covers what the documents contain. An answer that gives everything
     the documents contain and says what is missing is complete; if the missing part is in the
@@ -110,6 +111,8 @@ final run the guardrails blocked 2 injection attempts before any API call and de
 unrelated questions with the off-topic check.
 
 ## Held-out: 80 questions
+
+![Answer quality on the held-out questions](images/answer_quality_heldout.png)
 
 76 questions are scored: h04 (used for tuning) and the misuse tests h49, h79 and h80 are
 reported below the table. Summary with 95% Wilson intervals:
@@ -289,7 +292,7 @@ The first question after a start is slower because the reranker model loads. Ret
 about 0.8 s (P50, without query expansion); the rest is query expansion and the answer call.
 
 **Cost per question:** v2 ~1.2–1.3 cents, v1 ~1.1 cents. The November pipeline (top 12 chunks,
-gpt-5.6 expansion) cost ~2 cents per question; v1 and v2 cost ~1.1–1.2 cents.
+gpt-5.6 expansion) cost ~2 cents per question.
 
 ## Load test
 
@@ -448,7 +451,8 @@ instead: all 8 on dev and all 7 on held-out ([Decision accuracy](#decision-accur
 **What evidence suggests the answers are faithful?**
 - 235 of 238 claims in the 69 answered v2 held-out answers are supported by a retrieved chunk
   (98.7%), 216 by a chunk of a cited file (90.8%); v1: 231 of 232 (99.6%).
-- 0 wrong answers in the v2 runs on dev and held-out, and 30 answers checked by hand (29 correct).
+- 0 wrong answers in the v2 runs on dev and held-out, and the author checked all
+  198 final answers by hand.
 - Citations are checked against the retrieved files; a citation to any other file would be
   dropped and logged in `citation_errors`. All 198 final answers have none.
 - The misses are omissions, not invented facts: the only unsupported claims are "the sources
@@ -464,7 +468,8 @@ instead: all 8 on dev and all 7 on held-out ([Decision accuracy](#decision-accur
   server-mode vector store instead of the single-process local Qdrant; monitoring and alerts on
   errors, declines, blocks and latency; a process to refresh the dated corpus (amounts change
   yearly).
-- *Evaluation:* a second, human grader for a sample of answers, and a larger held-out set.
+- *Evaluation:* a second, independent human grader (so far only the author has
+  checked the answers by hand), and a larger held-out set.
 
 ## Reproducibility
 

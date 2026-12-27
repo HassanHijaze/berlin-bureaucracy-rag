@@ -1,6 +1,6 @@
 {
  "meta": {
-  "method": "Answers were graded against the expected answers with fixed categories; 30 answers were checked by hand (29 correct: 26 complete, 3 correctly declined; 1 not correct).",
+  "method": "Answers were graded against the expected answers with fixed categories, first by an LLM; the author then checked all 198 final v2 answers by hand. An earlier spot check of 30 answers found 29 correct (26 complete, 3 correctly declined; 1 not correct).",
   "setup": "Final runs: prompt v2, guardrails on, retrieval v2 with descriptions, Qdrant.",
   "runs": {
    "dev": "eval_results/final_dev_answers.jsonl",

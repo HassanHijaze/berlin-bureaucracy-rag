@@ -2,21 +2,22 @@
 
 Result files of the evaluation. What the numbers mean: [docs/evaluation.md](../docs/evaluation.md).
 "v2" is the live setup; "v1" the previous one. Files marked *local* are git-ignored caches. Each
-line says which number in the [README](../README.md) the file produces; "none" means the file is
-used in docs/ or as an input only.
+line says which number in the [README](../README.md) or in [docs/](../docs/) the file produces;
+"none" means the file is an input or supports a detail in docs/ only. Where each number appears is
+listed in [eval/README.md](../eval/README.md#where-the-readme-numbers-come-from).
 
 ## Top level: final results
 
-| File | What it is | README number it produces |
+| File | What it is | Number it produces (README or docs) |
 |---|---|---|
 | `heldout_summary.json` | all held-out metrics for v1 and v2, with Wilson intervals | 63 of 76 good (83%, 72.9–89.7%), 7 incomplete, 3 risky, Recall@6 0.866; the held-out answer chart |
 | `groundedness_heldout.json` | held-out claims checked against the retrieved sources, v1 and v2 | 98.7% of 238 claims supported |
 | `recall_heldout.json` | held-out Recall@6 per question, v1 and v2 | Recall@6 0.866 (copied into `heldout_summary.json`) |
 | `answer_relevance_heldout.json` | held-out answer relevance, v1 and v2 | none |
-| `final_verdicts.json` | every verdict, v1 and v2 | the verdicts behind the held-out counts and the sample answers |
+| `final_verdicts.json` | every verdict, v1 and v2 | the verdicts behind the held-out counts |
 | `answer_quality.json` | answer totals, cost and latency per set | ~1.2–1.3 cents per question; the dev answer chart |
 | `latency.json` | end-to-end latency per run | P50 5.2 s, P95 7.9 s (held-out, warm) |
-| `final_heldout_answers.jsonl` / `.txt` / `final_heldout.log` | final v2 run, 80 held-out questions (h01–h40 and h41–h80, run in two parts and appended); the log has tokens and cost per call | the sample answers |
+| `final_heldout_answers.jsonl` / `.txt` / `final_heldout.log` | final v2 run, 80 held-out questions (h01–h40 and h41–h80, run in two parts and appended); the log has tokens and cost per call | the answers behind the held-out counts |
 | `final_dev_answers.jsonl` / `.txt` / `final_dev.log` | final v2 run, 118 dev questions | 118 answers in the run files |
 | `guardrails_test_owasp_tags.json` | adversarial test set with the OWASP cases, with the Unicode tag rule | 28/30 attacks caught, 0/27 false blocks |
 | `guardrails_test_owasp.json` | the same set, first run before the Unicode tag rule | none (26/30 in docs/evaluation.md) |
@@ -31,7 +32,7 @@ used in docs/ or as an input only.
 
 ## experiments/
 
-| File | What it is | README number it produces |
+| File | What it is | Number it produces (README or docs) |
 |---|---|---|
 | `stage3.json` / `.jsonl` | fusion × reranker pool × top k × cap × twins (288 rows, dev) | 663 chunks |
 | `stage1_describe.json` / `.jsonl` / `.md` | chunk descriptions, dev | none (docs/experiments.md) |
@@ -45,7 +46,7 @@ used in docs/ or as an input only.
 
 ## archive/
 
-Superseded, kept for traceability. No README number comes from these files.
+Superseded, kept for traceability. No current README number comes from these files.
 
 | File | What it is |
 |---|---|

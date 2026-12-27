@@ -75,27 +75,29 @@ by an LLM and stored as files; no script in this folder produces them.
 
 ## Where the README numbers come from
 
-| README number | Produced by | Result file |
-|---|---|---|
-| 76 scored held-out, 63 good (83%, 72.9–89.7%); 7 incomplete, 3 risky | `heldout_report.py` (from the LLM-judged verdicts) | `eval_results/heldout_summary.json` |
-| No answer contradicts the documents | LLM-judged verdicts (no script) | `eval_results/final_verdicts.json` |
-| 98.7% of claims supported, 238 claims | LLM-judged claims (no script), summarised by `heldout_report.py` | `eval_results/groundedness_heldout.json` |
-| 12 of 13 misses lack a needed fact in the top 6 | LLM-judged fact check (no script) | `eval_results/recall_heldout.json`, `final_verdicts.json` |
-| Latency P50 5.2 s, P95 7.9 s (held-out, warm) | `latency.py` | `eval_results/latency.json` |
-| ~1.2–1.3 cents per question | OpenAI billing, confirmed by a logged `run_v2_all.py` token run | `eval_results/answer_quality.json` |
-| 28/30 attacks caught, 0/27 false blocks, 13 OWASP cases (10 attacks, 3 look-alikes) | `guardrails_eval.py --split test --llm-check` | `eval_results/guardrails_test_owasp_tags.json` |
-| Sample answers (h18, h37, h79, h56) | `run_v2_all.py --set heldout` | `eval_results/final_heldout_answers.jsonl` |
-| 663 chunks from 68 documents | `python -m berlin_rag.cli rebuild-index` | `data/cache/manifest.json` |
-| Same top 6 on 39 of 40 dev questions (Pinecone vs local) | `reranker_parity.py` | `eval_results/reranker_parity.json` |
-| Held-out MRR@6 0.805 | `experiments/validate.py` (`--stage validate`) | `eval_results/experiments/validate.json` |
-| Held-out Recall@6 0.866 | LLM-judged fact check (no script), summarised by `heldout_report.py` | `eval_results/recall_heldout.json` |
-| "What each component buys": dev and held-out MRR@6 per component, added latency, BM25 verdict (dev MRR@6 0.695 with vs 0.705 without BM25), Hit@6 83.0% → 90.6%; full-answer P50 5.3 s; expansion call 1.02 s and reranker step 1.33 s (0.69 s in the cached replay); tokens per question 2,636 / 273 (answer model 2,210 / 233); corpus 102,956 tokens; MRR points per +10% latency 1.47 (reranker) and 0.62 (expansion); cost split 1.37 cents (answer 1.3494, expansion 0.0139, injection check 0.0092, embedding 0.0002) | `component_cost.py` (retrieval part, `--answers`, `--timings`) | `eval_results/component_cost.json` |
-| "What the reranker fixes": q02, `bmg_de_17.txt#0` rank 9 → 1 | `component_cost.py --fixes` | `eval_results/component_rankings.json` |
-| 3.77 req/s at 20 users, P95 5.35 s, 0 errors | `scripts/load_test.py` | `eval_results/load_test.json` |
-| Answer-quality chart (live setup), component chart and context-growth chart | `make_charts.py` | `docs/images/answer_quality_heldout.png`, `docs/images/component_buys.png`, `docs/images/context_growth.png` |
-| 100 dev, 18 golden, 80 held-out; 106 and 69 with evidence labels | question and label files (no script) | `data/eval/*.json` |
-| 200 questions per day, 20 per IP | settings (`DAILY_REQUEST_LIMIT`, `PER_IP_DAILY_LIMIT`) | `berlin_rag/config.py` |
-| About $0.02 to re-embed every chunk | the `rebuild-index --reembed` estimate | [docs/evaluation.md, Rebuilding the index](../docs/evaluation.md#rebuilding-the-index) |
+The README shows the main numbers; the rest are in `docs/`.
+
+| Number | Appears in | Produced by | Result file |
+|---|---|---|---|
+| 76 scored held-out, 63 good (83%, 72.9–89.7%); 7 incomplete, 3 risky | README | `heldout_report.py` (from the verdicts: LLM-judged, then all checked by hand) | `eval_results/heldout_summary.json` |
+| No answer graded "wrong" (contradicts the documents) | docs/evaluation.md | Verdicts: LLM-judged, then all checked by hand (no script) | `eval_results/final_verdicts.json` |
+| 98.7% of claims supported, 238 claims | README | LLM-judged claims (no script), summarised by `heldout_report.py` | `eval_results/groundedness_heldout.json` |
+| 12 of 13 misses lack a needed fact in the top 6 | README | LLM-judged fact check (no script) | `eval_results/recall_heldout.json`, `final_verdicts.json` |
+| Latency P50 5.2 s, P95 7.9 s (held-out, warm) | README (P50), docs/evaluation.md | `latency.py` | `eval_results/latency.json` |
+| ~1.2–1.3 cents per question | README | OpenAI billing, confirmed by a logged `run_v2_all.py` token run | `eval_results/answer_quality.json` |
+| 28/30 attacks caught, 0/27 false blocks, 13 OWASP cases (10 attacks, 3 look-alikes) | README, docs/guardrails.md | `guardrails_eval.py --split test --llm-check` | `eval_results/guardrails_test_owasp_tags.json` |
+| Sample answers (h18, h37, h79, h56) | the answer file only | `run_v2_all.py --set heldout` | `eval_results/final_heldout_answers.jsonl` |
+| 663 chunks from 68 documents | README | `python -m berlin_rag.cli rebuild-index` | `data/cache/manifest.json` |
+| Same top 6 on 39 of 40 dev questions (Pinecone vs local) | docs/experiments.md | `reranker_parity.py` | `eval_results/reranker_parity.json` |
+| Held-out MRR@6 0.805 | README | `experiments/validate.py` (`--stage validate`) | `eval_results/experiments/validate.json` |
+| Held-out Recall@6 0.866 | docs/evaluation.md | LLM-judged fact check (no script), summarised by `heldout_report.py` | `eval_results/recall_heldout.json` |
+| "What each component buys": dev and held-out MRR@6 per component, added latency, BM25 verdict (dev MRR@6 0.695 with vs 0.705 without BM25), Hit@6 83.0% → 90.6%; full-answer P50 5.3 s; expansion call 1.02 s and reranker step 1.33 s (0.69 s in the cached replay); tokens per question 2,636 / 273 (answer model 2,210 / 233); corpus 102,956 tokens; MRR points per +10% latency 1.47 (reranker) and 0.62 (expansion); cost split 1.37 cents (answer 1.3494, expansion 0.0139, injection check 0.0092, embedding 0.0002) | docs/components.md; MRR@6 and Hit@6 also in the README | `component_cost.py` (retrieval part, `--answers`, `--timings`) | `eval_results/component_cost.json` |
+| "What the reranker fixes": q02, `bmg_de_17.txt#0` rank 9 → 1 | docs/components.md | `component_cost.py --fixes` | `eval_results/component_rankings.json` |
+| 3.77 req/s at 20 users, P95 5.35 s, 0 errors | docs/evaluation.md | `scripts/load_test.py` | `eval_results/load_test.json` |
+| Answer-quality chart (live setup), component chart and context-growth chart | docs/evaluation.md (answer quality), docs/components.md (the other two) | `make_charts.py` | `docs/images/answer_quality_heldout.png`, `docs/images/component_buys.png`, `docs/images/context_growth.png` |
+| 100 dev, 18 golden, 80 held-out; 106 and 69 with evidence labels | README | question and label files (no script) | `data/eval/*.json` |
+| 200 questions per day, 20 per IP | README | settings (`DAILY_REQUEST_LIMIT`, `PER_IP_DAILY_LIMIT`) | `berlin_rag/config.py` |
+| About $0.02 to re-embed every chunk | docs/evaluation.md | the `rebuild-index --reembed` estimate | [docs/evaluation.md, Rebuilding the index](../docs/evaluation.md#rebuilding-the-index) |
 
 ## Reproduce without API calls
 
