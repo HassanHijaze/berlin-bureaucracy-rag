@@ -44,15 +44,6 @@ and Arabic:
 Four more held-out questions are reported separately in the [evaluation](docs/evaluation.md); 3 of them
 were good.
 
-**All questions together: 178 of 198 were good (90%).** This includes the questions used to choose the
-setup, so the 83% above is the fairer number.
-
-| Set | Good |
-|---|---|
-| Practice (dev) | 94 of 100 |
-| Special tests ("golden") | 18 of 18 |
-| Held-out, all 80 | 66 of 80 |
-| **Total** | **178 of 198 (90%)** |
 
 "Good" is strict: an answer that is correct but leaves out a needed fact counts as a miss. An LLM
 first graded the answers against expected answers written beforehand, and I then checked every
