@@ -275,6 +275,26 @@ const TOPICS = [
 ];
 
 const STATUTE_PATHS = {bmg: "bmg", aufenthg: "aufenthg_2004", aufenthv: "aufenthv", sgb: "sgb_5"};
+// Address of each cited page, by corpus filename. Statutes are linked by section instead.
+const SOURCE_URLS = {
+  "anmeldung_hauptwohnung.md": "https://service.berlin.de/dienstleistung/120686/",
+  "anmeldung_hauptwohnung_leicht.md": "https://service.berlin.de/dienstleistung/120686/de_plain/",
+  "anmeldung_nebenwohnung.md": "https://service.berlin.de/dienstleistung/351783/",
+  "gkv_versicherte.md": "https://www.bundesgesundheitsministerium.de/gesetzlich-versicherte",
+  "lea_aufenthaltserlaubnis_studium.md": "https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html",
+  "lea_erloeschen.md": "https://www.berlin.de/einwanderung/aufenthalt/erloeschen-von-aufenthaltstiteln/",
+  "lea_krankenversicherung.md": "https://www.berlin.de/einwanderung/_assets/krankenversicherung_fur_studierende.pdf",
+  "lea_kurzaufenthalt_90tage.md": "https://www.berlin.de/einwanderung/einreise/visumverfahren/kurzer-aufenthalt-bis-zu-90-tage/",
+  "lea_studium.md": "https://www.berlin.de/einwanderung/aufenthalt/studium/",
+  "lea_termine.md": "https://www.berlin.de/einwanderung/termine/termin-vereinbaren/",
+  "lea_visum_national.md": "https://www.berlin.de/einwanderung/einreise/visum-verlaengern/artikel.872652.php",
+  "tk_studenten_ausland.md": "https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/krankenversicherung-und-studium/ausland-krankenversicherung-studium-deutschland-bescheinigung-2007432",
+  "visum_studium.md": "https://www.berlin.de/einwanderung/einreise/visumverfahren/laengerer-aufenthalt/artikel.872698.php",
+  "vab_a16b.txt": "https://www.berlin.de/einwanderung/_assets/20191129.pdf",
+  "vab_a16f.txt": "https://www.berlin.de/einwanderung/_assets/20191129.pdf",
+  "vab_a20.txt": "https://www.berlin.de/einwanderung/_assets/20191129.pdf",
+  "vab_a81.txt": "https://www.berlin.de/einwanderung/_assets/20191129.pdf",
+};
 const MAX_CHARS = 500;
 
 const form = document.getElementById("ask-form");
@@ -309,10 +329,10 @@ function formatAnswer(text) {
 function describeSource(source) {
   const parts = source.file.replace(/\.(txt|md)$/, "").split("_");
   if (source.file.endsWith(".md")) {
-    return {kind: "Official page", url: null};
+    return {kind: "Official page", url: SOURCE_URLS[source.file] || null};
   }
   if (parts[0] === "vab") {
-    return {kind: "LEA guidance", url: null};
+    return {kind: "LEA guidance", url: SOURCE_URLS[source.file] || null};
   }
   const path = STATUTE_PATHS[parts[0]];
   const section = parts[2];
